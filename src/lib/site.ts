@@ -1,0 +1,67 @@
+/**
+ * Configuración central del sitio: dominio, marca, datos de contacto y negocio.
+ * Muchos valores están marcados [PENDIENTE] hasta confirmar con el cliente.
+ * Nada sensible acá (esto se envía al cliente) — los secretos van por env var.
+ */
+
+// [PENDIENTE: confirmar dominio final de la migración]. Se usa para metadata,
+// canonical, sitemap y JSON-LD. Mantener los slugs de las rutas estables (son
+// el destino de los redirects 301 desde el dominio viejo).
+export const SITE_URL = "https://tejasfantini.com.ar";
+export const SITE_NAME = "Tejas Fantini";
+export const LEGAL_NAME = "Juan Fernando Fantini y Cía SRL";
+
+// Trayectoria: dato ancla real de la marca (+60 años).
+export const TRAYECTORIA_ANIOS = 60;
+
+// --- Contacto [PENDIENTE: confirmar todos los datos reales con el cliente] ---
+export const CONTACT = {
+  // [PENDIENTE: número real de WhatsApp]. Formato internacional sin signos para wa.me.
+  whatsappNumber: "5493525000000", // placeholder
+  whatsappDisplay: "+54 9 3525 00-0000", // placeholder
+  // [PENDIENTE: email real]
+  email: "info@tejasfantini.com.ar", // placeholder
+  // [PENDIENTE: teléfono fijo real]
+  phoneDisplay: "+54 3525 00-0000", // placeholder
+  // [PENDIENTE: dirección real de la fábrica]
+  address: "Colonia Caroya, Córdoba, Argentina", // parcial
+  addressLocality: "Colonia Caroya",
+  addressRegion: "Córdoba",
+  addressCountry: "AR",
+  // [PENDIENTE: horarios reales de atención]
+  horarios: "Lunes a viernes de 8 a 17 h — [PENDIENTE: confirmar]",
+  // Redes reales de la marca.
+  instagram: "https://instagram.com/tejasfantini",
+  instagramHandle: "@tejasfantini",
+  instagramLadrillos: "https://instagram.com/fantiniladrillosceramicos",
+} as const;
+
+export const WHATSAPP_LINK = `https://wa.me/${CONTACT.whatsappNumber}`;
+
+/** Mensaje pre-cargado para los CTA de WhatsApp. */
+export function whatsappLink(mensaje?: string): string {
+  return mensaje ? `${WHATSAPP_LINK}?text=${encodeURIComponent(mensaje)}` : WHATSAPP_LINK;
+}
+
+// Reputación: 4,6★ con 60+ opiniones en Google. Solo se expone como
+// aggregateRating en JSON-LD si el dato es verificable (ver StructuredData).
+export const RATING = {
+  value: 4.6,
+  count: 60, // [PENDIENTE: confirmar recuento exacto de reseñas]
+  verificable: true,
+} as const;
+
+/** Navegación principal (header + footer). */
+export const NAV = [
+  { href: "/", label: "Inicio" },
+  { href: "/nosotros", label: "Nosotros" },
+  {
+    href: "/productos",
+    label: "Productos",
+    children: [
+      { href: "/productos/tejas", label: "Tejas" },
+      { href: "/productos/celosias", label: "Celosías" },
+    ],
+  },
+  { href: "/contacto", label: "Contacto" },
+] as const;
