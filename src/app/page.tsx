@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { home } from "@/lib/content";
 import { Section } from "@/components/Section";
@@ -42,32 +43,53 @@ export default function HomePage() {
       </Section>
 
       {/* Dos líneas de producto */}
-      <Section background="surface" aria-labelledby="lineas-titulo">
-        <Reveal>
-          <h2 id="lineas-titulo" className="text-h2 text-text">
-            {lineas.titulo}
-          </h2>
-        </Reveal>
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {lineas.items.map((item) => (
+      <Section background="surface" aria-labelledby="lineas-titulo" full>
+        <div className="container-app">
+          <Reveal>
+            <h2 id="lineas-titulo" className="text-h2 text-text">
+              {lineas.titulo}
+            </h2>
+          </Reveal>
+        </div>
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2">
+          {lineas.items.map((item, i) => (
             <Reveal key={item.nombre}>
               <Link
                 href={item.href!}
-                className="group block rounded-[var(--radius)] border border-border bg-bg p-4 transition-transform duration-200 hover:-translate-y-1"
+                className="group relative block aspect-[4/5] overflow-hidden bg-surface"
               >
-                <div className="relative">
-                  <ImagePlaceholder ratio="16/9" label={item.imgLabel} />
-                  {item.nombre === "Celosías" && (
-                    <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
-                      Nuevo
-                    </span>
-                  )}
+                {item.imgReposo && (
+                  <Image
+                    src={item.imgReposo}
+                    alt={item.imgLabel}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                )}
+                {item.img ? (
+                  <Image
+                    src={item.img}
+                    alt={item.imgLabel}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className={`object-cover transition-transform duration-700 ease-out ${
+                      i === 0
+                        ? "-translate-x-full group-hover:translate-x-0"
+                        : "translate-x-full group-hover:translate-x-0"
+                    }`}
+                  />
+                ) : !item.imgReposo ? (
+                  <ImagePlaceholder ratio="4/3" label={item.imgLabel} rounded={false} className="h-full" />
+                ) : null}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6">
+                  <h3 className="text-h3 text-white">{item.nombre}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/85">{item.descripcion}</p>
+                  <span className="mt-4 inline-block text-sm font-semibold text-white">
+                    Ver {item.nombre.toLowerCase()} →
+                  </span>
                 </div>
-                <h3 className="mt-5 text-h3 text-text">{item.nombre}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.descripcion}</p>
-                <span className="mt-4 inline-block text-sm font-semibold text-accent">
-                  Ver {item.nombre.toLowerCase()} →
-                </span>
               </Link>
             </Reveal>
           ))}

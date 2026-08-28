@@ -19,6 +19,10 @@ export interface TileItem {
   descripcion: string;
   imgLabel: string; // label del ImagePlaceholder
   href?: string;
+  /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto. */
+  img?: string;
+  /** Imagen de reposo, visible antes del hover — reemplazar por foto real de producto. */
+  imgReposo?: string;
 }
 
 /* ------------------------------ INICIO ------------------------------ */
@@ -45,6 +49,8 @@ export const home = {
         descripcion:
           "La línea tradicional: tejas coloniales cerámicas para techos que duran generaciones.",
         imgLabel: "Foto: tejas coloniales apiladas",
+        img: "/images/tejas-referencia.jpg",
+        imgReposo: "/images/tejas-reposo.png",
         href: "/productos/tejas",
       },
       {
@@ -52,6 +58,8 @@ export const home = {
         descripcion:
           "El lanzamiento: divisores de ambiente de cerámica, una alternativa moderna al Durlock.",
         imgLabel: "Foto: celosía cerámica dividiendo un ambiente",
+        img: "/images/celosias-referencia.jpg",
+        imgReposo: "/images/celosias-reposo.png",
         href: "/productos/celosias",
       },
     ] satisfies TileItem[],
