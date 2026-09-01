@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { productosHub } from "@/lib/content";
 import { Section } from "@/components/Section";
@@ -23,31 +24,51 @@ export default function ProductosPage() {
         <p className="mt-5 max-w-2xl text-lg text-text-muted">{hero.subcopy}</p>
       </Section>
 
-      <Section background="bg">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
-          {bloques.map((b) => (
-            <Reveal key={b.nombre}>
-              <article className="flex h-full flex-col rounded-[var(--radius)] border border-border bg-bg p-5">
-                <div className="relative">
-                  <ImagePlaceholder ratio="4/3" label={b.imgLabel} />
+      {bloques.map((b, i) => (
+        <Section
+          key={b.nombre}
+          background={i % 2 === 0 ? "bg" : "surface"}
+          full
+          className="!py-0"
+          aria-label={b.nombre}
+        >
+          <Reveal variant={i % 2 === 0 ? "left" : "right"}>
+            <Link
+              href={b.href}
+              className="group relative block h-[62vh] min-h-[420px] max-h-[640px] overflow-hidden"
+            >
+              {b.img ? (
+                <Image
+                  src={b.img}
+                  alt={b.imgLabel}
+                  fill
+                  sizes="100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              ) : (
+                <ImagePlaceholder ratio="16/9" label={b.imgLabel} rounded={false} className="h-full" />
+              )}
+              <div
+                className={`pointer-events-none absolute inset-0 ${
+                  i % 2 === 0 ? "bg-gradient-to-r" : "bg-gradient-to-l"
+                } from-black/75 via-black/35 to-transparent`}
+              />
+              <div className={`absolute inset-0 flex items-center ${i % 2 === 0 ? "" : "justify-end"}`}>
+                <div className="max-w-xl p-8 sm:p-12 lg:p-16">
                   {b.nuevo && (
-                    <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+                    <span className="mb-4 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                       Nuevo
                     </span>
                   )}
+                  <h2 className="text-h1 text-white">{b.nombre}</h2>
+                  <p className="mt-3 text-lg leading-relaxed text-white/85">{b.descripcion}</p>
+                  <span className="mt-6 inline-block text-sm font-semibold text-white">{b.cta} →</span>
                 </div>
-                <h2 className="mt-6 text-h2 text-text">{b.nombre}</h2>
-                <p className="mt-3 flex-1 text-base leading-relaxed text-text-muted">
-                  {b.descripcion}
-                </p>
-                <div className="mt-6">
-                  <Button href={b.href}>{b.cta}</Button>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+              </div>
+            </Link>
+          </Reveal>
+        </Section>
+      ))}
 
       <Section background="accent">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">

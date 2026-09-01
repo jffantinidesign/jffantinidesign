@@ -4,8 +4,10 @@ import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { CollectionGrid } from "@/components/CollectionGrid";
+import { ProductGallery } from "@/components/ProductGallery";
+import { SplitStory } from "@/components/SplitStory";
+import { AccordionMedia } from "@/components/AccordionMedia";
 import { Accordion } from "@/components/Accordion";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
 
@@ -53,44 +55,35 @@ export default function TejasPage() {
             </div>
           </div>
           <Reveal>
-            <ImagePlaceholder ratio="4/3" label={hero.imgLabel} />
+            <ProductGallery images={hero.imagenes} />
           </Reveal>
         </div>
       </Section>
 
       {/* Descripción */}
-      <Section background="bg" aria-labelledby="desc-titulo">
-        <div className="max-w-3xl">
-          <h2 id="desc-titulo" className="text-h2 text-text">
-            {descripcion.titulo}
-          </h2>
-          <div className="mt-6 space-y-4">
-            {descripcion.parrafos.map((p, i) => (
-              <p key={i} className="text-base leading-relaxed text-text-muted">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </Section>
+      <SplitStory
+        id="desc-titulo"
+        eyebrow={hero.kicker}
+        titulo={descripcion.titulo}
+        parrafos={descripcion.parrafos}
+        img={descripcion.img}
+        imgLabel={descripcion.imgLabel}
+        background="bg"
+      />
 
       {/* Cómo se fabrica */}
-      <Section background="surface" aria-labelledby="fabrica-titulo">
-        <h2 id="fabrica-titulo" className="text-h2 text-text">
-          {comoSeFabrica.titulo}
-        </h2>
-        <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {comoSeFabrica.pasos.map((paso, i) => (
-            <Reveal key={paso.titulo} delay={i * 60} as="li">
-              <span className="text-sm font-semibold text-accent">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-h3 text-text">{paso.titulo}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-text-muted">{paso.texto}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
+      <AccordionMedia
+        id="fabrica-titulo"
+        eyebrow="Proceso"
+        titulo={comoSeFabrica.titulo}
+        items={comoSeFabrica.pasos.map((paso) => ({
+          titulo: paso.titulo,
+          contenido: <p>{paso.texto}</p>,
+        }))}
+        img={comoSeFabrica.img}
+        imgLabel={comoSeFabrica.imgLabel}
+        background="surface"
+      />
 
       {/* Catálogo por tipo */}
       <Section background="bg" aria-labelledby="catalogo-titulo">

@@ -94,6 +94,9 @@ export const home = {
     unidad: "años",
     frase:
       "Seis décadas cociendo barro en Colonia Caroya. Cada teja lleva ese oficio adentro.",
+    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de la fábrica/horno. */
+    img: "/images/trayectoria-fondo.jpg",
+    imgLabel: "Foto: textura de tejas coloniales de barro cocido",
   },
   pruebaSocial: {
     titulo: "Lo que dicen nuestros clientes",
@@ -174,7 +177,9 @@ export const productosHub = {
       nombre: "Tejas",
       descripcion:
         "Tejas coloniales cerámicas para techos tradicionales. La línea de siempre, con la calidad de siempre.",
-      imgLabel: "Foto: tejas coloniales Fantini",
+      imgLabel: "Foto: techo terminado con tejas coloniales Fantini",
+      // Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto.
+      img: "/images/tejas-reposo.png",
       href: "/productos/tejas",
       cta: "Ver tejas",
       nuevo: false,
@@ -183,7 +188,9 @@ export const productosHub = {
       nombre: "Celosías",
       descripcion:
         "Divisores de ambiente de cerámica: una alternativa moderna y estética al Durlock, sin obra pesada.",
-      imgLabel: "Foto: celosía cerámica en un interior",
+      imgLabel: "Foto: celosía cerámica como divisor de living",
+      // Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto.
+      img: "/images/celosias-reposo.png",
       href: "/productos/celosias",
       cta: "Ver celosías",
       nuevo: true,
@@ -207,6 +214,11 @@ export const tejas = {
     ctaPrimario: { label: "Pedir presupuesto", href: "/contacto" },
     ctaSecundario: { label: "Pedir asesoramiento", href: "/contacto" },
     imgLabel: "Foto: primer plano de teja colonial Fantini",
+    // Imágenes de referencia (banco de imágenes) — reemplazar por fotos reales de producto.
+    imagenes: [
+      { src: "/images/tejas-reposo.png", alt: "Foto: techo terminado con tejas coloniales Fantini" },
+      { src: "/images/tejas-referencia.jpg", alt: "Foto: pila de tejas coloniales recién cocidas" },
+    ],
   },
   descripcion: {
     titulo: "La teja colonial de Fantini",
@@ -214,6 +226,9 @@ export const tejas = {
       "Nuestras tejas coloniales se fabrican con barro de la zona, moldeado y cocido en nuestra planta de Colonia Caroya. El resultado es una pieza resistente, estable y con esa estética cálida que solo da el cerámico.",
       "[PENDIENTE: completar con datos reales de proceso, medidas y rendimiento por m².]",
     ],
+    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de planta. */
+    img: "/images/tejas-referencia.jpg",
+    imgLabel: "Foto: pila de tejas coloniales recién cocidas",
   },
   comoSeFabrica: {
     titulo: "Cómo se fabrica",
@@ -222,6 +237,9 @@ export const tejas = {
       { titulo: "Moldeado", texto: "Cada pieza toma forma con el molde colonial tradicional." },
       { titulo: "Cocción", texto: "Horneado que le da dureza, color y resistencia al tiempo." },
     ],
+    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de techo terminado. */
+    img: "/images/tejas-reposo.png",
+    imgLabel: "Foto: techo terminado con tejas coloniales Fantini",
   },
   catalogo: {
     titulo: "Tipos de teja",
@@ -261,6 +279,11 @@ export const celosias = {
     ctaPrimario: { label: "Pedir presupuesto", href: "/contacto" },
     ctaSecundario: { label: "Pedir asesoramiento", href: "/contacto" },
     imgLabel: "Foto grande: celosía cerámica como divisor de ambiente",
+    // Imágenes de referencia (banco de imágenes) — reemplazar por fotos reales de producto.
+    imagenes: [
+      { src: "/images/celosias-reposo.png", alt: "Foto: celosía cerámica como divisor de living" },
+      { src: "/images/celosias-referencia.jpg", alt: "Foto: detalle de celosía cerámica instalada" },
+    ],
   },
   queEs: {
     titulo: "Qué es una celosía",
@@ -268,6 +291,9 @@ export const celosias = {
       "Una celosía es un panel de piezas cerámicas que se combinan para armar un muro calado: divide sin cerrar del todo, deja pasar la luz y el aire, y funciona como elemento decorativo a la vez que estructural.",
       "En vez de levantar una pared o poner Durlock, sumás una superficie de cerámico que respira, con textura y estética propia. [PENDIENTE: ajustar con la descripción real del producto].",
     ],
+    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de instalación. */
+    img: "/images/celosias-reposo.png",
+    imgLabel: "Foto: celosía cerámica como divisor de living",
   },
   ventajas: {
     titulo: "Celosía cerámica vs. Durlock",
@@ -298,6 +324,9 @@ export const celosias = {
       { n: "02", titulo: "Colocación", texto: "[PENDIENTE] Se van montando las piezas cerámicas con el material de asiento indicado." },
       { n: "03", titulo: "Terminación", texto: "[PENDIENTE] Se completa el paño y se dan las terminaciones finales." },
     ],
+    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de instalación. */
+    img: "/images/celosias-referencia.jpg",
+    imgLabel: "Foto: detalle de celosía cerámica instalada",
   },
   cta: {
     titulo: "¿Te imaginás una celosía en tu proyecto?",
@@ -336,5 +365,5 @@ export const contacto = {
 /* ------------------------------- FOOTER ----------------------------- */
 export const footer = {
   tagline: "Tejas coloniales cerámicas y celosías. Fabricación propia en Colonia Caroya.",
-  legal: `© ${new Date().getFullYear()} Tejas Fantini — Juan Fernando Fantini y Cía SRL`,
+  legal: `© ${new Date().getFullYear()} Tejas Fantini`,
 };

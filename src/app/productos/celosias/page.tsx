@@ -4,8 +4,10 @@ import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { CollectionGrid } from "@/components/CollectionGrid";
+import { ProductGallery } from "@/components/ProductGallery";
+import { SplitStory } from "@/components/SplitStory";
+import { AccordionMedia } from "@/components/AccordionMedia";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -50,25 +52,21 @@ export default function CelosiasPage() {
               </Button>
             </div>
           </div>
-          <ImagePlaceholder ratio="4/3" label={hero.imgLabel} className="border-white/20 bg-white/5 text-white/60" />
+          <ProductGallery images={hero.imagenes} dark />
         </div>
       </Section>
 
       {/* Qué es */}
-      <Section background="bg" aria-labelledby="quees-titulo">
-        <div className="max-w-3xl">
-          <h2 id="quees-titulo" className="text-h2 text-text">
-            {queEs.titulo}
-          </h2>
-          <div className="mt-6 space-y-4">
-            {queEs.parrafos.map((p, i) => (
-              <p key={i} className="text-base leading-relaxed text-text-muted">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </Section>
+      <SplitStory
+        id="quees-titulo"
+        eyebrow={hero.kicker}
+        titulo={queEs.titulo}
+        parrafos={queEs.parrafos}
+        img={queEs.img}
+        imgLabel={queEs.imgLabel}
+        reverse
+        background="bg"
+      />
 
       {/* Ventajas vs Durlock (comparativa) */}
       <Section background="surface" aria-labelledby="ventajas-titulo">
@@ -78,27 +76,33 @@ export default function CelosiasPage() {
           </h2>
           <p className="text-xs text-text-muted">{ventajas.pendiente}</p>
         </div>
-        <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="py-4 pr-4 font-semibold text-text-muted"> </th>
-                <th className="py-4 pr-4 text-h3 text-accent">Celosía cerámica</th>
-                <th className="py-4 pr-4 text-h3 text-text-muted">Durlock</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ventajas.filas.map((fila) => (
-                <tr key={fila.criterio} className="border-b border-border">
-                  <th scope="row" className="py-4 pr-4 font-semibold text-text">
-                    {fila.criterio}
-                  </th>
-                  <td className="py-4 pr-4 text-text">{fila.celosia}</td>
-                  <td className="py-4 pr-4 text-text-muted">{fila.durlock}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {/* Encabezado de columnas — visible desde tablet, las tarjetas llevan su propia etiqueta en mobile */}
+        <div className="mt-8 hidden gap-4 px-5 sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr]">
+          <span />
+          <span className="text-h3 text-accent">Celosía cerámica</span>
+          <span className="text-h3 text-text-muted">Durlock</span>
+        </div>
+
+        <div className="mt-4 space-y-3 sm:mt-2">
+          {ventajas.filas.map((fila, i) => (
+            <Reveal key={fila.criterio} delay={i * 40}>
+              <div className="rounded-[var(--radius)] bg-bg p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr] sm:items-center sm:gap-4">
+                <h3 className="font-semibold text-text">{fila.criterio}</h3>
+                <div className="mt-3 sm:mt-0">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent sm:hidden">
+                    Celosía cerámica
+                  </p>
+                  <p className="mt-1 text-sm text-text sm:mt-0">{fila.celosia}</p>
+                </div>
+                <div className="mt-3 sm:mt-0">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted sm:hidden">
+                    Durlock
+                  </p>
+                  <p className="mt-1 text-sm text-text-muted sm:mt-0">{fila.durlock}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
@@ -112,24 +116,21 @@ export default function CelosiasPage() {
         </div>
       </Section>
 
-      {/* Instalación (pasos numerados reales) */}
-      <Section background="surface" aria-labelledby="instal-titulo">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 id="instal-titulo" className="text-h2 text-text">
-            {instalacion.titulo}
-          </h2>
-          <p className="text-xs text-text-muted">{instalacion.pendiente}</p>
-        </div>
-        <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
-          {instalacion.pasos.map((paso, i) => (
-            <Reveal key={paso.n} delay={i * 80} as="li">
-              <span className="text-h1 font-semibold leading-none text-accent/25">{paso.n}</span>
-              <h3 className="mt-3 text-h3 text-text">{paso.titulo}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">{paso.texto}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
+      {/* Instalación (acordeón + foto) */}
+      <AccordionMedia
+        id="instal-titulo"
+        eyebrow="Instalación"
+        titulo={instalacion.titulo}
+        intro={instalacion.pendiente}
+        items={instalacion.pasos.map((paso) => ({
+          titulo: `${paso.n} — ${paso.titulo}`,
+          contenido: <p>{paso.texto}</p>,
+        }))}
+        img={instalacion.img}
+        imgLabel={instalacion.imgLabel}
+        reverse
+        background="surface"
+      />
 
       {/* CTA fuerte */}
       <Section background="accent">

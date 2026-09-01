@@ -113,13 +113,28 @@ export default function HomePage() {
       </Section>
 
       {/* Pull-quote + banda 60 años */}
-      <Section background="dark" aria-label="Trayectoria">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[auto_1fr]">
-          <p className="text-[5rem] font-semibold leading-none text-white sm:text-[7rem]">
-            {trayectoria.dato}
-            <span className="ml-2 align-top text-2xl text-white/70">{trayectoria.unidad}</span>
-          </p>
-          <p className="text-h3 font-normal leading-relaxed text-white/85">“{trayectoria.frase}”</p>
+      <Section background="dark" aria-label="Trayectoria" full className="relative isolate overflow-hidden">
+        {trayectoria.img && (
+          <div
+            aria-hidden="true"
+            role="img"
+            aria-label={trayectoria.imgLabel}
+            className="absolute inset-0 -z-20 bg-cover bg-center bg-fixed"
+            style={{ backgroundImage: `url(${trayectoria.img})` }}
+          />
+        )}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/80" />
+        <div className="container-app">
+          <Reveal>
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="font-display text-2xl font-semibold text-accent sm:text-3xl">
+                {trayectoria.dato} <span className="text-white/70">{trayectoria.unidad}</span>
+              </p>
+              <p className="mt-6 font-display text-h1 font-normal italic leading-snug text-white">
+                “{trayectoria.frase}”
+              </p>
+            </div>
+          </Reveal>
         </div>
       </Section>
 
