@@ -1,27 +1,33 @@
 @import "tailwindcss";
 
-/* ⚠️ ZONA DE BRANDING — reemplazar estos tokens cuando llegue logo + paleta + tipografías.
-   No hardcodear colores/fuentes fuera de acá: todo componente usa estas variables
-   (utilidades Tailwind bg-accent, text-text, border-border, font-display, text-h1, etc.).
-   Paleta provisional: blanco, rojo y escala de grises — cercana a la identidad Fantini. */
+/* ⚠️ ZONA DE BRANDING — paleta y tipografía del manual de marca Fantini (A:2026,
+   "Materia y Diseño"). No hardcodear colores/fuentes fuera de acá: todo componente
+   usa estas variables (utilidades Tailwind bg-accent, text-text, border-border,
+   font-display, text-h1, etc.).
+   Regla de contraste del manual: texto hueso (--color-bg) sobre fondos oscuros
+   (dark/accent), texto negro (--color-text) sobre fondos claros (bg/surface).
+   Bordó y verde secundarios del manual quedan afuera: no tienen hex confirmado. */
 @theme {
-  /* --- COLOR (PLACEHOLDER) --- */
-  --color-bg:           #ffffff;
-  --color-surface:      #f5f5f5; /* gris muy claro para secciones alternas */
-  --color-border:       #e0e0e0;
-  --color-text:         #1a1a1a; /* gris casi negro */
-  --color-text-muted:   #6b6b6b;
-  --color-accent:       #c8102e; /* rojo Fantini — PLACEHOLDER */
-  --color-accent-hover: #a00d25;
-  --color-dark:         #2b2b2b; /* gris oscuro para footer / bloques */
+  /* --- COLOR --- */
+  --color-bg:           #DAD6CD; /* hueso — fondo claro y texto sobre fondos oscuros */
+  --color-surface:      #BCB3A2; /* hueso secundario — secciones/superficies alternas */
+  --color-border:       #BCB3A2;
+  --color-text:         #171111; /* negro de marca */
+  --color-text-muted:   #5D4F31; /* verde oliva oscuro */
+  --color-accent:       #3C160A; /* marrón oscuro de marca */
+  --color-accent-hover: #522010; /* variante más clara del marrón — no está en el manual, ajuste propio */
+  --color-dark:         #171111; /* negro — color dominante, secciones alternas y header/footer */
 
-  /* --- TIPOGRAFÍA (PLACEHOLDER) ---
-     Pareja provisional con carácter editorial (ref. tuttocotte / clayimports):
-     display serif con personalidad + cuerpo sans neutro. Se autohospedan con
-     next/font (ver layout.tsx), sin request a Google Fonts en runtime. */
-  --font-display: var(--font-display-placeholder), Georgia, "Times New Roman", serif;
-  --font-body:    var(--font-body-placeholder), system-ui, -apple-system, sans-serif;
+  /* --- TIPOGRAFÍA ---
+     General Sans (títulos, mayúscula — reemplazo temporal de Degular, ver
+     PENDIENTE-TIPOGRAFIA.md) + PP Fraktion Mono (kickers/nav/CTA, mayúscula,
+     vía el slot font-mono nativo de Tailwind) + PP Telegraf (cuerpo de texto,
+     minúscula). Autohospedadas con next/font/local (ver layout.tsx), sin
+     request a Google Fonts en runtime. */
+  --font-display: var(--font-heading), "Helvetica Neue", Arial, sans-serif;
+  --font-body:    var(--font-telegraf), system-ui, -apple-system, sans-serif;
   --font-sans:    var(--font-body); /* default de body */
+  --font-mono:    var(--font-fraktion), ui-monospace, "SFMono-Regular", monospace;
 
   /* --- ESCALA TIPOGRÁFICA --- */
   --text-h1: clamp(2.2rem, 5vw, 3.75rem);
@@ -32,7 +38,7 @@
   --text-h3--line-height: 1.2;
 
   /* --- LAYOUT --- */
-  --radius: 4px; /* placeholder — ajustar según branding */
+  --radius: 14px; /* redondeo visible pero contenido, acorde a la identidad minimalista */
   --transition: 200ms ease;
 }
 
@@ -131,6 +137,43 @@ h1, h2, h3, h4 {
   }
   .hero-rise {
     animation: hero-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Entrada del header: desvanecido simple al cargar la página. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes header-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .header-fade {
+    animation: header-fade 700ms ease both;
+  }
+}
+
+/* Sello "Desde 1955" del Hero: efecto de trazo, se revela de izquierda a
+   derecha como si se estuviera escribiendo (clip-path, no hay stroke real
+   en el SVG porque es un logo con relleno, no un trazo vectorial). Anima
+   apenas monta (el Hero siempre está arriba de todo, visible al cargar) —
+   NO depende de IntersectionObserver. Para una copia de este sello más
+   abajo en la página (fuera del viewport inicial) no reusar esta clase:
+   el gatillado por scroll con clip-path resultó poco confiable en pruebas;
+   usar el <Reveal> estándar (fade simple) en su lugar. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-write {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .hero-write {
+    animation: hero-write 1100ms 500ms cubic-bezier(0.65, 0, 0.35, 1) both;
   }
 }
 

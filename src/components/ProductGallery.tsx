@@ -20,9 +20,9 @@ export function ProductGallery({ images, dark = false, className = "" }: Product
   const [active, setActive] = useState(0);
   const current = images[active] ?? images[0];
 
-  const frameCls = dark ? "border-white/20 bg-white/5" : "border-border bg-surface";
+  const frameCls = dark ? "border-bg/20 bg-bg/5" : "border-border bg-surface";
   const thumbInactiveCls = dark
-    ? "border-white/20 hover:border-accent"
+    ? "border-bg/20 hover:border-surface"
     : "border-border hover:border-accent/50";
 
   return (

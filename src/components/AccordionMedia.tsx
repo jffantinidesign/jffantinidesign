@@ -53,7 +53,7 @@ export function AccordionMedia({
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
         {reverse && <Reveal>{mediaBlock}</Reveal>}
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
+          <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
           <h2 id={id} className="mt-3 text-h2 text-text">
             {titulo}
           </h2>

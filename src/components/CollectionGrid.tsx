@@ -6,14 +6,15 @@ import { Reveal } from "@/components/Reveal";
 interface CollectionGridProps {
   items: TileItem[];
   ratio?: Ratio;
-  /** Columnas en desktop (2, 3 o 4). */
-  columns?: 2 | 3 | 4;
+  /** Columnas en desktop (2, 3, 4 o 5). */
+  columns?: 2 | 3 | 4 | 5;
 }
 
-const colClass: Record<2 | 3 | 4, string> = {
+const colClass: Record<2 | 3 | 4 | 5, string> = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 lg:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",
+  5: "sm:grid-cols-2 lg:grid-cols-5",
 };
 
 /**
@@ -42,7 +43,7 @@ export function CollectionGrid({ items, ratio = "4/3", columns = 3 }: Collection
                   className="group block rounded-[var(--radius)] transition-transform duration-200 hover:-translate-y-1"
                 >
                   {inner}
-                  <span className="mt-2 inline-block text-sm font-semibold text-accent">
+                  <span className="mt-2 inline-block font-mono text-sm font-semibold text-accent">
                     Ver más →
                   </span>
                 </Link>

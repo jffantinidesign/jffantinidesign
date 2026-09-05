@@ -10,7 +10,7 @@ Podés responder este documento tal cual, o mandarnos los materiales por WhatsAp
 
 - [ ] **Logo** en vectorial (`.svg` o `.ai`/`.pdf`). Versión principal + versión monocroma (para el pie de página oscuro).
 - [ ] **Paleta de colores** definitiva (códigos exactos, ej. `#C8102E`). Hoy usamos un rojo/gris provisorio cercano a la identidad actual.
-- [ ] **Tipografías** de la marca (títulos y cuerpo). Si son de pago, el archivo o la licencia; si son de Google Fonts, el nombre.
+- [ ] **Tipografías** de la marca (títulos y cuerpo). El manual pide Degular para títulos, pero los archivos que tenemos son la versión demo/trial (sin tildes ni ñ) — necesitamos la licencia retail completa, o confirmar si usamos una alternativa libre (hoy el sitio usa General Sans, gratuita, como reemplazo temporal). Ver detalle en `PENDIENTE-TIPOGRAFIA.md`.
 - [ ] Cualquier guía de uso (cómo NO usar el logo, márgenes, etc.), si existe.
 
 > Cuando llegue esto, actualizamos **un solo bloque** de configuración y todo el sitio toma la identidad nueva.

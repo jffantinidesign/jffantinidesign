@@ -5,8 +5,8 @@ type Background = "bg" | "surface" | "dark" | "accent";
 const backgrounds: Record<Background, string> = {
   bg: "bg-bg text-text",
   surface: "bg-surface text-text",
-  dark: "bg-dark text-white",
-  accent: "bg-accent text-white",
+  dark: "bg-dark text-bg",
+  accent: "bg-accent text-bg",
 };
 
 interface SectionProps {

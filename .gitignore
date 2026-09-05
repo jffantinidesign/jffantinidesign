@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# brand manual source assets (raw files, not used by the app directly)
+/Recursos

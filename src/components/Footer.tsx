@@ -1,26 +1,38 @@
 import Link from "next/link";
+import Image from "next/image";
 import { NAV, CONTACT, whatsappLink } from "@/lib/site";
 import { footer } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="bg-dark text-white/85">
+    <footer className="bg-dark text-bg/85">
       <div className="container-app grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {/* Marca */}
         <div>
-          <div className="flex h-12 w-40 items-center justify-center rounded-[var(--radius)] border border-white/20 text-xs text-white/60">
-            Logo Tejas Fantini
-          </div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">{footer.tagline}</p>
+          <Image
+            src="/brand/logo/Fantini-Isologotipo-hueso.svg"
+            alt="Tejas Fantini"
+            width={160}
+            height={53}
+            className="h-auto w-40"
+          />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-bg/70">{footer.tagline}</p>
+          <Image
+            src="/brand/sellos/Fantini-1955-hueso.svg"
+            alt="Desde 1955"
+            width={96}
+            height={96}
+            className="mt-6 h-16 w-16 opacity-90"
+          />
         </div>
 
         {/* Navegación */}
         <nav aria-label="Pie de página">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-white">Navegación</h2>
+          <h2 className="font-mono text-sm font-semibold uppercase tracking-wide text-bg">Navegación</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-white/70 transition-colors hover:text-white">
+                <Link href={item.href} className="text-bg/70 transition-colors hover:text-bg">
                   {item.label}
                 </Link>
               </li>
@@ -30,21 +42,21 @@ export function Footer() {
 
         {/* Contacto */}
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-white">Contacto</h2>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
+          <h2 className="font-mono text-sm font-semibold uppercase tracking-wide text-bg">Contacto</h2>
+          <ul className="mt-4 space-y-2 text-sm text-bg/70">
             <li>{CONTACT.address}</li>
             <li>
-              <a href={`tel:${CONTACT.phoneDisplay.replace(/\s/g, "")}`} className="hover:text-white">
+              <a href={`tel:${CONTACT.phoneDisplay.replace(/\s/g, "")}`} className="hover:text-bg">
                 {CONTACT.phoneDisplay}
               </a>
             </li>
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-bg">
                 WhatsApp: {CONTACT.whatsappDisplay}
               </a>
             </li>
             <li>
-              <a href={`mailto:${CONTACT.email}`} className="hover:text-white">
+              <a href={`mailto:${CONTACT.email}`} className="hover:text-bg">
                 {CONTACT.email}
               </a>
             </li>
@@ -53,26 +65,26 @@ export function Footer() {
 
         {/* Redes + horarios */}
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-white">Seguinos</h2>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
+          <h2 className="font-mono text-sm font-semibold uppercase tracking-wide text-bg">Seguinos</h2>
+          <ul className="mt-4 space-y-2 text-sm text-bg/70">
             <li>
-              <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-bg">
                 Instagram {CONTACT.instagramHandle}
               </a>
             </li>
             <li>
-              <a href={CONTACT.instagramLadrillos} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+              <a href={CONTACT.instagramLadrillos} target="_blank" rel="noopener noreferrer" className="hover:text-bg">
                 Fantini Ladrillos Cerámicos
               </a>
             </li>
           </ul>
-          <h2 className="mt-6 text-sm font-semibold uppercase tracking-wide text-white">Horarios</h2>
-          <p className="mt-3 text-sm text-white/70">{CONTACT.horarios}</p>
+          <h2 className="mt-6 font-mono text-sm font-semibold uppercase tracking-wide text-bg">Horarios</h2>
+          <p className="mt-3 text-sm text-bg/70">{CONTACT.horarios}</p>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-app py-6 text-xs text-white/60">{footer.legal}</div>
+      <div className="border-t border-bg/10">
+        <div className="container-app py-6 text-xs text-bg/60">{footer.legal}</div>
       </div>
     </footer>
   );

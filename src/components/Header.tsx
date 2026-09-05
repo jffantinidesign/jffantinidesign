@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
 import { Button } from "@/components/Button";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 
 export function Header() {
   const pathname = usePathname();
@@ -32,13 +32,20 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-bg/95 backdrop-blur transition-shadow duration-200 ${
+      className={`header-fade sticky top-0 z-40 bg-dark/95 backdrop-blur transition-shadow duration-200 ${
         scrolled ? "shadow-sm" : ""
       }`}
     >
       <div className="container-app flex items-center justify-between gap-4 py-3">
         <Link href="/" aria-label="Tejas Fantini — Inicio" className="block w-32 shrink-0 sm:w-40">
-          <ImagePlaceholder ratio="3/1" label="Logo Tejas Fantini" rounded={false} />
+          <Image
+            src="/brand/logo/Fantini-Isologotipo-hueso.svg"
+            alt="Tejas Fantini"
+            width={160}
+            height={53}
+            className="h-auto w-full"
+            priority
+          />
         </Link>
 
         {/* Nav desktop */}
@@ -55,8 +62,8 @@ export function Header() {
                   href={item.href}
                   aria-expanded={productsOpen}
                   aria-haspopup="true"
-                  className={`flex items-center gap-1 rounded-[var(--radius)] px-3 py-2 text-sm font-medium transition-colors hover:text-accent ${
-                    isActive(item.href) ? "text-accent" : "text-text"
+                  className={`flex items-center gap-1 rounded-[var(--radius)] px-3 py-2 font-mono text-sm font-medium uppercase tracking-wide transition-colors hover:text-surface ${
+                    isActive(item.href) ? "text-surface" : "text-bg"
                   }`}
                 >
                   {item.label}
@@ -88,8 +95,8 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-[var(--radius)] px-3 py-2 text-sm font-medium transition-colors hover:text-accent ${
-                  isActive(item.href) ? "text-accent" : "text-text"
+                className={`rounded-[var(--radius)] px-3 py-2 font-mono text-sm font-medium uppercase tracking-wide transition-colors hover:text-surface ${
+                  isActive(item.href) ? "text-surface" : "text-bg"
                 }`}
               >
                 {item.label}
@@ -108,7 +115,7 @@ export function Header() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           onClick={() => setMobileOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-[var(--radius)] text-text md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-[var(--radius)] text-bg md:hidden"
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
             {mobileOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -121,7 +128,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Principal (móvil)"
-          className="border-t border-border bg-bg md:hidden"
+          className="border-t border-bg/10 bg-dark md:hidden"
         >
           <ul className="container-app flex flex-col gap-1 py-4">
             {NAV.map((item) => (
@@ -129,18 +136,18 @@ export function Header() {
                 <Link
                   href={item.href}
                   className={`block rounded-[var(--radius)] px-2 py-2.5 text-base font-medium ${
-                    isActive(item.href) ? "text-accent" : "text-text"
+                    isActive(item.href) ? "text-surface" : "text-bg"
                   }`}
                 >
                   {item.label}
                 </Link>
                 {"children" in item && item.children && (
-                  <ul className="ml-4 border-l border-border">
+                  <ul className="ml-4 border-l border-bg/20">
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className="block px-3 py-2 text-sm text-text-muted hover:text-accent"
+                          className="block px-3 py-2 text-sm text-bg/70 hover:text-surface"
                         >
                           {child.label}
                         </Link>

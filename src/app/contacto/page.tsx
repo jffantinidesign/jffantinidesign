@@ -25,7 +25,7 @@ export default function ContactoPage() {
       />
 
       <Section background="surface">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">{hero.kicker}</p>
+        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{hero.kicker}</p>
         <h1 className="mt-4 text-h1 text-text">{hero.titulo}</h1>
         <p className="mt-5 max-w-2xl text-lg text-text-muted">{hero.subcopy}</p>
       </Section>

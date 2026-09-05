@@ -48,7 +48,7 @@ export function SplitStory({
   const textBlock = (
     <div className="flex items-center">
       <Reveal className="px-6 py-12 sm:px-10 lg:px-16 lg:py-20">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
+        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
         <h2 id={id} className="mt-3 text-h2 text-text">
           {titulo}
         </h2>

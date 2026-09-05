@@ -19,6 +19,8 @@ export interface TileItem {
   descripcion: string;
   imgLabel: string; // label del ImagePlaceholder
   href?: string;
+  /** Etiqueta corta arriba del nombre (ref. secciones tipo SplitStory). */
+  kicker?: string;
   /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto. */
   img?: string;
   /** Imagen de reposo, visible antes del hover — reemplazar por foto real de producto. */
@@ -33,67 +35,38 @@ export const home = {
       "Fábrica de tejas coloniales cerámicas con más de 60 años de oficio en Colonia Caroya, Córdoba. Fabricación propia. Conocé nuestras tejas y la nueva línea de celosías.",
   },
   hero: {
-    kicker: "Colonia Caroya, Córdoba",
-    titulo: `Tejas cerámicas con ${TRAYECTORIA_ANIOS} años de oficio.`,
-    subcopy:
-      "Fabricamos tejas coloniales de cerámica con la misma dedicación de siempre. Ahora sumamos las celosías: una forma nueva de dividir ambientes sin obra pesada.",
-    ctaPrimario: { label: "Ver productos", href: "/productos" },
-    ctaSecundario: { label: "Pedir presupuesto", href: "/contacto" },
-    imgLabel: "Foto: techo terminado con tejas Fantini",
+    titulo: "Tejas y Celosías",
+    cta: { label: "Ver celosías", href: "/productos/celosias" },
+    img: "/images/home-hero.jpg",
+    imgLabel: "Foto: textura de celosía cerámica, molde tradicional Fantini",
   },
   lineas: {
-    titulo: "Dos líneas, un mismo oficio",
+    titulo: "Dos líneas de materia y diseño",
+    subcopy:
+      "El mismo cerámico de fabricación propia, pensado para dos usos distintos. Bajá para descubrir cada línea.",
     items: [
       {
-        nombre: "Tejas",
-        descripcion:
-          "La línea tradicional: tejas coloniales cerámicas para techos que duran generaciones.",
-        imgLabel: "Foto: tejas coloniales apiladas",
-        img: "/images/tejas-referencia.jpg",
-        imgReposo: "/images/tejas-reposo.png",
-        href: "/productos/tejas",
-      },
-      {
         nombre: "Celosías",
-        descripcion:
-          "El lanzamiento: divisores de ambiente de cerámica, una alternativa moderna al Durlock.",
+        kicker: "El lanzamiento",
+        descripcion: "Divisores cerámicos que separan sin cerrar. Puertas adentro y afuera.",
         imgLabel: "Foto: celosía cerámica dividiendo un ambiente",
         img: "/images/celosias-referencia.jpg",
         imgReposo: "/images/celosias-reposo.png",
         href: "/productos/celosias",
       },
+      {
+        nombre: "Tejas",
+        kicker: "La línea tradicional",
+        descripcion: "Tejas coloniales cerámicas de fabricación propia. La cobertura de siempre.",
+        imgLabel: "Foto: tejas coloniales apiladas",
+        img: "/images/tejas-referencia.jpg",
+        imgReposo: "/images/tejas-reposo.png",
+        href: "/productos/tejas",
+      },
     ] satisfies TileItem[],
   },
-  porque: {
-    titulo: "Por qué Fantini",
-    items: [
-      {
-        titulo: "60 años de trayectoria",
-        descripcion:
-          "Tres generaciones fabricando tejas cerámicas en Colonia Caroya. El oficio no se improvisa.",
-      },
-      {
-        titulo: "Fabricación propia",
-        descripcion:
-          "Producimos en nuestra planta, de principio a fin. Controlamos cada pieza que sale.",
-      },
-      {
-        titulo: "Asesoramiento real",
-        descripcion:
-          "Te ayudamos a elegir el producto y la cantidad justa para tu proyecto, sin vueltas.",
-      },
-      {
-        titulo: "Calidad del cerámico",
-        descripcion:
-          "Material natural, resistente y estable en el tiempo. Estética que mejora con los años.",
-      },
-    ] satisfies ValueItem[],
-  },
   trayectoria: {
-    dato: `${TRAYECTORIA_ANIOS}`,
-    unidad: "años",
-    frase:
-      "Seis décadas cociendo barro en Colonia Caroya. Cada teja lleva ese oficio adentro.",
+    frase: "Más de seis décadas de dedicación a la materia y al diseño.",
     /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de la fábrica/horno. */
     img: "/images/trayectoria-fondo.jpg",
     imgLabel: "Foto: textura de tejas coloniales de barro cocido",
@@ -102,7 +75,16 @@ export const home = {
     titulo: "Lo que dicen nuestros clientes",
     // Calificación real de Google (ver site.ts RATING). No fabricar reseñas.
     resumen: "4,6★ en Google · más de 60 opiniones",
-    reseñas: [] as { autor: string; texto: string }[],
+    // Reseñas reales de Google, pasadas por el usuario el 2026-09-05 (capturas de pantalla).
+    reseñas: [
+      { autor: "Marcelo Gomez", texto: "Excelente atención, los mejores precios de la zona." },
+      {
+        autor: "Juan Manuel Martinez",
+        texto:
+          "Excelente atención. Fui a comprar solamente 300 tejas y me atendieron como si fuera el mejor cliente que les compra 5000 ladrillos por semana....",
+      },
+      { autor: "Oscar D'Antona", texto: "Incredible customer service, Kevin was very efficient helpful and polite" },
+    ] as { autor: string; texto: string }[],
     pendiente: "[PENDIENTE: sumar 2–3 reseñas reales de Google verificadas]",
   },
   ctaFinal: {
@@ -132,6 +114,15 @@ export const nosotros = {
       "Con los años sumamos oficio, máquinas y una línea hermana de ladrillos cerámicos. Hoy damos un paso más con las celosías, llevando el mismo material noble a los espacios interiores.",
     ],
     imgLabel: "Foto histórica: la fábrica Fantini / horno original",
+  },
+  materiaYDiseno: {
+    kicker: "Nueva etapa",
+    titulo: "Materia y diseño",
+    parrafos: [
+      "En Fantini la materia siempre fue el punto de partida: el barro, el horno, el oficio de moldear y cocer una pieza que dure. “Materia y diseño” pone en palabras lo que ya hacíamos, pero mirado desde otro lugar — no alcanza con que una pieza sea resistente, también tiene que aportar carácter a un proyecto.",
+      "Por eso esta etapa habla más de cerca con estudios de arquitectura y diseñadores de interiores: quienes piensan el espacio, la luz y la textura como parte del proyecto desde el principio. Las celosías son la expresión más clara de ese cruce entre oficio y diseño — modularidad, ritmo y materialidad cerámica al servicio de la arquitectura.",
+    ],
+    pendiente: "[PENDIENTE: sumar proyectos y estudios de arquitectura reales que ya trabajaron con Fantini]",
   },
   hitos: {
     titulo: "Hitos",
@@ -306,6 +297,19 @@ export const celosias = {
       { criterio: "Mantenimiento", celosia: "Prácticamente nulo [PENDIENTE]", durlock: "Requiere pintura y reparaciones" },
       { criterio: "Luz y ventilación", celosia: "Deja pasar luz y aire", durlock: "Cierra por completo" },
     ],
+  },
+  modelos: {
+    titulo: "Modelos de celosía",
+    subcopy: "Cinco diseños de celosía cerámica, pensados para combinarse entre sí o usarse como pieza única.",
+    pendiente: "[PENDIENTE: fotos y ficha técnica real de cada modelo]",
+    // Nombres reales del manual de marca — descripciones a confirmar por modelo.
+    items: [
+      { nombre: "Quadrado", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Quadrado" },
+      { nombre: "Cobogó", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Cobogó" },
+      { nombre: "Triángulo", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Triángulo" },
+      { nombre: "2S", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo 2S" },
+      { nombre: "Lua", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Lua" },
+    ] satisfies TileItem[],
   },
   usos: {
     titulo: "Dónde se usa",

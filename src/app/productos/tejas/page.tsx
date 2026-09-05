@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { tejas } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
@@ -41,7 +42,7 @@ export default function TejasPage() {
       <Section background="surface">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">
               {hero.kicker}
             </p>
             <h1 className="mt-4 text-h1 text-text">{hero.titulo}</h1>
@@ -114,11 +115,19 @@ export default function TejasPage() {
       </Section>
 
       {/* CTA */}
-      <Section background="accent">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <Section background="accent" full className="relative isolate overflow-hidden">
+        <Image
+          src="/brand/patterns/Fantini-Pattern-negativo.png"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-10"
+        />
+        <div className="container-app flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <h2 className="text-h2 text-white">{cta.titulo}</h2>
-            <p className="mt-2 text-white/85">{cta.subcopy}</p>
+            <h2 className="text-h2 text-bg">{cta.titulo}</h2>
+            <p className="mt-2 text-bg/85">{cta.subcopy}</p>
           </div>
           <Button href={cta.cta.href} variant="dark" className="shrink-0">
             {cta.cta.label}

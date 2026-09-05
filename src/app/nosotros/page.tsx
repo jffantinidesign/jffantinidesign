@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { nosotros } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function NosotrosPage() {
-  const { hero, manifiesto, hitos, valores, cta } = nosotros;
+  const { hero, manifiesto, materiaYDiseno, hitos, valores, cta } = nosotros;
 
   return (
     <>
@@ -27,7 +28,7 @@ export default function NosotrosPage() {
 
       {/* Hero de sección */}
       <Section background="surface">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">{hero.kicker}</p>
+        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{hero.kicker}</p>
         <h1 className="mt-4 text-h1 text-text">{hero.titulo}</h1>
         <p className="mt-5 max-w-2xl text-lg text-text-muted">{hero.subcopy}</p>
       </Section>
@@ -50,6 +51,44 @@ export default function NosotrosPage() {
           <Reveal>
             <ImagePlaceholder ratio="4/3" label={manifiesto.imgLabel} />
           </Reveal>
+        </div>
+      </Section>
+
+      {/* Materia y Diseño — posicionamiento hacia arquitectos y diseñadores de interiores */}
+      <Section background="dark" aria-labelledby="materia-titulo" full className="relative isolate overflow-hidden">
+        <Image
+          src="/brand/patterns/Fantini-Pattern-negativo.png"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-10"
+        />
+        <div className="container-app grid grid-cols-1 items-start gap-10 lg:grid-cols-[auto_1fr]">
+          <Image
+            src="/brand/logo/Fantini-Isotipo-hueso.svg"
+            alt=""
+            aria-hidden="true"
+            width={96}
+            height={96}
+            className="h-16 w-16 opacity-90 lg:h-20 lg:w-20"
+          />
+          <div>
+            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">
+              {materiaYDiseno.kicker}
+            </p>
+            <h2 id="materia-titulo" className="mt-3 text-h2 text-bg">
+              {materiaYDiseno.titulo}
+            </h2>
+            <div className="mt-6 max-w-2xl space-y-4">
+              {materiaYDiseno.parrafos.map((p, i) => (
+                <p key={i} className="text-base leading-relaxed text-bg/80">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <p className="mt-6 text-xs text-bg/50">{materiaYDiseno.pendiente}</p>
+          </div>
         </div>
       </Section>
 
@@ -85,9 +124,17 @@ export default function NosotrosPage() {
       </Section>
 
       {/* CTA */}
-      <Section background="accent">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <h2 className="text-h2 text-white">{cta.titulo}</h2>
+      <Section background="accent" full className="relative isolate overflow-hidden">
+        <Image
+          src="/brand/patterns/Fantini-Pattern-negativo.png"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-10"
+        />
+        <div className="container-app flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <h2 className="text-h2 text-bg">{cta.titulo}</h2>
           <Button href={cta.cta.href} variant="dark" className="shrink-0">
             {cta.cta.label}
           </Button>

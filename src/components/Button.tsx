@@ -4,13 +4,13 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 type Variant = "primary" | "ghost" | "dark";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius)] px-6 py-3 text-sm font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius)] px-6 py-3 font-mono text-sm font-semibold uppercase tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
-  // Rojo Fantini (placeholder). Texto blanco: contraste AA verificado.
-  primary: "bg-accent text-white hover:bg-accent-hover",
+  // Marrón oscuro de marca sobre texto hueso (regla de contraste del manual).
+  primary: "bg-accent text-bg hover:bg-accent-hover focus-visible:outline-bg",
   ghost: "border border-border text-text hover:bg-surface",
-  dark: "bg-dark text-white hover:opacity-90",
+  dark: "bg-dark text-bg hover:opacity-90 focus-visible:outline-bg",
 };
 
 type CommonProps = { variant?: Variant; children: ReactNode; className?: string };
