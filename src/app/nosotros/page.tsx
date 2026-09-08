@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function NosotrosPage() {
-  const { hero, manifiesto, materiaYDiseno, hitos, valores, cta } = nosotros;
+  const { hero, manifiesto, materiaYDiseno, mirada, hitos, cta } = nosotros;
 
   return (
     <>
@@ -26,11 +26,23 @@ export default function NosotrosPage() {
         ])}
       />
 
-      {/* Hero de sección */}
-      <Section background="surface">
-        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{hero.kicker}</p>
-        <h1 className="mt-4 text-h1 text-text">{hero.titulo}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-text-muted">{hero.subcopy}</p>
+      {/* Hero de sección — foto de teja de fondo con overlay y texto claro */}
+      <Section background="dark" full className="relative isolate overflow-hidden">
+        <Image
+          src={hero.img}
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-dark/90 via-dark/70 to-dark/40" />
+        <div className="container-app">
+          <p className="font-mono text-sm font-semibold uppercase tracking-widest text-bg/80">{hero.kicker}</p>
+          <h1 className="mt-4 text-h1 text-bg">{hero.titulo}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-bg/85">{hero.subcopy}</p>
+        </div>
       </Section>
 
       {/* Manifiesto / historia */}
@@ -49,7 +61,19 @@ export default function NosotrosPage() {
             ))}
           </div>
           <Reveal>
-            <ImagePlaceholder ratio="4/3" label={manifiesto.imgLabel} />
+            {manifiesto.img ? (
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius)] border border-border">
+                <Image
+                  src={manifiesto.img}
+                  alt={manifiesto.imgLabel}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <ImagePlaceholder ratio="4/3" label={manifiesto.imgLabel} />
+            )}
           </Reveal>
         </div>
       </Section>
@@ -92,6 +116,42 @@ export default function NosotrosPage() {
         </div>
       </Section>
 
+      {/* Nuestra mirada — por qué materia y diseño (bajada de la presentación).
+          Fondo oscuro con la grilla del manual y tarjetas translúcidas. */}
+      <Section background="dark" className="bg-grid" aria-labelledby="mirada-titulo">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-bg/70">
+              {mirada.kicker}
+            </p>
+            <h2 id="mirada-titulo" className="mt-3 text-h2 text-bg">
+              {mirada.titulo}
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-bg/80">{mirada.intro}</p>
+          </div>
+          <Reveal variant="right">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius)] border border-border">
+              <Image
+                src={mirada.img}
+                alt={mirada.imgLabel}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {mirada.items.map((item, i) => (
+            <Reveal key={item.titulo} delay={i * 60}>
+              <Card titulo={item.titulo} tone="dark">
+                {item.descripcion}
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
       {/* Hitos — solo si hay datos reales (§5.3). */}
       {hitos.items.length > 0 && (
         <Section background="surface" aria-labelledby="hitos-titulo">
@@ -108,20 +168,6 @@ export default function NosotrosPage() {
           </ul>
         </Section>
       )}
-
-      {/* Valores */}
-      <Section background={hitos.items.length > 0 ? "bg" : "surface"} aria-labelledby="valores-titulo">
-        <h2 id="valores-titulo" className="text-h2 text-text">
-          {valores.titulo}
-        </h2>
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {valores.items.map((item, i) => (
-            <Reveal key={item.titulo} delay={i * 60}>
-              <Card titulo={item.titulo}>{item.descripcion}</Card>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
 
       {/* CTA */}
       <Section background="accent" full className="relative isolate overflow-hidden">

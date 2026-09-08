@@ -23,11 +23,16 @@ export const CONTACT = {
   email: "info@tejasfantini.com.ar", // placeholder
   // [PENDIENTE: teléfono fijo real]
   phoneDisplay: "+54 3525 00-0000", // placeholder
-  // [PENDIENTE: dirección real de la fábrica]
-  address: "Colonia Caroya, Córdoba, Argentina", // parcial
+  // Dirección real de la fábrica, confirmada por el cliente.
+  address: "C. 39 1500, X5223 Colonia Caroya, Córdoba",
+  streetAddress: "C. 39 1500",
+  postalCode: "X5223",
   addressLocality: "Colonia Caroya",
   addressRegion: "Córdoba",
   addressCountry: "AR",
+  // Link de Google Maps para "Ver en el mapa" / embed de la sección de contacto.
+  mapsQuery: "C. 39 1500, X5223 Colonia Caroya, Córdoba, Argentina",
+  mapsShareUrl: "https://share.google/6OmtpQf3m2teaEpGe",
   // [PENDIENTE: horarios reales de atención]
   horarios: "Lunes a viernes de 8 a 17 h — [PENDIENTE: confirmar]",
   // Redes reales de la marca.

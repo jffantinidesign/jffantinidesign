@@ -1,13 +1,23 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Ratio, TileItem } from "@/lib/content";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { Reveal } from "@/components/Reveal";
+import { TouchRevealTile } from "@/components/TouchRevealTile";
 
 interface CollectionGridProps {
   items: TileItem[];
   ratio?: Ratio;
   /** Columnas en desktop (2, 3, 4 o 5). */
   columns?: 2 | 3 | 4 | 5;
+  /**
+   * Cómo encaja la imagen del tile:
+   * - "cover" (por defecto): foto que llena el marco (usos, colecciones).
+   * - "contain": ilustración/ícono embebido sin recuadro (modelos de celosía).
+   */
+  fit?: "cover" | "contain";
+  /** Tono de los textos según el fondo de la sección. */
+  tone?: "light" | "dark";
 }
 
 const colClass: Record<2 | 3 | 4 | 5, string> = {
@@ -17,20 +27,83 @@ const colClass: Record<2 | 3 | 4 | 5, string> = {
   5: "sm:grid-cols-2 lg:grid-cols-5",
 };
 
+const ratioClass: Record<Ratio, string> = {
+  "16/9": "aspect-[16/9]",
+  "4/3": "aspect-[4/3]",
+  "1/1": "aspect-square",
+  "3/4": "aspect-[3/4]",
+  "3/1": "aspect-[3/1]",
+};
+
 /**
  * Grilla de tiles imagen + nombre (+ descripción). Reutilizable para
  * Colecciones/tipos de teja/modelos de celosía/usos (ref. tuttocotte).
+ * Si el `TileItem` trae `img` se muestra la imagen; si no, cae al placeholder.
  */
-export function CollectionGrid({ items, ratio = "4/3", columns = 3 }: CollectionGridProps) {
+export function CollectionGrid({ items, ratio = "4/3", columns = 3, fit = "cover", tone = "light" }: CollectionGridProps) {
+  const dark = tone === "dark";
+  const perColSizes =
+    columns >= 5
+      ? "(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+      : columns === 4
+        ? "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+        : "(min-width: 640px) 50vw, 100vw";
+
   return (
     <ul className={`grid grid-cols-1 gap-6 ${colClass[columns]}`}>
       {items.map((item, i) => {
+        const media = !item.img ? (
+          <ImagePlaceholder ratio={ratio} label={item.imgLabel} />
+        ) : fit === "contain" ? (
+          // Ilustración/ícono de marca (SVG) embebido sin recuadro: la pieza
+          // "flota" sobre el fondo de la sección. Se sirve como <img> para
+          // evitar la config dangerouslyAllowSVG de next/image (asset local).
+          // Si además hay una foto real de producto (`imgReposo` guarda el
+          // ícono de reposo y `img` la foto), al pasar el cursor el ícono se
+          // desvanece y aparece la foto — mismo módulo, sin recuadro.
+          <div className={`relative ${ratioClass[ratio]} w-full`}>
+            {item.imgReposo && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={item.imgReposo}
+                alt=""
+                aria-hidden={true}
+                className="absolute inset-0 h-full w-full object-contain p-3 opacity-100 transition-opacity duration-500 group-hover:opacity-0 group-[&.is-touched]:opacity-0"
+                loading="lazy"
+              />
+            )}
+            <Image
+              src={item.img}
+              alt={item.imgLabel}
+              fill
+              sizes={perColSizes}
+              className={`object-contain p-3 transition-opacity duration-500 ${
+                item.imgReposo
+                  ? "opacity-0 group-hover:opacity-100 group-[&.is-touched]:opacity-100"
+                  : "opacity-100"
+              }`}
+            />
+          </div>
+        ) : (
+          <div className={`relative ${ratioClass[ratio]} w-full overflow-hidden rounded-[var(--radius)] border border-border`}>
+            <Image
+              src={item.img}
+              alt={item.imgLabel}
+              fill
+              sizes={perColSizes}
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        );
+
         const inner = (
           <>
-            <ImagePlaceholder ratio={ratio} label={item.imgLabel} />
-            <h3 className="mt-4 text-h3 text-text">{item.nombre}</h3>
+            {media}
+            <h3 className={`mt-4 text-h3 ${dark ? "text-bg" : "text-text"}`}>{item.nombre}</h3>
             {item.descripcion && (
-              <p className="mt-1 text-sm leading-relaxed text-text-muted">{item.descripcion}</p>
+              <p className={`mt-1 text-sm leading-relaxed ${dark ? "text-bg/70" : "text-text-muted"}`}>
+                {item.descripcion}
+              </p>
             )}
           </>
         );
@@ -48,7 +121,12 @@ export function CollectionGrid({ items, ratio = "4/3", columns = 3 }: Collection
                   </span>
                 </Link>
               ) : (
-                inner
+                <TouchRevealTile
+                  className="group block transition-transform duration-300 hover:-translate-y-1"
+                  touchedClassName="-translate-y-1"
+                >
+                  {inner}
+                </TouchRevealTile>
               )}
             </Reveal>
           </li>

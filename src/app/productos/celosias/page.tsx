@@ -7,6 +7,7 @@ import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { CollectionGrid } from "@/components/CollectionGrid";
 import { ProductGallery } from "@/components/ProductGallery";
+import { UsosGallery } from "@/components/UsosGallery";
 import { SplitStory } from "@/components/SplitStory";
 import { AccordionMedia } from "@/components/AccordionMedia";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
@@ -41,35 +42,42 @@ export default function CelosiasPage() {
       <Section background="dark" className="overflow-hidden">
         <div className="hero-rise grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
-            <span className="inline-block rounded-full bg-accent px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-bg">
-              {hero.kicker}
-            </span>
-            <h1 className="mt-5 text-h1 text-bg">{hero.titulo}</h1>
+            <h1 className="text-h1 text-bg">{hero.titulo}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-bg/80">{hero.subcopy}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={hero.ctaPrimario.href}>{hero.ctaPrimario.label}</Button>
-              <Button href={hero.ctaSecundario.href} variant="ghost" className="!border-bg/30 !text-bg hover:!bg-bg/10">
-                {hero.ctaSecundario.label}
-              </Button>
+            <div className="mt-8">
+              <Button href={hero.cta.href}>{hero.cta.label}</Button>
             </div>
           </div>
-          <ProductGallery images={hero.imagenes} dark />
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-16 -inset-y-24 -z-10 opacity-[0.16]"
+              style={{
+                backgroundImage: "url(/brand/patterns/Fantini-Pattern-negativo.png)",
+                backgroundSize: "260%",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
+            />
+            <ProductGallery images={hero.imagenes} dark />
+          </div>
         </div>
       </Section>
 
-      {/* Modelos disponibles — protagonismo temprano para los 5 diseños del manual */}
-      <Section background="bg" aria-labelledby="modelos-titulo" id="modelos">
+      {/* Modelos disponibles — fondo oscuro con grilla del manual; los íconos
+          de cada modelo flotan sobre la trama (sin recuadros) */}
+      <Section background="dark" className="bg-grid" aria-labelledby="modelos-titulo" id="modelos">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 id="modelos-titulo" className="text-h2 text-text">
+            <h2 id="modelos-titulo" className="text-h2 text-bg">
               {modelos.titulo}
             </h2>
-            <p className="mt-2 max-w-2xl text-text-muted">{modelos.subcopy}</p>
+            <p className="mt-2 max-w-2xl text-bg/70">{modelos.subcopy}</p>
           </div>
-          <p className="text-xs text-text-muted">{modelos.pendiente}</p>
+          <p className="text-xs text-bg/50">{modelos.pendiente}</p>
         </div>
         <div className="mt-10">
-          <CollectionGrid items={modelos.items} ratio="1/1" columns={5} />
+          <CollectionGrid items={modelos.items} ratio="1/1" columns={5} fit="contain" tone="dark" />
         </div>
       </Section>
 
@@ -85,41 +93,56 @@ export default function CelosiasPage() {
         background="bg"
       />
 
-      {/* Ventajas vs Durlock (comparativa) */}
-      <Section background="surface" aria-labelledby="ventajas-titulo">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 id="ventajas-titulo" className="text-h2 text-text">
-            {ventajas.titulo}
-          </h2>
-          <p className="text-xs text-text-muted">{ventajas.pendiente}</p>
-        </div>
-        {/* Encabezado de columnas — visible desde tablet, las tarjetas llevan su propia etiqueta en mobile */}
-        <div className="mt-8 hidden gap-4 px-5 sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr]">
-          <span />
-          <span className="text-h3 text-accent">Celosía cerámica</span>
-          <span className="text-h3 text-text-muted">Durlock</span>
-        </div>
+      {/* Ventajas vs Durlock (comparativa) — fondo oscuro con el patrón del manual */}
+      <Section
+        background="dark"
+        full
+        aria-labelledby="ventajas-titulo"
+        className="relative isolate overflow-hidden"
+      >
+        <Image
+          src="/brand/patterns/Fantini-Pattern-negativo.png"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-10"
+        />
+        <div className="container-app">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2 id="ventajas-titulo" className="text-h2 text-bg">
+              {ventajas.titulo}
+            </h2>
+            <p className="text-xs text-bg/50">{ventajas.pendiente}</p>
+          </div>
+          {/* Encabezado de columnas — visible desde tablet, las tarjetas llevan su propia etiqueta en mobile */}
+          <div className="mt-8 hidden gap-4 px-5 sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr]">
+            <span />
+            <span className="text-h3 text-bg">Celosía cerámica</span>
+            <span className="text-h3 text-bg/55">Durlock</span>
+          </div>
 
-        <div className="mt-4 space-y-3 sm:mt-2">
-          {ventajas.filas.map((fila, i) => (
-            <Reveal key={fila.criterio} delay={i * 40}>
-              <div className="rounded-[var(--radius)] bg-bg p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr] sm:items-center sm:gap-4">
-                <h3 className="font-semibold text-text">{fila.criterio}</h3>
-                <div className="mt-3 sm:mt-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-accent sm:hidden">
-                    Celosía cerámica
-                  </p>
-                  <p className="mt-1 text-sm text-text sm:mt-0">{fila.celosia}</p>
+          <div className="mt-4 space-y-3 sm:mt-2">
+            {ventajas.filas.map((fila, i) => (
+              <Reveal key={fila.criterio} delay={i * 40}>
+                <div className="rounded-[var(--radius)] border border-white/10 bg-white/[0.05] p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-white/[0.08] sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr] sm:items-center sm:gap-4">
+                  <h3 className="font-semibold text-bg">{fila.criterio}</h3>
+                  <div className="mt-3 sm:mt-0">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-bg/70 sm:hidden">
+                      Celosía cerámica
+                    </p>
+                    <p className="mt-1 text-sm text-bg sm:mt-0">{fila.celosia}</p>
+                  </div>
+                  <div className="mt-3 sm:mt-0">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-bg/50 sm:hidden">
+                      Durlock
+                    </p>
+                    <p className="mt-1 text-sm text-bg/60 sm:mt-0">{fila.durlock}</p>
+                  </div>
                 </div>
-                <div className="mt-3 sm:mt-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-text-muted sm:hidden">
-                    Durlock
-                  </p>
-                  <p className="mt-1 text-sm text-text-muted sm:mt-0">{fila.durlock}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -128,8 +151,8 @@ export default function CelosiasPage() {
         <h2 id="usos-titulo" className="text-h2 text-text">
           {usos.titulo}
         </h2>
-        <div className="mt-10">
-          <CollectionGrid items={usos.items} ratio="4/3" columns={3} />
+        <div className="mt-8">
+          <UsosGallery categorias={usos.categorias} />
         </div>
       </Section>
 

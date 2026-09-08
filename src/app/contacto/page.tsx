@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { contacto } from "@/lib/content";
 import { CONTACT, whatsappLink } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { JsonLd, breadcrumbData } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -24,16 +24,28 @@ export default function ContactoPage() {
         ])}
       />
 
-      <Section background="surface">
-        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{hero.kicker}</p>
-        <h1 className="mt-4 text-h1 text-text">{hero.titulo}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-text-muted">{hero.subcopy}</p>
+      <Section background="dark" full className="relative isolate overflow-hidden">
+        <Image
+          src="/images/contacto-fondo.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          priority
+          className="-z-20 object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/70" />
+        <div className="container-app">
+          <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">{hero.kicker}</p>
+          <h1 className="mt-4 text-h1 text-bg">{hero.titulo}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-bg/80">{hero.subcopy}</p>
+        </div>
       </Section>
 
       <Section background="bg">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
           {/* Formulario */}
-          <div>
+          <div id="form" className="scroll-mt-24">
             <ContactForm />
           </div>
 
@@ -79,9 +91,28 @@ export default function ContactoPage() {
           </aside>
         </div>
 
-        {/* Mapa (placeholder hasta confirmar dirección) */}
+        {/* Mapa */}
         <div className="mt-12">
-          <ImagePlaceholder ratio="16/9" label={mapa.imgLabel} />
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <h2 className="text-h3 text-text">{mapa.titulo}</h2>
+            <a
+              href={CONTACT.mapsShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-sm font-semibold text-accent hover:text-accent-hover"
+            >
+              Ver en Google Maps →
+            </a>
+          </div>
+          <div className="relative mt-4 aspect-[16/9] w-full overflow-hidden rounded-[var(--radius)] border border-border">
+            <iframe
+              title={mapa.imgLabel}
+              src={`https://www.google.com/maps?q=${encodeURIComponent(CONTACT.mapsQuery)}&output=embed`}
+              className="absolute inset-0 h-full w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
       </Section>
     </>

@@ -9,6 +9,12 @@ import { TRAYECTORIA_ANIOS } from "@/lib/site";
 
 export type Ratio = "16/9" | "4/3" | "1/1" | "3/4" | "3/1";
 
+/** CTA único de todo el sitio: un solo botón que lleva al formulario de contacto. */
+export const ctaPresupuesto = {
+  label: "Solicitá tu presupuesto o asesoramiento",
+  href: "/contacto#form",
+} as const;
+
 export interface ValueItem {
   titulo: string;
   descripcion: string;
@@ -50,8 +56,8 @@ export const home = {
         kicker: "El lanzamiento",
         descripcion: "Divisores cerámicos que separan sin cerrar. Puertas adentro y afuera.",
         imgLabel: "Foto: celosía cerámica dividiendo un ambiente",
-        img: "/images/celosias-referencia.jpg",
-        imgReposo: "/images/celosias-reposo.png",
+        img: "/images/celosia-exterior.png",
+        imgReposo: "/images/celosia-divisor.png",
         href: "/productos/celosias",
       },
       {
@@ -90,7 +96,7 @@ export const home = {
   ctaFinal: {
     titulo: "Contanos tu proyecto",
     subcopy: "Te pasamos un presupuesto o te asesoramos, como te quede mejor.",
-    cta: { label: "Pedir presupuesto", href: "/contacto" },
+    cta: ctaPresupuesto,
   },
 };
 
@@ -105,15 +111,18 @@ export const nosotros = {
     kicker: "Nosotros",
     titulo: "Nuestra historia",
     subcopy: `Más de ${TRAYECTORIA_ANIOS} años haciendo tejas cerámicas en Colonia Caroya.`,
+    /** Imagen de fondo del hero (foto real de teja colonial). */
+    img: "/images/teja-colonial-2.jpg",
   },
   manifiesto: {
     cita: "El oficio no se apura: el barro tiene sus tiempos y nosotros los respetamos.",
-    // [PENDIENTE: texto real de la historia de la familia Fantini].
     parrafos: [
-      "[PENDIENTE: relato real de los 60 años] Somos una fábrica de familia en Colonia Caroya. Empezamos hace más de seis décadas cociendo barro para hacer tejas, y seguimos en lo mismo: producir piezas de cerámica que aguanten el tiempo y le den carácter a cada techo.",
+      "Somos una fábrica de familia en Colonia Caroya. Hace más de sesenta años —desde 1955— que trabajamos el barro en el mismo oficio: cocer piezas de cerámica que aguanten el tiempo y le den carácter a cada techo.",
       "Con los años sumamos oficio, máquinas y una línea hermana de ladrillos cerámicos. Hoy damos un paso más con las celosías, llevando el mismo material noble a los espacios interiores.",
     ],
-    imgLabel: "Foto histórica: la fábrica Fantini / horno original",
+    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de la fábrica/taller. */
+    img: "/images/nosotros-taller.png",
+    imgLabel: "Ceramista trabajando una pieza de barro en un taller",
   },
   materiaYDiseno: {
     kicker: "Nueva etapa",
@@ -124,6 +133,29 @@ export const nosotros = {
     ],
     pendiente: "[PENDIENTE: sumar proyectos y estudios de arquitectura reales que ya trabajaron con Fantini]",
   },
+  mirada: {
+    kicker: "Nuestra mirada",
+    titulo: "La estética es la función",
+    intro:
+      "Hace veinte años elegir teja era lo más normal; hoy es una decisión estética que sigue siendo tan funcional como siempre. Con la celosía pasa algo parecido: resuelve un problema de espacio de una manera que, además, es linda. Trabajamos con esa idea en la cabeza — la forma y la materia también cumplen una función.",
+    items: [
+      {
+        titulo: "Wabi-sabi",
+        descripcion: "La belleza de lo natural e imperfecto: el barro cocido, sus texturas y el paso del tiempo como valor, no como defecto.",
+      },
+      {
+        titulo: "Diseño lento",
+        descripcion: "Piezas pensadas para durar, con calidad y oficio por encima de la moda. Diseñar con intención, sin apuro.",
+      },
+      {
+        titulo: "Biofilia",
+        descripcion: "Como una planta, la celosía deja pasar la luz y el aire. Suma textura, ritmo y vida a los espacios que habitamos.",
+      },
+    ] satisfies ValueItem[],
+    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real. */
+    img: "/images/interior-hygge.png",
+    imgLabel: "Interior cálido de materiales naturales, con luz suave",
+  },
   hitos: {
     titulo: "Hitos",
     // [PENDIENTE: fechas y datos reales]. Si no hay datos verificables, esta
@@ -131,24 +163,7 @@ export const nosotros = {
     pendiente: "[PENDIENTE: línea de tiempo con hitos reales — dejar oculta hasta tener datos]",
     items: [] as { año: string; texto: string }[],
   },
-  valores: {
-    titulo: "Cómo trabajamos",
-    items: [
-      {
-        titulo: "Material noble",
-        descripcion: "Cerámico de barro, natural y resistente. Nada de atajos.",
-      },
-      {
-        titulo: "Producción propia",
-        descripcion: "Todo sale de nuestra planta, con control pieza por pieza.",
-      },
-      {
-        titulo: "Cerca del cliente",
-        descripcion: "Asesoramos de verdad: te decimos lo que te conviene, no lo que más vendemos.",
-      },
-    ] satisfies ValueItem[],
-  },
-  cta: { titulo: "¿Arrancamos tu proyecto?", cta: { label: "Contactanos", href: "/contacto" } },
+  cta: { titulo: "¿Arrancamos tu proyecto?", cta: ctaPresupuesto },
 };
 
 /* -------------------------- PRODUCTOS (HUB) ------------------------- */
@@ -170,7 +185,7 @@ export const productosHub = {
         "Tejas coloniales cerámicas para techos tradicionales. La línea de siempre, con la calidad de siempre.",
       imgLabel: "Foto: techo terminado con tejas coloniales Fantini",
       // Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto.
-      img: "/images/tejas-reposo.png",
+      img: "/images/teja-techo.png",
       href: "/productos/tejas",
       cta: "Ver tejas",
       nuevo: false,
@@ -181,7 +196,7 @@ export const productosHub = {
         "Divisores de ambiente de cerámica: una alternativa moderna y estética al Durlock, sin obra pesada.",
       imgLabel: "Foto: celosía cerámica como divisor de living",
       // Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto.
-      img: "/images/celosias-reposo.png",
+      img: "/images/celosia-divisor.png",
       href: "/productos/celosias",
       cta: "Ver celosías",
       nuevo: true,
@@ -202,19 +217,24 @@ export const tejas = {
     subcopy:
       "La teja de siempre, hecha como corresponde. Cerámico de barro cocido para techos que duran generaciones.",
     disponibilidad: "Fabricación propia · consultá plazos y cantidades",
-    ctaPrimario: { label: "Pedir presupuesto", href: "/contacto" },
-    ctaSecundario: { label: "Pedir asesoramiento", href: "/contacto" },
+    cta: ctaPresupuesto,
     imgLabel: "Foto: primer plano de teja colonial Fantini",
-    // Imágenes de referencia (banco de imágenes) — reemplazar por fotos reales de producto.
+    // Fotos reales de techos de teja colonial — mismo criterio de galería que
+    // Celosías (contexto + detalle + textura + materia prima), con las 5
+    // fotos reales disponibles del banco de imágenes.
     imagenes: [
-      { src: "/images/tejas-reposo.png", alt: "Foto: techo terminado con tejas coloniales Fantini" },
-      { src: "/images/tejas-referencia.jpg", alt: "Foto: pila de tejas coloniales recién cocidas" },
+      { src: "/images/teja-colonial-1.jpg", alt: "Techo de tejas coloniales cerámicas contra un cielo despejado" },
+      { src: "/images/teja-colonial-2.jpg", alt: "Techo de tejas coloniales con chimenea de ladrillo" },
+      { src: "/images/tejas-reposo.png", alt: "Techo terminado con tejas coloniales Fantini" },
+      { src: "/images/teja-techo.png", alt: "Detalle de la textura de las tejas coloniales cerámicas" },
+      { src: "/images/tejas-referencia.jpg", alt: "Pila de tejas coloniales recién cocidas" },
     ],
   },
   descripcion: {
     titulo: "La teja colonial de Fantini",
     parrafos: [
       "Nuestras tejas coloniales se fabrican con barro de la zona, moldeado y cocido en nuestra planta de Colonia Caroya. El resultado es una pieza resistente, estable y con esa estética cálida que solo da el cerámico.",
+      "Hoy elegir teja es una decisión estética que sigue siendo tan funcional como siempre: la cobertura de la arquitectura de siempre, con el carácter del barro cocido.",
       "[PENDIENTE: completar con datos reales de proceso, medidas y rendimiento por m².]",
     ],
     /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de planta. */
@@ -228,31 +248,44 @@ export const tejas = {
       { titulo: "Moldeado", texto: "Cada pieza toma forma con el molde colonial tradicional." },
       { titulo: "Cocción", texto: "Horneado que le da dureza, color y resistencia al tiempo." },
     ],
-    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de techo terminado. */
-    img: "/images/tejas-reposo.png",
-    imgLabel: "Foto: techo terminado con tejas coloniales Fantini",
-  },
-  catalogo: {
-    titulo: "Tipos de teja",
-    pendiente: "[PENDIENTE: catálogo real de tipos de teja + fotos]",
-    // Tarjetas de ejemplo para maquetar (nombres provisionales).
-    items: [
-      { nombre: "Colonial clásica", descripcion: "[PENDIENTE: descripción real]", imgLabel: "Foto: teja colonial clásica" },
-      { nombre: "Colonial reforzada", descripcion: "[PENDIENTE: descripción real]", imgLabel: "Foto: teja colonial reforzada" },
-      { nombre: "Media caña", descripcion: "[PENDIENTE: descripción real]", imgLabel: "Foto: teja media caña" },
-      { nombre: "Cumbrera", descripcion: "[PENDIENTE: descripción real]", imgLabel: "Foto: pieza de cumbrera" },
-    ] satisfies TileItem[],
+    img: "/images/teja-techo.png",
+    imgLabel: "Detalle de la textura de las tejas coloniales cerámicas recién cocidas",
   },
   caracteristicas: {
     titulo: "Ventajas del cerámico",
+    subcopy: "Propiedades del barro cocido como material de cubierta — no del producto Fantini en particular.",
     items: [
-      { titulo: "Aislación", descripcion: "El barro cocido regula mejor la temperatura del techo. [PENDIENTE: confirmar dato técnico]" },
-      { titulo: "Durabilidad", descripcion: "Material estable que no se degrada con el sol ni la lluvia. [PENDIENTE: confirmar]" },
-      { titulo: "Estética", descripcion: "El color natural del cerámico mejora con los años." },
-      { titulo: "Mantenimiento", descripcion: "Bajo mantenimiento a lo largo de la vida del techo. [PENDIENTE: confirmar]" },
+      {
+        titulo: "Aislación térmica",
+        descripcion:
+          "El barro cocido tiene alta inercia térmica: retiene el calor en invierno y demora el ingreso de calor en verano, ayudando a mantener una temperatura más estable adentro.",
+      },
+      {
+        titulo: "Durabilidad",
+        descripcion:
+          "Resiste lluvia, viento, granizo y sol sin perder integridad. Hay techos de teja cerámica en pie desde hace más de un siglo: un material pensado para durar generaciones.",
+      },
+      {
+        titulo: "Resistencia al fuego",
+        descripcion: "Es un material incombustible: no arde, no propaga la llama ni libera humo ni gases tóxicos.",
+      },
+      {
+        titulo: "Estética que dura",
+        descripcion:
+          "El color de la arcilla cocida es parte de la pieza, no una pintura: no se descascara ni se decolora con el sol, y gana carácter con el tiempo.",
+      },
+      {
+        titulo: "Bajo mantenimiento",
+        descripcion:
+          "No hay que pintarlo ni sellarlo. Si una pieza se rompe, se reemplaza sola, sin tocar el resto del techo.",
+      },
+      {
+        titulo: "Material natural",
+        descripcion: "Es barro, agua y fuego: un material 100% natural y reciclable, sin componentes sintéticos.",
+      },
     ] satisfies ValueItem[],
   },
-  cta: { titulo: "¿Cuántas tejas necesitás?", subcopy: "Contanos tu proyecto y te pasamos un presupuesto.", cta: { label: "Pedir presupuesto", href: "/contacto" } },
+  cta: { titulo: "¿Cuántas tejas necesitás?", subcopy: "Contanos tu proyecto y te pasamos un presupuesto.", cta: ctaPresupuesto },
 };
 
 /* ------------------------------ CELOSÍAS ---------------------------- */
@@ -263,28 +296,30 @@ export const celosias = {
       "Celosías de cerámica de fabricación propia: una alternativa moderna al Durlock para dividir ambientes con estética y sin obra pesada. Conocé la nueva línea.",
   },
   hero: {
-    kicker: "Nuevo · Producto estrella",
-    titulo: "Celosías: dividí ambientes sin obra pesada.",
-    subcopy:
-      "Una alternativa moderna al Durlock. Piezas de cerámica que separan espacios, dejan pasar la luz y suman carácter — con la calidad de siempre.",
-    ctaPrimario: { label: "Pedir presupuesto", href: "/contacto" },
-    ctaSecundario: { label: "Pedir asesoramiento", href: "/contacto" },
+    kicker: "Celosías",
+    titulo: "Celosías.",
+    subcopy: "Dividen el espacio sin cerrarlo: dejan pasar la luz, el aire y el diseño.",
+    cta: ctaPresupuesto,
     imgLabel: "Foto grande: celosía cerámica como divisor de ambiente",
     // Imágenes de referencia (banco de imágenes) — reemplazar por fotos reales de producto.
     imagenes: [
-      { src: "/images/celosias-reposo.png", alt: "Foto: celosía cerámica como divisor de living" },
-      { src: "/images/celosias-referencia.jpg", alt: "Foto: detalle de celosía cerámica instalada" },
+      { src: "/images/celosia-luz.png", alt: "Celosía cerámica en un muro, con la luz atravesando los vacíos" },
+      { src: "/images/celosia-divisor.png", alt: "Celosía cerámica usada como divisor de ambiente en un living" },
+      { src: "/images/celosia-exterior.png", alt: "Celosía cerámica en un patio exterior junto a un olivo" },
+      { src: "/images/celosia-fachada.png", alt: "Gran paño de celosía cerámica en una fachada" },
+      { src: "/images/celosia-textura-lua.png", alt: "Detalle de la textura de una celosía modelo Lua" },
+      { src: "/images/celosia-textura-petalo.png", alt: "Detalle de una celosía de módulos con forma de pétalo" },
     ],
   },
   queEs: {
     titulo: "Qué es una celosía",
     parrafos: [
-      "Una celosía es un panel de piezas cerámicas que se combinan para armar un muro calado: divide sin cerrar del todo, deja pasar la luz y el aire, y funciona como elemento decorativo a la vez que estructural.",
-      "En vez de levantar una pared o poner Durlock, sumás una superficie de cerámico que respira, con textura y estética propia. [PENDIENTE: ajustar con la descripción real del producto].",
+      "Una celosía es un muro calado: piezas cerámicas que se combinan para dividir sin cerrar del todo. Deja pasar la luz y el aire, y funciona como elemento decorativo y estructural a la vez.",
+      "En vez de levantar una pared o poner Durlock, sumás una superficie de cerámico que respira, con textura, ritmo y estética propia. Resuelve un problema de espacio de una manera que, además, es linda — y ahí está la idea: la estética también es función.",
     ],
     /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de instalación. */
-    img: "/images/celosias-reposo.png",
-    imgLabel: "Foto: celosía cerámica como divisor de living",
+    img: "/images/celosia-divisor.png",
+    imgLabel: "Celosía cerámica usada como divisor de ambiente en un living",
   },
   ventajas: {
     titulo: "Celosía cerámica vs. Durlock",
@@ -300,24 +335,91 @@ export const celosias = {
   },
   modelos: {
     titulo: "Modelos de celosía",
-    subcopy: "Cinco diseños de celosía cerámica, pensados para combinarse entre sí o usarse como pieza única.",
-    pendiente: "[PENDIENTE: fotos y ficha técnica real de cada modelo]",
-    // Nombres reales del manual de marca — descripciones a confirmar por modelo.
+    subcopy: "Cinco diseños de celosía cerámica, pensados para combinarse entre sí o usarse como pieza única. Cada patrón es otra forma de la luz.",
+    pendiente: "[PENDIENTE: fotos de producto y ficha técnica real de cada modelo]",
+    // Nombres reales del manual de marca. Ilustraciones oficiales de la marca
+    // (Recursos/Ilustraciones → public/brand/celosias) como estado de reposo;
+    // al pasar el cursor se revela la foto real del producto (Recursos/Ilustraciones/PNG
+    // → public/images). Descripciones basadas en la geometría del patrón; la
+    // ficha técnica sigue pendiente.
     items: [
-      { nombre: "Quadrado", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Quadrado" },
-      { nombre: "Cobogó", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Cobogó" },
-      { nombre: "Triángulo", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Triángulo" },
-      { nombre: "2S", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo 2S" },
-      { nombre: "Lua", descripcion: "[PENDIENTE: descripción real del modelo]", imgLabel: "Foto: celosía modelo Lua" },
+      {
+        nombre: "Quadrado",
+        descripcion: "Módulos cuadrados en retícula: el calado más puro y geométrico, puro juego de lleno y vacío.",
+        imgReposo: "/brand/celosias/celosia-quadrado-hueso.svg",
+        img: "/images/celosia-foto-quadrado.jpg",
+        imgLabel: "Foto de la celosía modelo Quadrado",
+      },
+      {
+        nombre: "Cobogó",
+        descripcion: "Pétalos que se entrelazan en cada módulo. Un clásico del modernismo, orgánico y envolvente.",
+        imgReposo: "/brand/celosias/celosia-cobogo-hueso.svg",
+        img: "/images/celosia-foto-cobogo.jpg",
+        imgLabel: "Foto de la celosía modelo Cobogó",
+      },
+      {
+        nombre: "Triángulo",
+        descripcion: "Módulos triangulares que arman una trama dinámica y direccional.",
+        imgReposo: "/brand/celosias/celosia-triangulo-hueso.svg",
+        img: "/images/celosia-foto-triangulo.jpg",
+        imgLabel: "Foto de la celosía modelo Triángulo",
+      },
+      {
+        nombre: "2S",
+        descripcion: "Curvas en “S” enfrentadas que generan un ritmo ondulado y continuo.",
+        imgReposo: "/brand/celosias/celosia-2s-hueso.svg",
+        img: "/images/celosia-foto-2s.png",
+        imgLabel: "Foto de la celosía modelo 2S",
+      },
+      {
+        nombre: "Lua",
+        descripcion: "Medias lunas que juegan con la luz y la sombra. El modelo más cálido y orgánico.",
+        imgReposo: "/brand/celosias/celosia-lua-hueso.svg",
+        img: "/images/celosia-foto-lua.jpg",
+        imgLabel: "Foto de la celosía modelo Lua",
+      },
     ] satisfies TileItem[],
   },
   usos: {
     titulo: "Dónde se usa",
-    items: [
-      { nombre: "Divisor de ambientes", descripcion: "Separá espacios sin cerrarlos ni oscurecerlos.", imgLabel: "Foto: celosía dividiendo living y comedor" },
-      { nombre: "Exteriores", descripcion: "Galerías, patios y quinchos con sombra y ventilación.", imgLabel: "Foto: celosía en galería exterior" },
-      { nombre: "Fachadas", descripcion: "Un frente con textura, privacidad y carácter.", imgLabel: "Foto: fachada con celosía cerámica" },
-    ] satisfies TileItem[],
+    // Selector por categoría + galería grande (UsosGallery). La foto principal
+    // de cada categoría es real; el resto reutiliza fotos de detalle/textura
+    // del banco de imágenes hasta tener más tomas por ambiente.
+    categorias: [
+      {
+        nombre: "Interiores",
+        descripcion: "Separá espacios sin cerrarlos ni oscurecerlos.",
+        imagenes: [
+          { src: "/images/celosia-divisor.png", alt: "Celosía cerámica dividiendo un living de un comedor" },
+          { src: "/images/celosia-luz.png", alt: "Celosía cerámica en un muro, con la luz atravesando los vacíos" },
+          { src: "/images/celosia-textura-lua.png", alt: "Detalle de la textura de una celosía modelo Lua" },
+          { src: "/images/celosia-textura-petalo.png", alt: "Detalle de una celosía de módulos con forma de pétalo" },
+          { src: "/images/celosia-textura-2s.png", alt: "Detalle de la textura ondulada de una celosía modelo 2S" },
+        ],
+      },
+      {
+        nombre: "Exteriores",
+        descripcion: "Galerías, patios y quinchos con sombra y ventilación.",
+        imagenes: [
+          { src: "/images/celosia-exterior.png", alt: "Celosía cerámica en un patio exterior junto a un olivo" },
+          { src: "/images/celosia-luz.png", alt: "Celosía cerámica en un muro, con la luz atravesando los vacíos" },
+          { src: "/images/celosia-textura-lua.png", alt: "Detalle de la textura de una celosía modelo Lua" },
+          { src: "/images/celosia-textura-petalo.png", alt: "Detalle de una celosía de módulos con forma de pétalo" },
+          { src: "/images/celosia-textura-2s.png", alt: "Detalle de la textura ondulada de una celosía modelo 2S" },
+        ],
+      },
+      {
+        nombre: "Fachadas",
+        descripcion: "Un frente con textura, privacidad y carácter.",
+        imagenes: [
+          { src: "/images/celosia-fachada.png", alt: "Gran paño de celosía cerámica en una fachada" },
+          { src: "/images/celosia-luz.png", alt: "Celosía cerámica en un muro, con la luz atravesando los vacíos" },
+          { src: "/images/celosia-textura-lua.png", alt: "Detalle de la textura de una celosía modelo Lua" },
+          { src: "/images/celosia-textura-petalo.png", alt: "Detalle de una celosía de módulos con forma de pétalo" },
+          { src: "/images/celosia-textura-2s.png", alt: "Detalle de la textura ondulada de una celosía modelo 2S" },
+        ],
+      },
+    ],
   },
   instalacion: {
     titulo: "Cómo se instala",
@@ -329,13 +431,13 @@ export const celosias = {
       { n: "03", titulo: "Terminación", texto: "[PENDIENTE] Se completa el paño y se dan las terminaciones finales." },
     ],
     /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de instalación. */
-    img: "/images/celosias-referencia.jpg",
-    imgLabel: "Foto: detalle de celosía cerámica instalada",
+    img: "/images/celosia-fachada.png",
+    imgLabel: "Gran paño de celosía cerámica instalado en un muro",
   },
   cta: {
     titulo: "¿Te imaginás una celosía en tu proyecto?",
     subcopy: "Contanos qué querés dividir y te asesoramos con las piezas y la cantidad.",
-    cta: { label: "Pedir asesoramiento", href: "/contacto" },
+    cta: ctaPresupuesto,
   },
 };
 
@@ -359,10 +461,11 @@ export const contacto = {
   },
   datos: {
     titulo: "Datos directos",
-    pendiente: "[PENDIENTE: confirmar dirección, teléfono, WhatsApp, horarios y email reales]",
+    pendiente: "[PENDIENTE: confirmar teléfono, WhatsApp, horarios y email reales]",
   },
   mapa: {
-    imgLabel: "Mapa: ubicación de la fábrica en Colonia Caroya [PENDIENTE: embeber Google Maps con dirección confirmada]",
+    titulo: "Cómo llegar",
+    imgLabel: "Mapa: ubicación de la fábrica en Colonia Caroya",
   },
 };
 

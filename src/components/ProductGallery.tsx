@@ -15,10 +15,13 @@ interface ProductGalleryProps {
   className?: string;
 }
 
-/** Imagen principal de producto + selector de miniaturas debajo (ref. clayimports). */
+/**
+ * Imagen principal de producto + selector de miniaturas. Al cambiar de imagen,
+ * el carril se desliza horizontalmente (efecto slide) en vez de un corte seco.
+ */
 export function ProductGallery({ images, dark = false, className = "" }: ProductGalleryProps) {
   const [active, setActive] = useState(0);
-  const current = images[active] ?? images[0];
+  const safeActive = Math.min(active, images.length - 1);
 
   const frameCls = dark ? "border-bg/20 bg-bg/5" : "border-border bg-surface";
   const thumbInactiveCls = dark
@@ -28,32 +31,46 @@ export function ProductGallery({ images, dark = false, className = "" }: Product
   return (
     <div className={className}>
       <div className={`relative aspect-[4/3] overflow-hidden rounded-[var(--radius)] border ${frameCls}`}>
-        <Image
-          key={current.src}
-          src={current.src}
-          alt={current.alt}
-          fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
-          priority
-        />
+        {/* Carril deslizante: todas las imágenes en fila, se traslada al índice activo. */}
+        <div
+          className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ transform: `translateX(-${safeActive * 100}%)` }}
+        >
+          {images.map((img, i) => (
+            <div key={img.src} className="relative h-full w-full shrink-0">
+              <Image
+                src={img.src}
+                alt={img.alt}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+                priority={i === 0}
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
       {images.length > 1 && (
-        <div className="mt-4 flex gap-3" role="tablist" aria-label="Seleccionar imagen del producto">
+        <div
+          className="mt-4 grid gap-3"
+          style={{ gridTemplateColumns: `repeat(${images.length}, minmax(0, 1fr))` }}
+          role="tablist"
+          aria-label="Seleccionar imagen del producto"
+        >
           {images.map((img, i) => (
             <button
               key={img.src}
               type="button"
               role="tab"
-              aria-selected={i === active}
+              aria-selected={i === safeActive}
               aria-label={img.alt}
               onClick={() => setActive(i)}
-              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-[var(--radius)] border-2 transition-colors sm:h-20 sm:w-20 ${
-                i === active ? "border-accent" : thumbInactiveCls
+              className={`relative aspect-square w-full overflow-hidden rounded-[var(--radius)] border-2 transition-colors ${
+                i === safeActive ? "border-accent" : thumbInactiveCls
               }`}
             >
-              <Image src={img.src} alt="" fill sizes="80px" className="object-cover" />
+              <Image src={img.src} alt="" fill sizes="120px" className="object-cover" />
             </button>
           ))}
         </div>

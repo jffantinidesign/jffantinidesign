@@ -16,9 +16,8 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   `connect-src 'self'${devConnectSrc}`,
-  // Sin embeds de terceros por ahora. Al embeber Google Maps, sumar acá:
-  // "frame-src https://www.google.com"
-  "frame-src 'none'",
+  // Embed de Google Maps en /contacto (iframe de solo lectura, sin API key).
+  "frame-src https://www.google.com",
   "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",

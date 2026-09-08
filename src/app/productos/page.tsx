@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { productosHub } from "@/lib/content";
+import { productosHub, ctaPresupuesto } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
@@ -18,10 +18,20 @@ export default function ProductosPage() {
 
   return (
     <>
-      <Section background="surface">
-        <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{hero.kicker}</p>
-        <h1 className="mt-4 text-h1 text-text">{hero.titulo}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-text-muted">{hero.subcopy}</p>
+      <Section background="dark" full className="relative isolate overflow-hidden">
+        <Image
+          src="/brand/patterns/Fantini-Pattern-negativo.png"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-20"
+        />
+        <div className="container-app">
+          <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">{hero.kicker}</p>
+          <h1 className="mt-4 text-h1 text-bg">{hero.titulo}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-bg/75">{hero.subcopy}</p>
+        </div>
       </Section>
 
       {bloques.map((b, i) => (
@@ -81,8 +91,8 @@ export default function ProductosPage() {
         />
         <div className="container-app flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <h2 className="text-h2 text-bg">¿Tenés un proyecto en mente?</h2>
-          <Button href="/contacto" variant="dark" className="shrink-0">
-            Pedir presupuesto
+          <Button href={ctaPresupuesto.href} variant="dark" className="shrink-0">
+            {ctaPresupuesto.label}
           </Button>
         </div>
       </Section>

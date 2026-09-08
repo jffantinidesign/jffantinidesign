@@ -7,6 +7,7 @@ import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { HoverRevealLink } from "@/components/HoverRevealLink";
 
 export const metadata: Metadata = {
   title: home.meta.title,
@@ -115,7 +116,7 @@ export default function HomePage() {
       {lineas.items.map((item, i) => {
         const marginOnLeft = i === 0;
         const mediaBlock = (
-          <Link
+          <HoverRevealLink
             href={item.href!}
             aria-label={`Ver ${item.nombre.toLowerCase()}`}
             className={`group relative block min-h-[60vh] overflow-hidden bg-surface lg:col-span-4 lg:min-h-[75vh] ${
@@ -139,14 +140,14 @@ export default function HomePage() {
                 sizes="(min-width: 1024px) 80vw, 100vw"
                 className={`object-cover transition-transform duration-700 ease-out ${
                   marginOnLeft
-                    ? "translate-x-full group-hover:translate-x-0"
-                    : "-translate-x-full group-hover:translate-x-0"
+                    ? "translate-x-full group-hover:translate-x-0 group-[&.is-touched]:translate-x-0"
+                    : "-translate-x-full group-hover:translate-x-0 group-[&.is-touched]:translate-x-0"
                 }`}
               />
             ) : !item.imgReposo ? (
               <ImagePlaceholder ratio="4/3" label={item.imgLabel} rounded={false} className="h-full" />
             ) : null}
-          </Link>
+          </HoverRevealLink>
         );
         const textBlock = (
           <div

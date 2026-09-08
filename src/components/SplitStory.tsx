@@ -64,7 +64,7 @@ export function SplitStory({
   );
 
   return (
-    <Section background={background} aria-labelledby={id} full>
+    <Section background={background} aria-labelledby={id} full className="!py-0">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {reverse ? (
           <>

@@ -4,12 +4,11 @@ import { tejas } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
+import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
-import { CollectionGrid } from "@/components/CollectionGrid";
 import { ProductGallery } from "@/components/ProductGallery";
 import { SplitStory } from "@/components/SplitStory";
 import { AccordionMedia } from "@/components/AccordionMedia";
-import { Accordion } from "@/components/Accordion";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function TejasPage() {
-  const { hero, descripcion, comoSeFabrica, catalogo, caracteristicas, cta } = tejas;
+  const { hero, descripcion, comoSeFabrica, caracteristicas, cta } = tejas;
 
   return (
     <>
@@ -39,24 +38,21 @@ export default function TejasPage() {
       />
 
       {/* Hero de producto */}
-      <Section background="surface">
+      <Section background="dark">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
-            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">
+            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">
               {hero.kicker}
             </p>
-            <h1 className="mt-4 text-h1 text-text">{hero.titulo}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-muted">{hero.subcopy}</p>
-            <p className="mt-4 text-sm font-medium text-text">{hero.disponibilidad}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={hero.ctaPrimario.href}>{hero.ctaPrimario.label}</Button>
-              <Button href={hero.ctaSecundario.href} variant="ghost">
-                {hero.ctaSecundario.label}
-              </Button>
+            <h1 className="mt-4 text-h1 text-bg">{hero.titulo}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-bg/75">{hero.subcopy}</p>
+            <p className="mt-4 text-sm font-medium text-bg/90">{hero.disponibilidad}</p>
+            <div className="mt-8">
+              <Button href={hero.cta.href}>{hero.cta.label}</Button>
             </div>
           </div>
           <Reveal>
-            <ProductGallery images={hero.imagenes} />
+            <ProductGallery images={hero.imagenes} dark />
           </Reveal>
         </div>
       </Section>
@@ -84,33 +80,34 @@ export default function TejasPage() {
         img={comoSeFabrica.img}
         imgLabel={comoSeFabrica.imgLabel}
         background="surface"
+        mediaFit="full"
       />
 
-      {/* Catálogo por tipo */}
-      <Section background="bg" aria-labelledby="catalogo-titulo">
+      {/* Características técnicas — grilla de módulos cuadrados tipo "plano"
+          sobre fondo oscuro, con la trama de grilla del manual de fondo. */}
+      <Section background="dark" className="bg-grid" aria-labelledby="carac-titulo">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 id="catalogo-titulo" className="text-h2 text-text">
-            {catalogo.titulo}
+          <h2 id="carac-titulo" className="text-h2 text-bg">
+            {caracteristicas.titulo}
           </h2>
-          <p className="text-xs text-text-muted">{catalogo.pendiente}</p>
+          <p className="max-w-md text-xs text-bg/50">{caracteristicas.subcopy}</p>
         </div>
-        <div className="mt-10">
-          <CollectionGrid items={catalogo.items} ratio="4/3" columns={4} />
-        </div>
-      </Section>
-
-      {/* Características técnicas (acordeón) */}
-      <Section background="surface" aria-labelledby="carac-titulo">
-        <h2 id="carac-titulo" className="text-h2 text-text">
-          {caracteristicas.titulo}
-        </h2>
-        <div className="mt-8 max-w-3xl">
-          <Accordion
-            items={caracteristicas.items.map((c) => ({
-              titulo: c.titulo,
-              contenido: <p>{c.descripcion}</p>,
-            }))}
-          />
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {caracteristicas.items.map((item, i) => (
+            <Reveal key={item.titulo} delay={i * 60}>
+              <Card
+                titulo={item.titulo}
+                tone="dark"
+                icon={
+                  <span className="font-mono text-xs tracking-widest text-surface">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                }
+              >
+                {item.descripcion}
+              </Card>
+            </Reveal>
+          ))}
         </div>
       </Section>
 

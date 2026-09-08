@@ -23,12 +23,14 @@ export function localBusinessData(): Record<string, unknown> {
     telephone: CONTACT.phoneDisplay,
     address: {
       "@type": "PostalAddress",
+      streetAddress: CONTACT.streetAddress,
+      postalCode: CONTACT.postalCode,
       addressLocality: CONTACT.addressLocality,
       addressRegion: CONTACT.addressRegion,
       addressCountry: CONTACT.addressCountry,
     },
     sameAs: [CONTACT.instagram, CONTACT.instagramLadrillos],
-    // [PENDIENTE: geo (lat/long), openingHours y streetAddress reales].
+    // [PENDIENTE: geo (lat/long) y openingHours reales].
   };
 
   if (RATING.verificable) {

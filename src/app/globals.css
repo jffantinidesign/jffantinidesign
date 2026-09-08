@@ -85,6 +85,17 @@ h1, h2, h3, h4 {
   padding-inline: 1.25rem;
 }
 
+/* --- Patrón de grilla cuadrada (regla "el cuadrado como grilla" del manual).
+   Líneas finas en hueso a baja opacidad; pensado para fondos oscuros (dark).
+   Se compone sobre el background-color de la sección (ej. bg-dark). --- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(218, 214, 205, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(218, 214, 205, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center;
+}
+
 /* --- Reveal on-scroll (fade + translate suave, una sola vez) ---
    El estado inicial y la transición se aplican solo si el usuario NO pidió
    reduce-motion; ver Reveal.tsx que agrega .is-visible al entrar en viewport. */
@@ -174,6 +185,39 @@ h1, h2, h3, h4 {
   }
   .hero-write {
     animation: hero-write 1100ms 500ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+}
+
+/* Fundido suave al cambiar de categoría o foto en una galería con selector
+   (ref. UsosGallery en Celosías): remonta el nodo (key por src) y esta clase
+   dispara la animación de entrada automáticamente. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gallery-fade {
+    from {
+      opacity: 0;
+      transform: scale(1.015);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .gallery-fade {
+    animation: gallery-fade 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes gallery-fade-text {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .gallery-fade-text {
+    animation: gallery-fade-text 350ms ease both;
   }
 }
 
