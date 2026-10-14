@@ -252,6 +252,16 @@ export const productosHub = {
     subcopy: "Cinco diseños, cada uno con su galería de aplicaciones y su ficha técnica.",
     linkGeneral: { label: "Todo sobre las celosías", href: "/productos/celosias" },
   },
+  celosiasBloque: {
+    kicker: "El lanzamiento",
+    nombre: "Celosías",
+    descripcion:
+      "Divisores de ambiente de cerámica: una alternativa moderna y estética al Durlock, sin obra pesada.",
+    imgLabel: "Living con un muro divisor de celosía Cobogó de piso a techo",
+    img: "/images/renders/cobogo-1.jpg",
+    href: "/productos/celosias",
+    cta: "Ver celosías",
+  },
   tejas: {
     kicker: "La línea tradicional",
     nombre: "Tejas",
@@ -284,8 +294,8 @@ export const tejas = {
     // Celosías (contexto + detalle + textura + materia prima), con las 5
     // fotos reales disponibles del banco de imágenes.
     imagenes: [
-      { src: "/images/teja-colonial-1.jpg", alt: "Techo de tejas coloniales cerámicas contra un cielo despejado" },
       { src: "/images/teja-colonial-2.jpg", alt: "Techo de tejas coloniales con chimenea de ladrillo" },
+      { src: "/images/teja-colonial-1.jpg", alt: "Techo de tejas coloniales cerámicas contra un cielo despejado" },
       { src: "/images/tejas-reposo.png", alt: "Techo terminado con tejas coloniales Fantini" },
       { src: "/images/teja-techo.png", alt: "Detalle de la textura de las tejas coloniales cerámicas" },
       { src: "/images/tejas-referencia.jpg", alt: "Pila de tejas coloniales recién cocidas" },

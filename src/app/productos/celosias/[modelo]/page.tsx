@@ -108,6 +108,7 @@ export default async function ModeloPage({ params }: Props) {
         imgLabel={modelo.imgLabel}
         reverse
         background="bg"
+        mediaFit="contain"
       />
 
       {/* Ficha técnica — fondo cuadriculado (sección técnica) */}

@@ -6,7 +6,7 @@ import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
-import { ProductGallery } from "@/components/ProductGallery";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { SplitStory } from "@/components/SplitStory";
 import { AccordionMedia } from "@/components/AccordionMedia";
 import { FichaTecnica } from "@/components/FichaTecnica";
@@ -39,24 +39,39 @@ export default function TejasPage() {
         ])}
       />
 
-      {/* Hero de producto */}
-      <Section background="dark">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div>
-            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">
+      {/* Hero — fotos de tejas a pantalla completa (con fundido y swipe);
+          kicker, título, frase y CTA anclados abajo a la izquierda, igual
+          que en Celosías y la Galería virtual. */}
+      <Section background="dark" full className="!py-0">
+        <HeroSlideshow images={hero.imagenes}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
+          />
+          <div className="container-app relative z-10 pb-20 sm:pb-24">
+            <p className="galeria-intro font-mono text-sm font-semibold uppercase tracking-widest text-bg/80">
               {hero.kicker}
             </p>
-            <h1 className="mt-4 text-h1 text-bg">{hero.titulo}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-bg/75">{hero.subcopy}</p>
-            <p className="mt-4 text-sm font-medium text-bg/90">{hero.disponibilidad}</p>
-            <div className="mt-8">
+            <h1 className="galeria-intro mt-3 max-w-2xl text-h1 text-bg" style={{ animationDelay: "150ms" }}>
+              {hero.titulo}
+            </h1>
+            <p
+              className="galeria-intro mt-5 max-w-xl text-base leading-relaxed text-bg/85 sm:text-lg"
+              style={{ animationDelay: "300ms" }}
+            >
+              {hero.subcopy}
+            </p>
+            <p
+              className="galeria-intro mt-3 font-mono text-xs uppercase tracking-widest text-bg/70"
+              style={{ animationDelay: "400ms" }}
+            >
+              {hero.disponibilidad}
+            </p>
+            <div className="galeria-intro mt-8" style={{ animationDelay: "500ms" }}>
               <Button href={hero.cta.href}>{hero.cta.label}</Button>
             </div>
           </div>
-          <Reveal>
-            <ProductGallery images={hero.imagenes} dark />
-          </Reveal>
-        </div>
+        </HeroSlideshow>
       </Section>
 
       {/* Descripción */}

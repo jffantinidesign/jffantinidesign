@@ -13,6 +13,12 @@ interface SplitStoryProps {
   /** Imagen a la derecha en vez de a la izquierda (desktop). */
   reverse?: boolean;
   background?: "bg" | "surface";
+  /**
+   * "cover" (por defecto): foto a sangre que llena el bloque.
+   * "contain": la imagen entera, centrada y con aire, sobre el negro de las
+   * fotos de producto (`bg-pieza`) — para piezas recortadas que no deben cortarse.
+   */
+  mediaFit?: "cover" | "contain";
 }
 
 /**
@@ -28,16 +34,18 @@ export function SplitStory({
   imgLabel,
   reverse = false,
   background = "bg",
+  mediaFit = "cover",
 }: SplitStoryProps) {
+  const contain = mediaFit === "contain";
   const mediaBlock = (
-    <div className="relative aspect-[4/3] lg:aspect-auto">
+    <div className={`relative aspect-[4/3] lg:aspect-auto ${contain ? "bg-pieza lg:min-h-[32rem]" : ""}`}>
       {img ? (
         <Image
           src={img}
           alt={imgLabel}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
+          className={contain ? "object-contain p-10 sm:p-14 lg:p-20" : "object-cover"}
         />
       ) : (
         <ImagePlaceholder ratio="4/3" label={imgLabel} rounded={false} className="h-full" />

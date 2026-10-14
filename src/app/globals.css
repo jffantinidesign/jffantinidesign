@@ -17,6 +17,7 @@
   --color-accent:       #3C160A; /* marrón oscuro de marca */
   --color-accent-hover: #522010; /* variante más clara del marrón — no está en el manual, ajuste propio */
   --color-dark:         #171111; /* negro — color dominante, secciones alternas y header/footer */
+  --color-pieza:        #0C0908; /* fondo exacto de las fotos de producto de celosía (no del manual) */
 
   /* --- TIPOGRAFÍA ---
      General Sans (títulos, mayúscula — reemplazo temporal de Degular, ver

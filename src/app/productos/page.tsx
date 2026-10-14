@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function GaleriaVirtualPage() {
-  const { hero, destacadas, modelos, tejas } = productosHub;
+  const { hero, destacadas, modelos, celosiasBloque, tejas } = productosHub;
 
   return (
     <>
@@ -64,6 +64,38 @@ export default function GaleriaVirtualPage() {
         <div className="mt-10">
           <CollectionGrid items={celosias.modelos.items} ratio="1/1" columns={5} fit="contain" tone="dark" />
         </div>
+      </Section>
+
+      {/* Celosías — franja a sangre hacia la página general, con el texto del
+          lado derecho (espejo de la franja de Tejas). */}
+      <Section background="dark" full className="overflow-x-clip !py-0" aria-label={celosiasBloque.nombre}>
+        <Reveal variant="right">
+          <Link
+            href={celosiasBloque.href}
+            className="group relative block h-[62vh] min-h-[420px] max-h-[640px] overflow-hidden"
+          >
+            <Image
+              src={celosiasBloque.img}
+              alt={celosiasBloque.imgLabel}
+              fill
+              sizes="100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/75 via-black/35 to-transparent" />
+            <div className="absolute inset-0 flex items-center justify-end">
+              <div className="max-w-xl p-8 text-right sm:p-12 lg:p-16">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/70">
+                  {celosiasBloque.kicker}
+                </p>
+                <h2 className="mt-2 text-h1 text-bg">{celosiasBloque.nombre}</h2>
+                <p className="mt-3 text-lg leading-relaxed text-bg/85">{celosiasBloque.descripcion}</p>
+                <span className="mt-6 inline-block font-mono text-sm font-semibold text-bg">
+                  {celosiasBloque.cta} →
+                </span>
+              </div>
+            </div>
+          </Link>
+        </Reveal>
       </Section>
 
       {/* Tejas — al final */}
