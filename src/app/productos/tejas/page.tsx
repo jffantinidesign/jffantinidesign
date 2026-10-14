@@ -9,6 +9,8 @@ import { Reveal } from "@/components/Reveal";
 import { ProductGallery } from "@/components/ProductGallery";
 import { SplitStory } from "@/components/SplitStory";
 import { AccordionMedia } from "@/components/AccordionMedia";
+import { FichaTecnica } from "@/components/FichaTecnica";
+import { RenderGallery } from "@/components/RenderGallery";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function TejasPage() {
-  const { hero, descripcion, comoSeFabrica, caracteristicas, cta } = tejas;
+  const { hero, descripcion, comoSeFabrica, caracteristicas, ficha, galeria, cta } = tejas;
 
   return (
     <>
@@ -110,6 +112,20 @@ export default function TejasPage() {
           ))}
         </div>
       </Section>
+
+      {/* Ficha técnica — fondo cuadriculado (sección técnica) */}
+      <FichaTecnica id="ficha-titulo" titulo={ficha.titulo} items={ficha.items} pendiente={ficha.pendiente} />
+
+      {/* Galería */}
+      <Section background="bg" aria-labelledby="galeria-titulo" className="!pb-8">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-text-muted">Aplicaciones</p>
+        <h2 id="galeria-titulo" className="mt-2 text-h2 text-text">
+          {galeria.titulo}
+        </h2>
+      </Section>
+      <div className="bg-bg">
+        <RenderGallery images={galeria.imagenes} />
+      </div>
 
       {/* CTA */}
       <Section background="accent" full className="relative isolate overflow-hidden">

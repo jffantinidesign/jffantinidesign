@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useSwipe } from "@/lib/useSwipe";
 
 export interface GalleryImage {
   src: string;
@@ -26,7 +27,13 @@ export function UsosGallery({ categorias }: UsosGalleryProps) {
   const [activeCat, setActiveCat] = useState(0);
   const [activeImg, setActiveImg] = useState(0);
   const categoria = categorias[activeCat];
-  const current = categoria.imagenes[Math.min(activeImg, categoria.imagenes.length - 1)];
+  const total = categoria.imagenes.length;
+  const current = categoria.imagenes[Math.min(activeImg, total - 1)];
+  // Deslizar con el dedo sobre la foto grande (con vuelta al otro extremo).
+  const swipe = useSwipe(
+    () => setActiveImg((a) => (a - 1 + total) % total),
+    () => setActiveImg((a) => (a + 1) % total),
+  );
 
   return (
     <div>
@@ -60,7 +67,8 @@ export function UsosGallery({ categorias }: UsosGalleryProps) {
 
       <div
         key={`${activeCat}-${current.src}`}
-        className="gallery-fade relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-[var(--radius)] border border-border bg-surface"
+        className="gallery-fade relative mt-6 aspect-[16/9] w-full touch-pan-y overflow-hidden rounded-[var(--radius)] border border-border bg-surface"
+        {...(total > 1 ? swipe : {})}
       >
         <Image
           src={current.src}
@@ -73,7 +81,12 @@ export function UsosGallery({ categorias }: UsosGalleryProps) {
       </div>
 
       {categoria.imagenes.length > 1 && (
-        <div className="mt-4 flex flex-wrap gap-3" role="tablist" aria-label="Seleccionar foto">
+        // Mobile: una sola fila deslizable; desde sm: miniaturas en filas.
+        <div
+          className="scrollbar-none -mx-5 mt-4 flex gap-3 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          role="tablist"
+          aria-label="Seleccionar foto"
+        >
           {categoria.imagenes.map((img, i) => (
             <button
               key={`${img.src}-${i}`}

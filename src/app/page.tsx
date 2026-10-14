@@ -4,10 +4,10 @@ import type { Metadata } from "next";
 import { home } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
-import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { HoverRevealLink } from "@/components/HoverRevealLink";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 
 export const metadata: Metadata = {
   title: home.meta.title,
@@ -16,62 +16,37 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const { hero, lineas, trayectoria, pruebaSocial, ctaFinal } = home;
+  const { hero, lineas, trayectoria, conceptos, ctaFinal } = home;
 
   return (
     <>
-      {/* Hero editorial — split a sangre, panel derecho negro con isologotipo hueso */}
+      {/* Hero — slideshow de 3 imágenes a pantalla completa; texto chico anclado
+          al margen inferior izquierdo (regla 80/20 del manual). */}
       <Section background="dark" full className="!py-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          {/* Panel izquierdo: imagen + mensaje principal (minimal) */}
-          <div className="relative isolate flex min-h-[70vh] items-end overflow-hidden lg:min-h-[85vh]">
+        <HeroSlideshow images={hero.imagenes}>
+          <div className="hero-write absolute left-8 top-8 z-10 w-40 sm:left-12 sm:top-12 sm:w-56">
             <Image
-              src={hero.img}
-              alt={hero.imgLabel}
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="-z-10 object-cover"
+              src="/brand/sellos/Fantini-1955-hueso.svg"
+              alt="Desde 1955"
+              width={280}
+              height={34}
+              className="h-auto w-full"
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-black/30" />
-            <div className="hero-write absolute left-8 top-8 z-10 w-40 sm:left-12 sm:top-12 sm:w-56">
-              <Image
-                src="/brand/sellos/Fantini-1955-hueso.svg"
-                alt="Desde 1955"
-                width={280}
-                height={34}
-                className="h-auto w-full"
-              />
-            </div>
-            <Reveal className="relative z-10 p-8 sm:p-12">
-              <h1 className="max-w-lg text-h1 uppercase leading-[1.05] text-bg">{hero.titulo}</h1>
-              <Link
-                href={hero.cta.href}
-                className="mt-6 inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-widest text-bg/90 underline decoration-bg/40 underline-offset-4 transition-colors hover:text-bg hover:decoration-bg"
-              >
-                {hero.cta.label} →
-              </Link>
-            </Reveal>
           </div>
-
-          {/* Panel derecho: fondo negro de marca + isologotipo completo (hueso) */}
-          <div className="flex min-h-[40vh] items-center justify-center bg-dark p-10 lg:min-h-[85vh] lg:p-12">
-            <Reveal variant="right" className="w-full max-w-2xl">
-              <Image
-                src="/brand/logo/Fantini-Isologotipo-hueso.svg"
-                alt="Fantini — Materia y diseño"
-                width={480}
-                height={155}
-                className="h-auto w-full"
-                priority
-              />
-            </Reveal>
-          </div>
-        </div>
+          <Reveal className="relative z-10 p-8 pb-20 sm:p-12">
+            <h1 className="max-w-lg text-h1 uppercase leading-[1.05] text-bg">{hero.titulo}</h1>
+            <Link
+              href={hero.cta.href}
+              className="mt-6 inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-widest text-bg/90 underline decoration-bg/40 underline-offset-4 transition-colors hover:text-bg hover:decoration-bg"
+            >
+              {hero.cta.label} →
+            </Link>
+          </Reveal>
+        </HeroSlideshow>
       </Section>
 
       {/* Dos líneas de producto */}
-      <Section background="bg" aria-labelledby="lineas-titulo">
+      <Section background="bg" aria-labelledby="lineas-titulo" className="overflow-x-clip">
         <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
           <Reveal>
             <h2 id="lineas-titulo" className="text-h2 text-text">
@@ -218,27 +193,41 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Prueba social */}
-      <Section background="surface" aria-labelledby="prueba-titulo">
-        <div className="text-center">
-          <Reveal>
-            <h2 id="prueba-titulo" className="text-h2 text-text">
-              {pruebaSocial.titulo}
-            </h2>
-            <p className="mt-4 text-lg font-semibold text-accent">{pruebaSocial.resumen}</p>
-          </Reveal>
+      {/* Conceptos que valoramos — extractos escritos que alternan de margen
+          (izquierda / derecha) sobre fondo hueso con un render muy tenue, para
+          alternar con la banda oscura de trayectoria. */}
+      <Section background="bg" full aria-label={conceptos.titulo} className="relative isolate overflow-hidden">
+        <Image
+          src={conceptos.img}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-[0.12] grayscale-[30%]"
+        />
+        <div className="container-app py-6 sm:py-12">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-text-muted sm:text-sm">
+            {conceptos.titulo}
+          </p>
+          <ul className="mt-14 space-y-20 sm:mt-20 sm:space-y-32">
+            {conceptos.items.map((item, i) => {
+              const derecha = i % 2 === 1;
+              return (
+                <li key={item.titulo}>
+                  <Reveal
+                    variant={derecha ? "right" : "left"}
+                    className={`reveal-slow max-w-xl ${derecha ? "ml-auto text-right" : ""}`}
+                  >
+                    <h3 className="text-h2 text-text">{item.titulo}</h3>
+                    <p className="mt-4 font-display text-lg font-normal italic leading-relaxed text-text-muted sm:text-xl">
+                      {item.descripcion}
+                    </p>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        {pruebaSocial.reseñas.length === 0 ? (
-          <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-text-muted">{pruebaSocial.pendiente}</p>
-        ) : (
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {pruebaSocial.reseñas.map((r, i) => (
-              <Reveal key={r.autor} delay={i * 60}>
-                <Card titulo={r.autor}>“{r.texto}”</Card>
-              </Reveal>
-            ))}
-          </div>
-        )}
       </Section>
 
       {/* CTA final */}
@@ -255,6 +244,7 @@ export default function HomePage() {
           <div>
             <h2 className="text-h2 text-bg">{ctaFinal.titulo}</h2>
             <p className="mt-2 text-bg/85">{ctaFinal.subcopy}</p>
+            <p className="mt-4 font-mono text-xs uppercase tracking-widest text-bg/70">{ctaFinal.rating}</p>
           </div>
           <Button href={ctaFinal.cta.href} variant="dark" className="shrink-0">
             {ctaFinal.cta.label}

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { productosHub, ctaPresupuesto } from "@/lib/content";
+import { productosHub, celosias, ctaPresupuesto } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
-import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { CollectionGrid } from "@/components/CollectionGrid";
 
 export const metadata: Metadata = {
   title: productosHub.meta.title,
@@ -13,72 +14,81 @@ export const metadata: Metadata = {
   alternates: { canonical: "/productos" },
 };
 
-export default function ProductosPage() {
-  const { hero, bloques } = productosHub;
+export default function GaleriaVirtualPage() {
+  const { hero, destacadas, modelos, tejas } = productosHub;
 
   return (
     <>
-      <Section background="dark" full className="relative isolate overflow-hidden">
-        <Image
-          src="/brand/patterns/Fantini-Pattern-negativo.png"
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover opacity-20"
-        />
-        <div className="container-app">
-          <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">{hero.kicker}</p>
-          <h1 className="mt-4 text-h1 text-bg">{hero.titulo}</h1>
-          <p className="mt-5 max-w-2xl text-lg text-bg/75">{hero.subcopy}</p>
+      {/* Inicio — las 5 destacadas (renders) a pantalla completa en slideshow;
+          título y bienvenida entran suave, anclados abajo a la izquierda. */}
+      <Section background="dark" full className="!py-0">
+        <HeroSlideshow images={destacadas.imagenes}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
+          />
+          <div className="container-app relative z-10 pb-20 sm:pb-24">
+            <p className="galeria-intro font-mono text-sm font-semibold uppercase tracking-widest text-bg/80">
+              {hero.kicker}
+            </p>
+            <h1 className="galeria-intro mt-3 text-h1 text-bg" style={{ animationDelay: "150ms" }}>
+              {hero.titulo}
+            </h1>
+            <p
+              className="galeria-intro mt-5 max-w-2xl text-base leading-relaxed text-bg/85 sm:text-lg"
+              style={{ animationDelay: "350ms" }}
+            >
+              {hero.subcopy}
+            </p>
+          </div>
+        </HeroSlideshow>
+      </Section>
+
+      {/* Modelos de celosía — mismo armado que en /productos/celosias: ícono de
+          reposo sobre fondo oscuro y foto de la pieza al pasar el cursor. */}
+      <Section background="dark" aria-labelledby="modelos-titulo" id="modelos">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="modelos-titulo" className="text-h2 text-bg">
+              {modelos.titulo}
+            </h2>
+            <p className="mt-2 max-w-2xl text-bg/70">{modelos.subcopy}</p>
+          </div>
+          <Link
+            href={modelos.linkGeneral.href}
+            className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/80 underline decoration-bg/30 underline-offset-4 hover:text-bg hover:decoration-bg"
+          >
+            {modelos.linkGeneral.label} →
+          </Link>
+        </div>
+        <div className="mt-10">
+          <CollectionGrid items={celosias.modelos.items} ratio="1/1" columns={5} fit="contain" tone="dark" />
         </div>
       </Section>
 
-      {bloques.map((b, i) => (
-        <Section
-          key={b.nombre}
-          background={i % 2 === 0 ? "bg" : "surface"}
-          full
-          className="!py-0"
-          aria-label={b.nombre}
-        >
-          <Reveal variant={i % 2 === 0 ? "left" : "right"}>
-            <Link
-              href={b.href}
-              className="group relative block h-[62vh] min-h-[420px] max-h-[640px] overflow-hidden"
-            >
-              {b.img ? (
-                <Image
-                  src={b.img}
-                  alt={b.imgLabel}
-                  fill
-                  sizes="100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              ) : (
-                <ImagePlaceholder ratio="16/9" label={b.imgLabel} rounded={false} className="h-full" />
-              )}
-              <div
-                className={`pointer-events-none absolute inset-0 ${
-                  i % 2 === 0 ? "bg-gradient-to-r" : "bg-gradient-to-l"
-                } from-black/75 via-black/35 to-transparent`}
-              />
-              <div className={`absolute inset-0 flex items-center ${i % 2 === 0 ? "" : "justify-end"}`}>
-                <div className="max-w-xl p-8 sm:p-12 lg:p-16">
-                  {b.nuevo && (
-                    <span className="mb-4 inline-block rounded-full bg-accent px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-bg">
-                      Nuevo
-                    </span>
-                  )}
-                  <h2 className="text-h1 text-bg">{b.nombre}</h2>
-                  <p className="mt-3 text-lg leading-relaxed text-bg/85">{b.descripcion}</p>
-                  <span className="mt-6 inline-block font-mono text-sm font-semibold text-bg">{b.cta} →</span>
-                </div>
+      {/* Tejas — al final */}
+      <Section background="surface" full className="!py-0" aria-label={tejas.nombre}>
+        <Reveal variant="left">
+          <Link href={tejas.href} className="group relative block h-[62vh] min-h-[420px] max-h-[640px] overflow-hidden">
+            <Image
+              src={tejas.img}
+              alt={tejas.imgLabel}
+              fill
+              sizes="100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
+            <div className="absolute inset-0 flex items-center">
+              <div className="max-w-xl p-8 sm:p-12 lg:p-16">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/70">{tejas.kicker}</p>
+                <h2 className="mt-2 text-h1 text-bg">{tejas.nombre}</h2>
+                <p className="mt-3 text-lg leading-relaxed text-bg/85">{tejas.descripcion}</p>
+                <span className="mt-6 inline-block font-mono text-sm font-semibold text-bg">{tejas.cta} →</span>
               </div>
-            </Link>
-          </Reveal>
-        </Section>
-      ))}
+            </div>
+          </Link>
+        </Reveal>
+      </Section>
 
       <Section background="accent" full className="relative isolate overflow-hidden">
         <Image

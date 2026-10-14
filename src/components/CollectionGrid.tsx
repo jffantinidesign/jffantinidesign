@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverRevealLink } from "@/components/HoverRevealLink";
 import Image from "next/image";
 import type { Ratio, TileItem } from "@/lib/content";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
@@ -50,7 +50,9 @@ export function CollectionGrid({ items, ratio = "4/3", columns = 3, fit = "cover
         : "(min-width: 640px) 50vw, 100vw";
 
   return (
-    <ul className={`grid grid-cols-1 gap-6 ${colClass[columns]}`}>
+    // Mobile: 2 columnas siempre visibles; si la cantidad es impar, el último
+    // tile va centrado (ej. 5 modelos → 2 / 2 / 1). Desde lg: columnas completas.
+    <ul className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-6 ${colClass[columns]}`}>
       {items.map((item, i) => {
         const media = !item.img ? (
           <ImagePlaceholder ratio={ratio} label={item.imgLabel} />
@@ -101,25 +103,37 @@ export function CollectionGrid({ items, ratio = "4/3", columns = 3, fit = "cover
             {media}
             <h3 className={`mt-4 text-h3 ${dark ? "text-bg" : "text-text"}`}>{item.nombre}</h3>
             {item.descripcion && (
-              <p className={`mt-1 text-sm leading-relaxed ${dark ? "text-bg/70" : "text-text-muted"}`}>
+              <p className={`mt-1 text-xs leading-relaxed sm:text-sm ${dark ? "text-bg/70" : "text-text-muted"}`}>
                 {item.descripcion}
               </p>
             )}
           </>
         );
         return (
-          <li key={item.nombre}>
+          <li
+            key={item.nombre}
+            className={
+              items.length % 2 === 1 && i === items.length - 1
+                ? "col-span-2 w-[calc(50%-0.5rem)] justify-self-center sm:w-[calc(50%-0.75rem)] lg:col-span-1 lg:w-auto lg:justify-self-stretch"
+                : undefined
+            }
+          >
             <Reveal delay={i * 60}>
               {item.href ? (
-                <Link
+                // En touch: el primer toque muestra la foto de la pieza (estado
+                // hover) y el segundo navega; en desktop, un click navega.
+                <HoverRevealLink
                   href={item.href}
                   className="group block rounded-[var(--radius)] transition-transform duration-200 hover:-translate-y-1"
+                  touchedClassName="-translate-y-1"
                 >
                   {inner}
-                  <span className="mt-2 inline-block font-mono text-sm font-semibold text-accent">
+                  <span
+                    className={`mt-2 inline-block font-mono text-sm font-semibold ${dark ? "text-bg/80" : "text-accent"}`}
+                  >
                     Ver más →
                   </span>
-                </Link>
+                </HoverRevealLink>
               ) : (
                 <TouchRevealTile
                   className="group block transition-transform duration-300 hover:-translate-y-1"

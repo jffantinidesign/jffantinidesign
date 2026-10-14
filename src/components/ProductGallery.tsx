@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useSwipe } from "@/lib/useSwipe";
 
 export interface GalleryImage {
   src: string;
@@ -22,6 +23,11 @@ interface ProductGalleryProps {
 export function ProductGallery({ images, dark = false, className = "" }: ProductGalleryProps) {
   const [active, setActive] = useState(0);
   const safeActive = Math.min(active, images.length - 1);
+  // Deslizar con el dedo sobre la imagen principal (con vuelta al otro extremo).
+  const swipe = useSwipe(
+    () => setActive((a) => (a - 1 + images.length) % images.length),
+    () => setActive((a) => (a + 1) % images.length),
+  );
 
   const frameCls = dark ? "border-bg/20 bg-bg/5" : "border-border bg-surface";
   const thumbInactiveCls = dark
@@ -30,7 +36,10 @@ export function ProductGallery({ images, dark = false, className = "" }: Product
 
   return (
     <div className={className}>
-      <div className={`relative aspect-[4/3] overflow-hidden rounded-[var(--radius)] border ${frameCls}`}>
+      <div
+        className={`relative aspect-[4/3] touch-pan-y overflow-hidden rounded-[var(--radius)] border ${frameCls}`}
+        {...(images.length > 1 ? swipe : {})}
+      >
         {/* Carril deslizante: todas las imágenes en fila, se traslada al índice activo. */}
         <div
           className="flex h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"

@@ -85,9 +85,20 @@ h1, h2, h3, h4 {
   padding-inline: 1.25rem;
 }
 
+/* --- Utilidad: carrusel deslizable sin barra de scroll visible (el gesto
+   con el dedo sigue funcionando; ver RenderGallery / CollectionGrid). --- */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* --- Patrón de grilla cuadrada (regla "el cuadrado como grilla" del manual).
    Líneas finas en hueso a baja opacidad; pensado para fondos oscuros (dark).
-   Se compone sobre el background-color de la sección (ej. bg-dark). --- */
+   Se compone sobre el background-color de la sección (ej. bg-dark).
+   USO RESTRINGIDO: solo secciones técnicas, explicativas o comparativas
+   (fichas técnicas, ventajas del cerámico, celosía vs Durlock). --- */
 .bg-grid {
   background-image:
     linear-gradient(to right, rgba(218, 214, 205, 0.08) 1px, transparent 1px),
@@ -132,6 +143,12 @@ h1, h2, h3, h4 {
     opacity: 1;
     transform: none;
   }
+
+  /* Variante lenta para entradas más calmas (ej. conceptos en Nosotros). */
+  .reveal-slow {
+    transition-duration: 1800ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 /* Entrada algo más elaborada para el hero de Celosías (producto estrella). */
@@ -148,6 +165,26 @@ h1, h2, h3, h4 {
   }
   .hero-rise {
     animation: hero-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Entrada suave del título y la bienvenida de la Galería virtual (escalonada
+   con animation-delay inline). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes galeria-intro {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  .galeria-intro {
+    animation: galeria-intro 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 

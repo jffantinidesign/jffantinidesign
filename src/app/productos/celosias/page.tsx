@@ -6,10 +6,9 @@ import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { CollectionGrid } from "@/components/CollectionGrid";
-import { ProductGallery } from "@/components/ProductGallery";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { UsosGallery } from "@/components/UsosGallery";
 import { SplitStory } from "@/components/SplitStory";
-import { AccordionMedia } from "@/components/AccordionMedia";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function CelosiasPage() {
-  const { hero, queEs, modelos, ventajas, usos, instalacion, cta } = celosias;
+  const { hero, queEs, modelos, ventajas, usos, cta } = celosias;
 
   return (
     <>
@@ -38,35 +37,32 @@ export default function CelosiasPage() {
         ])}
       />
 
-      {/* Hero destacado (entrada más elaborada — producto estrella) */}
-      <Section background="dark" className="overflow-hidden">
-        <div className="hero-rise grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h1 className="text-h1 text-bg">{hero.titulo}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-bg/80">{hero.subcopy}</p>
-            <div className="mt-8">
+      {/* Hero — renders a pantalla completa (uno por modelo, con fundido);
+          título, frase y CTA anclados abajo a la izquierda. */}
+      <Section background="dark" full className="!py-0">
+        <HeroSlideshow images={hero.imagenes}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
+          />
+          <div className="container-app relative z-10 pb-20 sm:pb-24">
+            <h1 className="galeria-intro text-h1 text-bg">{hero.titulo}</h1>
+            <p
+              className="galeria-intro mt-5 max-w-xl text-base leading-relaxed text-bg/85 sm:text-lg"
+              style={{ animationDelay: "200ms" }}
+            >
+              {hero.subcopy}
+            </p>
+            <div className="galeria-intro mt-8" style={{ animationDelay: "400ms" }}>
               <Button href={hero.cta.href}>{hero.cta.label}</Button>
             </div>
           </div>
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-16 -inset-y-24 -z-10 opacity-[0.16]"
-              style={{
-                backgroundImage: "url(/brand/patterns/Fantini-Pattern-negativo.png)",
-                backgroundSize: "260%",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-              }}
-            />
-            <ProductGallery images={hero.imagenes} dark />
-          </div>
-        </div>
+        </HeroSlideshow>
       </Section>
 
-      {/* Modelos disponibles — fondo oscuro con grilla del manual; los íconos
-          de cada modelo flotan sobre la trama (sin recuadros) */}
-      <Section background="dark" className="bg-grid" aria-labelledby="modelos-titulo" id="modelos">
+      {/* Modelos disponibles — los íconos de cada modelo flotan sobre el fondo
+          oscuro (sin recuadros) y llevan a la página de cada modelo */}
+      <Section background="dark" aria-labelledby="modelos-titulo" id="modelos">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 id="modelos-titulo" className="text-h2 text-bg">
@@ -93,21 +89,8 @@ export default function CelosiasPage() {
         background="bg"
       />
 
-      {/* Ventajas vs Durlock (comparativa) — fondo oscuro con el patrón del manual */}
-      <Section
-        background="dark"
-        full
-        aria-labelledby="ventajas-titulo"
-        className="relative isolate overflow-hidden"
-      >
-        <Image
-          src="/brand/patterns/Fantini-Pattern-negativo.png"
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover opacity-10"
-        />
+      {/* Ventajas vs Durlock (comparativa) — fondo cuadriculado tipo plano */}
+      <Section background="dark" full aria-labelledby="ventajas-titulo" className="bg-grid">
         <div className="container-app">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <h2 id="ventajas-titulo" className="text-h2 text-bg">
@@ -155,22 +138,6 @@ export default function CelosiasPage() {
           <UsosGallery categorias={usos.categorias} />
         </div>
       </Section>
-
-      {/* Instalación (acordeón + foto) */}
-      <AccordionMedia
-        id="instal-titulo"
-        eyebrow="Instalación"
-        titulo={instalacion.titulo}
-        intro={instalacion.pendiente}
-        items={instalacion.pasos.map((paso) => ({
-          titulo: `${paso.n} — ${paso.titulo}`,
-          contenido: <p>{paso.texto}</p>,
-        }))}
-        img={instalacion.img}
-        imgLabel={instalacion.imgLabel}
-        reverse
-        background="surface"
-      />
 
       {/* CTA fuerte */}
       <Section background="accent" full className="relative isolate overflow-hidden">

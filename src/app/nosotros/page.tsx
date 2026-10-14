@@ -3,7 +3,6 @@ import Image from "next/image";
 import { nosotros } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
-import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { JsonLd, breadcrumbData } from "@/components/JsonLd";
@@ -45,36 +44,54 @@ export default function NosotrosPage() {
         </div>
       </Section>
 
-      {/* Manifiesto / historia */}
-      <Section background="bg">
-        <Reveal>
-          <blockquote className="mx-auto max-w-3xl text-center text-h2 font-normal leading-snug text-text">
-            “{manifiesto.cita}”
-          </blockquote>
-        </Reveal>
-        <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
-          <div className="space-y-5">
-            {manifiesto.parrafos.map((p, i) => (
-              <p key={i} className="text-base leading-relaxed text-text-muted">
-                {p}
-              </p>
-            ))}
-          </div>
-          <Reveal>
+      {/* Manifiesto / historia — split editorial a sangre: la foto histórica
+          ocupa media pantalla; del otro lado, la cita anclada arriba (mismo eje
+          que el borde superior de la foto) y la historia abajo (mismo eje que
+          la base), con el vacío en el medio. */}
+      <Section background="bg" full className="!py-0" aria-label="Nuestra historia">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          <Reveal variant="left" className="relative aspect-[3/4] lg:aspect-auto lg:min-h-[92vh]">
             {manifiesto.img ? (
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius)] border border-border">
-                <Image
-                  src={manifiesto.img}
-                  alt={manifiesto.imgLabel}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
+              <Image
+                src={manifiesto.img}
+                alt={manifiesto.imgLabel}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
             ) : (
-              <ImagePlaceholder ratio="4/3" label={manifiesto.imgLabel} />
+              <ImagePlaceholder ratio="3/4" label={manifiesto.imgLabel} rounded={false} className="h-full" />
             )}
           </Reveal>
+
+          <div className="flex flex-col justify-between gap-14 px-6 py-14 sm:px-12 lg:px-16 lg:py-20 xl:px-24">
+            <Reveal>
+              <Image
+                src="/brand/sellos/Fantini-1955-negro.svg"
+                alt="Desde 1955"
+                width={180}
+                height={22}
+                className="h-auto w-32 sm:w-40"
+              />
+              <blockquote className="mt-10 max-w-xl text-h2 font-normal leading-snug text-text">
+                “{manifiesto.cita}”
+              </blockquote>
+            </Reveal>
+
+            <Reveal delay={150} className="max-w-lg">
+              <div className="h-px w-16 bg-text/30" aria-hidden="true" />
+              <div className="mt-8 space-y-5">
+                {manifiesto.parrafos.map((p, i) => (
+                  <p key={i} className="text-base leading-relaxed text-text-muted sm:text-lg">
+                    {p}
+                  </p>
+                ))}
+              </div>
+              <p className="mt-10 font-mono text-xs uppercase tracking-widest text-text/50">
+                {manifiesto.imgCaption}
+              </p>
+            </Reveal>
+          </div>
         </div>
       </Section>
 
@@ -118,7 +135,7 @@ export default function NosotrosPage() {
 
       {/* Nuestra mirada — por qué materia y diseño (bajada de la presentación).
           Fondo oscuro con la grilla del manual y tarjetas translúcidas. */}
-      <Section background="dark" className="bg-grid" aria-labelledby="mirada-titulo">
+      <Section background="dark" aria-labelledby="mirada-titulo" className="overflow-x-clip">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
             <p className="font-mono text-sm font-semibold uppercase tracking-widest text-bg/70">
@@ -140,15 +157,6 @@ export default function NosotrosPage() {
               />
             </div>
           </Reveal>
-        </div>
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {mirada.items.map((item, i) => (
-            <Reveal key={item.titulo} delay={i * 60}>
-              <Card titulo={item.titulo} tone="dark">
-                {item.descripcion}
-              </Card>
-            </Reveal>
-          ))}
         </div>
       </Section>
 

@@ -63,9 +63,16 @@ export const NAV = [
   {
     href: "/productos",
     label: "Productos",
+    // Los modelos se listan a mano (no se importan de content.ts para evitar un
+    // import circular); mantener en sync con celosias.modelos.items.
     children: [
-      { href: "/productos/tejas", label: "Tejas" },
       { href: "/productos/celosias", label: "Celosías" },
+      { href: "/productos/celosias/quadrado", label: "Quadrado", sub: true },
+      { href: "/productos/celosias/cobogo", label: "Cobogó", sub: true },
+      { href: "/productos/celosias/triangulo", label: "Triángulo", sub: true },
+      { href: "/productos/celosias/2s", label: "2S", sub: true },
+      { href: "/productos/celosias/lua", label: "Lua", sub: true },
+      { href: "/productos/tejas", label: "Tejas" },
     ],
   },
   { href: "/contacto", label: "Contacto" },

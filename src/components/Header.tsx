@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
-import { Button } from "@/components/Button";
 
 export function Header() {
   const pathname = usePathname();
@@ -77,13 +76,15 @@ export function Header() {
                       href={item.href}
                       className="block px-4 py-2 text-sm text-text hover:bg-surface hover:text-accent"
                     >
-                      Ver todos
+                      Galería virtual
                     </Link>
                     {item.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block px-4 py-2 text-sm text-text hover:bg-surface hover:text-accent"
+                        className={`block py-2 pr-4 text-sm hover:bg-surface hover:text-accent ${
+                          "sub" in child ? "pl-8 text-text-muted" : "pl-4 text-text"
+                        }`}
                       >
                         {child.label}
                       </Link>
@@ -103,9 +104,6 @@ export function Header() {
               </Link>
             ),
           )}
-          <Button href="/contacto" className="ml-2">
-            Pedir presupuesto
-          </Button>
         </nav>
 
         {/* Botón hamburguesa (mobile) */}
@@ -147,7 +145,9 @@ export function Header() {
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className="block px-3 py-2 text-sm text-bg/70 hover:text-surface"
+                          className={`block py-2 pr-3 text-sm text-bg/70 hover:text-surface ${
+                            "sub" in child ? "pl-7" : "pl-3"
+                          }`}
                         >
                           {child.label}
                         </Link>
@@ -157,11 +157,6 @@ export function Header() {
                 )}
               </li>
             ))}
-            <li className="mt-3">
-              <Button href="/contacto" className="w-full">
-                Pedir presupuesto
-              </Button>
-            </li>
           </ul>
         </nav>
       )}
