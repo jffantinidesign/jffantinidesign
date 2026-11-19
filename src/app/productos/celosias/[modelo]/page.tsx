@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { celosias, getModelo, ctaPresupuesto } from "@/lib/content";
@@ -67,6 +68,7 @@ export default async function ModeloPage({ params }: Props) {
           <div className="relative aspect-[4/3] sm:absolute sm:inset-0 sm:-z-20 sm:aspect-auto">
             <Image
               src={principal?.src ?? modelo.img}
+              quality={IMG_QUALITY}
               alt={principal?.alt ?? modelo.imgLabel}
               fill
               priority
@@ -98,12 +100,14 @@ export default async function ModeloPage({ params }: Props) {
         </div>
       </Section>
 
-      {/* Desarrollo del producto */}
+      {/* Sobre el modelo — Origen de la forma y el modelo en el espacio
+          (textos del catálogo), con su rótulo como en el impreso. */}
       <SplitStory
         id="desarrollo-titulo"
         eyebrow={`Modelo ${modelo.nombre}`}
         titulo="Sobre el modelo"
-        parrafos={modelo.desarrollo}
+        parrafos={[modelo.origen, modelo.espacio]}
+        rotulos={["Origen", "Espacio"]}
         img={modelo.img}
         imgLabel={modelo.imgLabel}
         reverse
@@ -118,7 +122,7 @@ export default async function ModeloPage({ params }: Props) {
         items={modelo.ficha}
         ilustracion={modelo.imgReposo}
         ilustracionAlt={`Ilustración del módulo de la celosía ${modelo.nombre}`}
-        pendiente={celosias.modelos.pendiente}
+        enlace={{ label: "Ver manual de colocación →", href: "/productos/manual-de-colocacion" }}
       />
 
       {/* Galería de renders */}

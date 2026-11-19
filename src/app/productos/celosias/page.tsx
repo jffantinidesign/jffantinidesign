@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { celosias } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function CelosiasPage() {
-  const { hero, queEs, modelos, ventajas, usos, cta } = celosias;
+  const { hero, queEs, modelos, estetica, usos, cta } = celosias;
 
   return (
     <>
@@ -70,7 +71,6 @@ export default function CelosiasPage() {
             </h2>
             <p className="mt-2 max-w-2xl text-bg/70">{modelos.subcopy}</p>
           </div>
-          <p className="text-xs text-bg/50">{modelos.pendiente}</p>
         </div>
         <div className="mt-10">
           <CollectionGrid items={modelos.items} ratio="1/1" columns={5} fit="contain" tone="dark" />
@@ -89,43 +89,29 @@ export default function CelosiasPage() {
         background="bg"
       />
 
-      {/* Ventajas vs Durlock (comparativa) — fondo cuadriculado tipo plano */}
-      <Section background="dark" full aria-labelledby="ventajas-titulo" className="bg-grid">
-        <div className="container-app">
-          <div className="flex flex-wrap items-end justify-between gap-2">
-            <h2 id="ventajas-titulo" className="text-h2 text-bg">
-              {ventajas.titulo}
+      {/* La estética es la función (antes en Nosotros) — en el lugar de la
+          vieja comparativa: texto a un lado y render al otro, fondo oscuro. */}
+      <Section background="dark" aria-labelledby="estetica-titulo" className="overflow-x-clip">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-bg/70">{estetica.kicker}</p>
+            <h2 id="estetica-titulo" className="mt-3 text-h2 text-bg">
+              {estetica.titulo}
             </h2>
-            <p className="text-xs text-bg/50">{ventajas.pendiente}</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-bg/80 sm:text-lg">{estetica.intro}</p>
           </div>
-          {/* Encabezado de columnas — visible desde tablet, las tarjetas llevan su propia etiqueta en mobile */}
-          <div className="mt-8 hidden gap-4 px-5 sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr]">
-            <span />
-            <span className="text-h3 text-bg">Celosía cerámica</span>
-            <span className="text-h3 text-bg/55">Durlock</span>
-          </div>
-
-          <div className="mt-4 space-y-3 sm:mt-2">
-            {ventajas.filas.map((fila, i) => (
-              <Reveal key={fila.criterio} delay={i * 40}>
-                <div className="rounded-[var(--radius)] border border-white/10 bg-white/[0.05] p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-white/[0.08] sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr] sm:items-center sm:gap-4">
-                  <h3 className="font-semibold text-bg">{fila.criterio}</h3>
-                  <div className="mt-3 sm:mt-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-bg/70 sm:hidden">
-                      Celosía cerámica
-                    </p>
-                    <p className="mt-1 text-sm text-bg sm:mt-0">{fila.celosia}</p>
-                  </div>
-                  <div className="mt-3 sm:mt-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-bg/50 sm:hidden">
-                      Durlock
-                    </p>
-                    <p className="mt-1 text-sm text-bg/60 sm:mt-0">{fila.durlock}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal variant="right">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius)] border border-white/10">
+              <Image
+                src={estetica.img}
+                quality={IMG_QUALITY}
+                alt={estetica.imgLabel}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
         </div>
       </Section>
 

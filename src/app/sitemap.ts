@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${SITE_URL}/productos/tejas`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/productos/manual-de-colocacion`, lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/nosotros`, lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/contacto`, lastModified, changeFrequency: "yearly", priority: 0.5 },
   ];

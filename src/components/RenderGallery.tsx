@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import type { ImageItem } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
 import { Lightbox } from "@/components/Lightbox";
@@ -44,6 +45,7 @@ export function RenderGallery({ images }: RenderGalleryProps) {
               >
                 <Image
                   src={img.src}
+                  quality={IMG_QUALITY}
                   alt={img.alt}
                   fill
                   sizes={full ? "100vw" : "(min-width: 640px) 50vw, 100vw"}

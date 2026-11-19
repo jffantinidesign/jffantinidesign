@@ -54,32 +54,21 @@ export interface ModeloCelosia extends TileItem {
   href: string;
   img: string;
   imgReposo: string;
-  /** Desarrollo del producto (párrafos de la página del modelo). */
-  desarrollo: string[];
+  /** Origen de la forma (texto del cliente). */
+  origen: string;
+  /** El modelo aplicado en el espacio (texto del cliente). */
+  espacio: string;
   ficha: FichaItem[];
   /** Renders de aplicación — galería grande de la página del modelo. */
   renders: ImageItem[];
 }
-
-/** Campos de ficha técnica comunes a todos los modelos. Valores a confirmar
- *  con el cliente — no inventar specs. */
-const fichaCelosiaPendiente = (): FichaItem[] => [
-  { campo: "Material", valor: "Cerámico de barro cocido" },
-  { campo: "Medidas de la pieza", valor: "[PENDIENTE]" },
-  { campo: "Espesor", valor: "[PENDIENTE]" },
-  { campo: "Peso por pieza", valor: "[PENDIENTE]" },
-  { campo: "Piezas por m²", valor: "[PENDIENTE]" },
-  { campo: "Terminación", valor: "[PENDIENTE]" },
-  { campo: "Uso", valor: "Interior y exterior [PENDIENTE: confirmar]" },
-  { campo: "Colocación", valor: "[PENDIENTE]" },
-];
 
 /* ------------------------------ INICIO ------------------------------ */
 export const home = {
   meta: {
     title: `${"Tejas Fantini"} — Tejas cerámicas y celosías | Colonia Caroya`,
     description:
-      "Fábrica de tejas coloniales cerámicas con más de 60 años de oficio en Colonia Caroya, Córdoba. Fabricación propia. Conocé nuestras tejas y la nueva línea de celosías.",
+      "Fábrica de tejas cerámicas con más de 70 años de oficio en Colonia Caroya, Córdoba. Fabricación propia. Conocé nuestras tejas y la nueva línea de celosías.",
   },
   hero: {
     titulo: "Tejas y Celosías",
@@ -88,8 +77,8 @@ export const home = {
     // Renders de celosía (Quadrado primero, elegido por el cliente).
     imagenes: [
       { src: "/images/renders/quadrado-1.jpg", alt: "Baño con celosía Quadrado frente a un patio verde" },
-      { src: "/images/renders/cobogo-1.jpg", alt: "Living con un muro divisor de celosía Cobogó de piso a techo", posMobile: "10% 50%" },
-      { src: "/images/renders/triangulo-1.jpg", alt: "Edificio con balcones de celosía Triángulo al atardecer" },
+      { src: "/images/renders/art-deco-1.jpg", alt: "Living con un muro divisor de celosía Art Deco de piso a techo", posMobile: "10% 50%" },
+      { src: "/images/renders/prisma-2.jpg", alt: "Balcón de celosía Prisma con una persona asomada" },
     ] satisfies ImageItem[],
   },
   lineas: {
@@ -99,18 +88,16 @@ export const home = {
     items: [
       {
         nombre: "Celosías",
-        kicker: "El lanzamiento",
         descripcion: "Divisores cerámicos que separan sin cerrar. Puertas adentro y afuera.",
         imgLabel: "Celosías cerámicas Fantini aplicadas en interiores y balcones",
-        img: "/images/renders/triangulo-2.jpg",
+        img: "/images/renders/prisma-2.jpg",
         imgReposo: "/images/renders/quadrado-2.jpg",
         href: "/productos/celosias",
       },
       {
         nombre: "Tejas",
-        kicker: "La línea tradicional",
-        descripcion: "Tejas coloniales cerámicas de fabricación propia. La cobertura de siempre.",
-        imgLabel: "Foto: tejas coloniales apiladas",
+        descripcion: "Tejas cerámicas de fabricación propia, en dos modelos: Colonial y Caribe.",
+        imgLabel: "Foto: tejas cerámicas apiladas",
         img: "/images/tejas-referencia.jpg",
         imgReposo: "/images/tejas-reposo.png",
         href: "/productos/tejas",
@@ -118,17 +105,17 @@ export const home = {
     ] satisfies TileItem[],
   },
   trayectoria: {
-    frase: "Más de seis décadas de dedicación a la materia y al diseño.",
-    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de la fábrica/horno. */
-    img: "/images/trayectoria-fondo.jpg",
-    imgLabel: "Foto: textura de tejas coloniales de barro cocido",
+    frase: "Más de siete décadas transformando la materia.",
+    /** Render de celosía de fondo (fijo al scrollear, con velo oscuro). */
+    img: "/images/renders/prisma-3.jpg",
+    imgLabel: "Detalle de balcones con celosía Prisma",
   },
   // Conceptos de la marca (antes en Nosotros). Reemplazan a las reseñas; la
   // calificación de Google queda como línea chica en el CTA final.
   conceptos: {
     titulo: "Conceptos que valoramos",
-    /** Render de fondo (muy tenue) de la banda de conceptos. */
-    img: "/images/renders/quadrado-1.jpg",
+    /** Render de fondo de la banda de conceptos (visible, con velo oscuro). */
+    img: "/images/renders/trama-4.jpg",
     items: [
       {
         titulo: "Wabi-sabi",
@@ -158,7 +145,7 @@ export const nosotros = {
   meta: {
     title: "Nuestra historia — Tejas Fantini",
     description:
-      "Más de 60 años fabricando tejas coloniales cerámicas en Colonia Caroya, Córdoba. La historia de un oficio de familia.",
+      "Más de 70 años fabricando tejas cerámicas en Colonia Caroya, Córdoba. La historia de un oficio de familia.",
   },
   hero: {
     kicker: "Nosotros",
@@ -169,33 +156,18 @@ export const nosotros = {
   },
   manifiesto: {
     cita: "El oficio no se apura: el barro tiene sus tiempos y nosotros los respetamos.",
+    // Un solo texto "quiénes somos": la historia desde 1955 y la nueva etapa
+    // Materia y diseño (antes eran dos secciones).
     parrafos: [
-      "Somos una fábrica de familia en Colonia Caroya. Hace más de sesenta años —desde 1955— que trabajamos el barro en el mismo oficio: cocer piezas de cerámica que aguanten el tiempo y le den carácter a cada techo.",
-      "Con los años sumamos oficio, máquinas y una línea hermana de ladrillos cerámicos. Hoy damos un paso más con las celosías, llevando el mismo material noble a los espacios interiores.",
+      "Somos una fábrica de familia en Colonia Caroya. Desde 1955 —hace más de setenta años— trabajamos el barro con el mismo oficio: moldear y cocer piezas de cerámica que aguanten el tiempo y le den carácter a cada techo.",
+      "Con los años sumamos oficio, máquinas y una línea hermana de ladrillos cerámicos. Hoy abrimos una nueva etapa, Materia y diseño: la materia sigue siendo el punto de partida, pero no alcanza con que una pieza sea resistente — también tiene que aportarle carácter a un proyecto.",
+      "Por eso trabajamos cada vez más cerca de estudios de arquitectura y diseñadores de interiores, y sumamos las celosías: el mismo barro cocido, llevado a los espacios que habitamos.",
     ],
     /** Foto histórica real de la familia Fantini (vertical). */
     img: "/images/nosotros-historica.webp",
     imgLabel: "Foto histórica en blanco y negro: la familia Fantini reunida al pie de la chimenea de ladrillo del horno",
     /** Epígrafe chico debajo de la historia. [PENDIENTE: confirmar año/lugar de la foto] */
     imgCaption: "Archivo familiar Fantini — Colonia Caroya",
-  },
-  materiaYDiseno: {
-    kicker: "Nueva etapa",
-    titulo: "Materia y diseño",
-    parrafos: [
-      "En Fantini la materia siempre fue el punto de partida: el barro, el horno, el oficio de moldear y cocer una pieza que dure. “Materia y diseño” pone en palabras lo que ya hacíamos, pero mirado desde otro lugar — no alcanza con que una pieza sea resistente, también tiene que aportar carácter a un proyecto.",
-      "Por eso esta etapa habla más de cerca con estudios de arquitectura y diseñadores de interiores: quienes piensan el espacio, la luz y la textura como parte del proyecto desde el principio. Las celosías son la expresión más clara de ese cruce entre oficio y diseño — modularidad, ritmo y materialidad cerámica al servicio de la arquitectura.",
-    ],
-    pendiente: "[PENDIENTE: sumar proyectos y estudios de arquitectura reales que ya trabajaron con Fantini]",
-  },
-  mirada: {
-    kicker: "Nuestra mirada",
-    titulo: "La estética es la función",
-    intro:
-      "Hace veinte años elegir teja era lo más normal; hoy es una decisión estética que sigue siendo tan funcional como siempre. Con la celosía pasa algo parecido: resuelve un problema de espacio de una manera que, además, es linda. Trabajamos con esa idea en la cabeza — la forma y la materia también cumplen una función.",
-    /** Render de celosía Lua (dormitorio). */
-    img: "/images/renders/lua-2.jpg",
-    imgLabel: "Dormitorio con la luz atravesando un paño de celosía Lua",
   },
   hitos: {
     titulo: "Hitos",
@@ -212,61 +184,25 @@ export const productosHub = {
   meta: {
     title: "Galería virtual — Celosías y Tejas | Tejas Fantini",
     description:
-      "Un espacio de inspiración con cada modelo de celosía cerámica aplicado en interiores, exteriores y fachadas, y nuestras tejas coloniales de fabricación propia.",
+      "Un espacio de inspiración con cada modelo de celosía cerámica aplicado en interiores, exteriores y fachadas, y nuestras tejas de fabricación propia.",
   },
   hero: {
     kicker: "Productos",
     titulo: "Galería virtual",
-    subcopy:
-      "Bienvenido a un espacio de inspiración. Acá te mostramos cada una de nuestras celosías aplicadas en ambientes reales — interiores, patios, fachadas — para que veas cómo trabajan la luz, la textura y el ritmo, y te imagines la tuya en tu proyecto. Recorré los modelos, mirá sus fichas técnicas y, al final, nuestra línea de tejas de siempre.",
-  },
-  destacadas: {
-    titulo: "Destacadas",
-    // Las 5 destacadas elegidas por Jere (renders), en slideshow a pantalla completa.
-    imagenes: [
-      {
-        src: "/images/galeria/destacada-1.jpg",
-        alt: "Render: comedor con balcón de celosía cerámica al atardecer", posMobile: "6% 50%",
-      },
-      {
-        src: "/images/galeria/destacada-2.jpg",
-        alt: "Render: dormitorio con la luz atravesando un paño de celosía cerámica", posMobile: "92% 50%",
-      },
-      {
-        src: "/images/galeria/destacada-3.jpg",
-        alt: "Render: recepción con un gran divisor de celosía cerámica", posMobile: "72% 50%",
-      },
-      {
-        src: "/images/galeria/destacada-4.jpg",
-        alt: "Render: edificio con balcones revestidos en celosía cerámica",
-      },
-      {
-        src: "/images/galeria/destacada-5.jpg",
-        alt: "Render: living con un muro de celosía cerámica de piso a techo", posMobile: "10% 50%",
-      },
-    ] satisfies ImageItem[],
-  },
-  modelos: {
-    kicker: "Celosías",
-    titulo: "Modelos de celosía",
-    subcopy: "Cinco diseños, cada uno con su galería de aplicaciones y su ficha técnica.",
-    linkGeneral: { label: "Todo sobre las celosías", href: "/productos/celosias" },
+    subcopy: "Un espacio de inspiración. Deslizá las fotos y tocá el modelo que te guste para ver todas sus imágenes.",
   },
   celosiasBloque: {
-    kicker: "El lanzamiento",
     nombre: "Celosías",
-    descripcion:
-      "Divisores de ambiente de cerámica: una alternativa moderna y estética al Durlock, sin obra pesada.",
-    imgLabel: "Living con un muro divisor de celosía Cobogó de piso a techo",
-    img: "/images/renders/cobogo-1.jpg",
+    descripcion: "Divisores de ambiente de cerámica: separan sin cerrar, con la calidez del barro cocido.",
+    imgLabel: "Living con un muro divisor de celosía Art Deco de piso a techo",
+    img: "/images/renders/art-deco-1.jpg",
     href: "/productos/celosias",
     cta: "Ver celosías",
   },
   tejas: {
-    kicker: "La línea tradicional",
     nombre: "Tejas",
     descripcion:
-      "Tejas coloniales cerámicas para techos tradicionales. La línea de siempre, con la calidad de siempre.",
+      "Tejas cerámicas de fabricación propia, modelos Colonial y Caribe. La línea de siempre, con la calidad de siempre.",
     imgLabel: "Techo terminado con tejas coloniales Fantini",
     // Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto.
     img: "/images/teja-techo.png",
@@ -278,18 +214,18 @@ export const productosHub = {
 /* ------------------------------- TEJAS ------------------------------ */
 export const tejas = {
   meta: {
-    title: "Tejas coloniales cerámicas | Tejas Fantini",
+    title: "Tejas cerámicas — Colonial y Caribe | Tejas Fantini",
     description:
-      "Tejas coloniales de cerámica de fabricación propia en Colonia Caroya. Resistentes, estéticas y pensadas para durar. Pedí tu presupuesto.",
+      "Tejas de cerámica de fabricación propia en Colonia Caroya, modelos Colonial y Caribe. Resistentes, estéticas y pensadas para durar. Pedí tu presupuesto.",
   },
   hero: {
     kicker: "Línea tradicional",
-    titulo: "Tejas coloniales cerámicas",
+    titulo: "Tejas",
     subcopy:
       "La teja de siempre, hecha como corresponde. Cerámico de barro cocido para techos que duran generaciones.",
     disponibilidad: "Fabricación propia · consultá plazos y cantidades",
     cta: ctaPresupuesto,
-    imgLabel: "Foto: primer plano de teja colonial Fantini",
+    imgLabel: "Foto: primer plano de teja cerámica Fantini",
     // Fotos reales de techos de teja colonial — mismo criterio de galería que
     // Celosías (contexto + detalle + textura + materia prima), con las 5
     // fotos reales disponibles del banco de imágenes.
@@ -302,25 +238,45 @@ export const tejas = {
     ],
   },
   descripcion: {
-    titulo: "La teja colonial de Fantini",
+    titulo: "Las tejas de Fantini",
     parrafos: [
-      "Nuestras tejas coloniales se fabrican con barro de la zona, moldeado y cocido en nuestra planta de Colonia Caroya. El resultado es una pieza resistente, estable y con esa estética cálida que solo da el cerámico.",
+      "Nuestras tejas se fabrican con barro de la zona, moldeado y cocido en nuestra planta de Colonia Caroya. El resultado es una pieza resistente, estable y con esa estética cálida que solo da el cerámico.",
       "Hoy elegir teja es una decisión estética que sigue siendo tan funcional como siempre: la cobertura de la arquitectura de siempre, con el carácter del barro cocido.",
       "[PENDIENTE: completar con datos reales de proceso, medidas y rendimiento por m².]",
     ],
     /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de planta. */
     img: "/images/tejas-referencia.jpg",
-    imgLabel: "Foto: pila de tejas coloniales recién cocidas",
+    imgLabel: "Foto: pila de tejas cerámicas recién cocidas",
+  },
+  // Modelos de teja (tarjetas). Caribe todavía sin foto ni ficha: la tarjeta
+  // muestra un panel de marca hasta que llegue la foto (agregar `img`).
+  modelos: {
+    titulo: "Modelos",
+    subcopy: "Dos modelos de teja cerámica, con el mismo barro y la misma cocción.",
+    items: [
+      {
+        nombre: "Colonial",
+        descripcion: "La teja curva de siempre, también llamada muslera o lomada: canal y cobija que se alternan para un techo de líneas suaves.",
+        img: "/images/tejas-referencia.jpg",
+        imgLabel: "Pila de tejas coloniales recién cocidas",
+      },
+      {
+        nombre: "Caribe",
+        descripcion: "El nuevo modelo de la línea de tejas Fantini. Consultanos medidas, colores y disponibilidad.",
+        etiqueta: "Nuevo",
+        imgLabel: "Teja cerámica modelo Caribe",
+      },
+    ] as { nombre: string; descripcion: string; img?: string; imgLabel: string; etiqueta?: string }[],
   },
   comoSeFabrica: {
     titulo: "Cómo se fabrica",
     pasos: [
       { titulo: "Barro de la zona", texto: "Materia prima natural, seleccionada y preparada en planta." },
-      { titulo: "Moldeado", texto: "Cada pieza toma forma con el molde colonial tradicional." },
+      { titulo: "Moldeado", texto: "Cada pieza toma forma en el molde de su modelo." },
       { titulo: "Cocción", texto: "Horneado que le da dureza, color y resistencia al tiempo." },
     ],
     img: "/images/teja-techo.png",
-    imgLabel: "Detalle de la textura de las tejas coloniales cerámicas recién cocidas",
+    imgLabel: "Detalle de la textura de las tejas cerámicas recién cocidas",
   },
   caracteristicas: {
     titulo: "Ventajas del cerámico",
@@ -357,15 +313,18 @@ export const tejas = {
     ] satisfies ValueItem[],
   },
   ficha: {
-    titulo: "Ficha técnica",
-    pendiente: "[PENDIENTE: medidas, peso y rendimiento reales de la teja colonial]",
+    titulo: "Ficha técnica · Teja Colonial",
+    pendiente: "[PENDIENTE: pendiente mínima y variantes de color]",
     items: [
       { campo: "Material", valor: "Cerámico de barro cocido" },
       { campo: "Modelo", valor: "Colonial" },
-      { campo: "Medidas de la pieza", valor: "[PENDIENTE]" },
-      { campo: "Peso por pieza", valor: "[PENDIENTE]" },
-      { campo: "Piezas por m²", valor: "[PENDIENTE]" },
-      { campo: "Pendiente mínima de techo", valor: "[PENDIENTE]" },
+      { campo: "Medidas de la pieza", valor: "20 × 44 cm" },
+      { campo: "Peso por pieza", valor: "1,8 kg" },
+      { campo: "Piezas por m²", valor: "25" },
+      { campo: "Peso por m²", valor: "45 kg" },
+      { campo: "Largo útil", valor: "36 cm" },
+      // El catálogo dice "35 % (ángulo 10°)": 35 % son ~19°. Confirmar con el cliente.
+      { campo: "Pendiente mínima de techo", valor: "[PENDIENTE: 35 % o 10°]" },
       { campo: "Color", valor: "Natural del barro cocido [PENDIENTE: confirmar variantes]" },
     ] satisfies FichaItem[],
   },
@@ -386,7 +345,7 @@ export const celosias = {
   meta: {
     title: "Celosías cerámicas — dividí ambientes sin obra | Tejas Fantini",
     description:
-      "Celosías de cerámica de fabricación propia: una alternativa moderna al Durlock para dividir ambientes con estética y sin obra pesada. Conocé la nueva línea.",
+      "Celosías de cerámica de fabricación propia para dividir ambientes sin cerrarlos: dejan pasar la luz y el aire, con la textura del barro cocido. Conocé los cinco modelos.",
   },
   hero: {
     kicker: "Celosías",
@@ -398,9 +357,9 @@ export const celosias = {
     imagenes: [
       { src: "/images/renders/lua-1.jpg", alt: "Comedor con balcón de celosía Lua al atardecer", posMobile: "6% 50%" },
       { src: "/images/renders/quadrado-1.jpg", alt: "Baño con celosía Quadrado frente a un patio verde" },
-      { src: "/images/renders/cobogo-1.jpg", alt: "Living con un muro divisor de celosía Cobogó de piso a techo", posMobile: "10% 50%" },
-      { src: "/images/renders/triangulo-1.jpg", alt: "Edificio con balcones de celosía Triángulo al atardecer" },
-      { src: "/images/renders/2s-1.jpg", alt: "Barra de bar revestida en celosía 2S" },
+      { src: "/images/renders/art-deco-1.jpg", alt: "Living con un muro divisor de celosía Art Deco de piso a techo", posMobile: "10% 50%" },
+      { src: "/images/renders/prisma-1.jpg", alt: "Edificio con balcones de celosía Prisma al atardecer" },
+      { src: "/images/renders/trama-1.jpg", alt: "Barra de bar revestida en celosía Trama" },
       { src: "/images/renders/lua-2.jpg", alt: "Dormitorio con la luz atravesando un paño de celosía Lua", posMobile: "8% 50%" },
     ],
   },
@@ -408,50 +367,53 @@ export const celosias = {
     titulo: "Qué es una celosía",
     parrafos: [
       "Una celosía es un muro calado: piezas cerámicas que se combinan para dividir sin cerrar del todo. Deja pasar la luz y el aire, y funciona como elemento decorativo y estructural a la vez.",
-      "En vez de levantar una pared o poner Durlock, sumás una superficie de cerámico que respira, con textura, ritmo y estética propia. Resuelve un problema de espacio de una manera que, además, es linda — y ahí está la idea: la estética también es función.",
+      "En vez de levantar una pared, sumás una superficie de cerámico que respira, con textura, ritmo y estética propia. Resuelve un problema de espacio de una manera que, además, es linda — y ahí está la idea: la estética también es función.",
     ],
     img: "/images/renders/quadrado-2.jpg",
     imgLabel: "Recepción con un divisor de celosía Quadrado",
   },
-  ventajas: {
-    titulo: "Celosía cerámica vs. Durlock",
-    pendiente: "[PENDIENTE: specs reales de la comparativa]",
-    // Comparativa contrapuesta. Valores provisionales a confirmar.
-    filas: [
-      { criterio: "Material", celosia: "Cerámico de barro cocido", durlock: "Placa de yeso" },
-      { criterio: "Resistencia", celosia: "Alta, estructural [PENDIENTE]", durlock: "Baja a golpes y humedad" },
-      { criterio: "Estética", celosia: "Textura y calidez del cerámico", durlock: "Superficie plana a pintar" },
-      { criterio: "Mantenimiento", celosia: "Prácticamente nulo [PENDIENTE]", durlock: "Requiere pintura y reparaciones" },
-      { criterio: "Luz y ventilación", celosia: "Deja pasar luz y aire", durlock: "Cierra por completo" },
-    ],
+  // "La estética es la función" (antes en Nosotros), en el lugar de la vieja
+  // comparativa con otros materiales.
+  estetica: {
+    kicker: "Nuestra mirada",
+    titulo: "La estética es la función",
+    intro:
+      "Hace veinte años elegir teja era lo más normal; hoy es una decisión estética que sigue siendo tan funcional como siempre. Con la celosía pasa algo parecido: resuelve un problema de espacio de una manera que, además, es linda. Trabajamos con esa idea en la cabeza — la forma y la materia también cumplen una función.",
+    /** Render de celosía Lua (dormitorio). */
+    img: "/images/renders/lua-2.jpg",
+    imgLabel: "Dormitorio con la luz atravesando un paño de celosía Lua",
   },
   modelos: {
     titulo: "Modelos de celosía",
     subcopy: "Cinco diseños de celosía cerámica, pensados para combinarse entre sí o usarse como pieza única. Cada patrón es otra forma de la luz.",
-    pendiente: "[PENDIENTE: ficha técnica real de cada modelo]",
     // Nombres reales del manual de marca. Ilustraciones oficiales de la marca
     // (Recursos/Ilustraciones → public/brand/celosias) como estado de reposo;
     // al pasar el cursor se revela la foto real del producto (Recursos/Ilustraciones/PNG
-    // → public/images). Descripciones basadas en la geometría del patrón; la
-    // ficha técnica sigue pendiente.
+    // → public/images). Nombres, textos y ficha técnica del catálogo 2026
+    // (Triángulo → Prisma, Cobogó → Art Deco, 2S → Trama; redirects en next.config).
     // Cada modelo tiene página propia (/productos/celosias/[slug]) con
-    // desarrollo, ficha técnica y galería de renders. Los renders arrancan con
+    // origen, espacio, ficha técnica y galería de renders. Los renders arrancan con
     // renders de aplicación del modelo (el primero es el hero de la página).
-    // Renders: D:\Clientes\Fantini (01 Lua, 02 Quadrado, 03 Triángulo, 04 Cobogó, 05 2S).
+    // Renders: D:\Clientes\Fantini (01 Lua, 02 Quadrado, 03 Prisma, 04 Art Deco, 05 Trama).
     items: [
       {
         slug: "quadrado",
         href: "/productos/celosias/quadrado",
         nombre: "Quadrado",
-        descripcion: "Módulos cuadrados en retícula: el calado más puro y geométrico, puro juego de lleno y vacío.",
+        descripcion: "El cuadrado, la forma más honesta de la arquitectura.",
         imgReposo: "/brand/celosias/celosia-quadrado-hueso.svg",
         img: "/images/celosias/fantini-celosia-quadrado.webp",
         imgLabel: "Foto de la celosía modelo Quadrado",
-        desarrollo: [
-          "Quadrado es la celosía en su forma más esencial: módulos cuadrados que se repiten en retícula y arman un paño de lleno y vacío perfectamente ordenado. Es el modelo más sobrio de la línea, el que mejor dialoga con arquitecturas racionales y de líneas rectas.",
-          "Funciona tanto como divisor de ambientes como en cerramientos y fachadas: tamiza la luz en una trama pareja y deja circular el aire, sin perder la calidez del barro cocido.",
+        // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
+        origen: "El cuadrado, la forma más honesta de la arquitectura. Sin ornamento, sin gesto de más: módulo, ritmo y proporción. La base de la que parte toda grilla.",
+        espacio: "QUADRADO nos invita a explorar nuevas formas de dividir y conectar los espacios, entendiendo que la privacidad también puede construirse a través de la luz. Su geometría simple y repetitiva genera un límite permeable que permite conservar la intimidad sin perder la continuidad visual ni la relación entre los ambientes. Nos interesa cómo su trama deja entrever lo que sucede del otro lado, permitiendo que la luz natural atraviese el material y dibuje sombras que acompañan la espacialidad.",
+        // Ficha técnica real del catálogo 2026.
+        ficha: [
+          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Ancho × alto", valor: "240 × 120 mm" },
+          { campo: "Profundidad", valor: "80 mm" },
+          { campo: "Peso promedio", valor: "1,79 kg" },
         ],
-        ficha: fichaCelosiaPendiente(),
         renders: [
           { src: "/images/renders/quadrado-1.jpg", alt: "Baño con celosía Quadrado frente a un patio verde" },
           { src: "/images/renders/quadrado-2.jpg", alt: "Recepción con un divisor de celosía Quadrado" },
@@ -459,86 +421,108 @@ export const celosias = {
           { src: "/images/renders/quadrado-4.jpg", alt: "Vanitory con las sombras de la celosía Quadrado" },
           { src: "/images/renders/quadrado-5.jpg", alt: "Dormitorio con un cabecero calado de celosía Quadrado" },
           { src: "/images/renders/quadrado-6.jpg", alt: "Detalle de celosía Quadrado con plantas" },
+          { src: "/images/renders/quadrado-7.jpg", alt: "Dormitorio con un paño de celosía Quadrado iluminado detrás de la cama" },
+          { src: "/images/renders/quadrado-8.jpg", alt: "Baño con ventana a un patio cerrado con celosía Quadrado" },
         ],
       },
       {
-        slug: "cobogo",
-        href: "/productos/celosias/cobogo",
-        nombre: "Cobogó",
-        descripcion: "Pétalos que se entrelazan en cada módulo. Un clásico del modernismo, orgánico y envolvente.",
-        imgReposo: "/brand/celosias/celosia-cobogo-hueso.svg",
-        img: "/images/celosias/fantini-celosia-cobogo.webp",
-        imgLabel: "Foto de la celosía modelo Cobogó",
-        desarrollo: [
-          "El Cobogó nace del modernismo: pétalos que se entrelazan en cada módulo y, al repetirse, forman una trama continua, orgánica y envolvente. Es la celosía que más se reconoce como pieza de diseño.",
-          "Ideal para muros de patio, galerías y divisores donde se busca un protagonista: proyecta sombras con forma de flor que cambian a lo largo del día.",
+        slug: "art-deco",
+        href: "/productos/celosias/art-deco",
+        nombre: "Art Deco",
+        descripcion: "Un sol que irradia desde el centro, encerrado en geometría pura.",
+        imgReposo: "/brand/celosias/celosia-art-deco-hueso.svg",
+        img: "/images/celosias/fantini-celosia-art-deco.webp",
+        imgLabel: "Foto de la celosía modelo Art Deco",
+        // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
+        origen: "Un sol que irradia desde el centro, encerrado en geometría pura. Es el gesto más reconocible del Art Deco, el estilo que marcó la arquitectura y el diseño de los años 1920 y 1930.",
+        espacio: "Pensamos la celosía ART DECO como una forma de conectar los espacios, manteniendo cierta independencia entre ellos. En este caso, acompaña la transición entre el hall de ingreso y el living, dejando pasar la luz y permitiendo descubrir lo que sucede del otro lado. Su geometría y la calidez del material le dan personalidad al ambiente, recuperando algo de la esencia de una época y llevándola a una forma más actual de habitar.",
+        // Ficha técnica real del catálogo 2026.
+        ficha: [
+          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Ancho × alto", valor: "120 × 120 mm" },
+          { campo: "Profundidad", valor: "90 mm" },
+          { campo: "Peso promedio", valor: "1,27 kg" },
         ],
-        ficha: fichaCelosiaPendiente(),
         renders: [
-          { src: "/images/renders/cobogo-1.jpg", alt: "Living con un muro divisor de celosía Cobogó de piso a techo" },
-          { src: "/images/renders/cobogo-2.jpg", alt: "Recepción de oficinas con celosía Cobogó detrás del mostrador" },
-          { src: "/images/renders/cobogo-3.jpg", alt: "Ingreso con puerta de madera flanqueada por celosía Cobogó" },
-          { src: "/images/renders/cobogo-4.jpg", alt: "Paño de celosía Cobogó bañado por la luz cenital" },
-          { src: "/images/renders/cobogo-5.jpg", alt: "Hall de ingreso con celosía Cobogó en primer plano" },
+          { src: "/images/renders/art-deco-1.jpg", alt: "Living con un muro divisor de celosía Art Deco de piso a techo" },
+          { src: "/images/renders/art-deco-2.jpg", alt: "Recepción de oficinas con celosía Art Deco detrás del mostrador" },
+          { src: "/images/renders/art-deco-3.jpg", alt: "Ingreso con puerta de madera flanqueada por celosía Art Deco" },
+          { src: "/images/renders/art-deco-4.jpg", alt: "Paño de celosía Art Deco bañado por la luz cenital" },
+          { src: "/images/renders/art-deco-5.jpg", alt: "Hall de ingreso con celosía Art Deco en primer plano" },
         ],
       },
       {
-        slug: "triangulo",
-        href: "/productos/celosias/triangulo",
-        nombre: "Triángulo",
-        descripcion: "Módulos triangulares que arman una trama dinámica y direccional.",
-        imgReposo: "/brand/celosias/celosia-triangulo-hueso.svg",
-        img: "/images/celosias/fantini-celosia-triangulo.webp",
-        imgLabel: "Foto de la celosía modelo Triángulo",
-        desarrollo: [
-          "Triángulo trabaja con módulos triangulares que, según cómo se combinen, arman tramas en zigzag, rombos o diagonales. Es el modelo más dinámico de la línea: le da dirección y movimiento a un paño.",
-          "Suma tensión visual en fachadas y cerramientos, y en interiores funciona como un divisor con carácter gráfico.",
+        slug: "prisma",
+        href: "/productos/celosias/prisma",
+        nombre: "Prisma",
+        descripcion: "Triángulos que se alternan, como las caras de un prisma.",
+        imgReposo: "/brand/celosias/celosia-prisma-hueso.svg",
+        img: "/images/celosias/fantini-celosia-prisma.webp",
+        imgLabel: "Foto de la celosía modelo Prisma",
+        // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
+        origen: "Triángulos que se alternan, como las caras de un prisma. Una forma pura que, igual que el cristal, transforma la luz que la atraviesa.",
+        espacio: "PRISMA nos invita a pensar la arquitectura desde la experiencia de habitar, desde las sensaciones que puede despertar un material en relación con su entorno. En medio del movimiento de la ciudad, su trama construye una nueva manera de mirar hacia afuera, dejando que la luz atraviese los espacios, dibuje sombras y transforme las atmósferas a lo largo del día. Su ritmo y su color aportan calidez al paisaje urbano, mientras su geometría resuelve la fachada integrando protección solar, baranda e identidad arquitectónica en un mismo gesto. Una envolvente que nos permite explorar cómo un mismo elemento puede transformar nuestra forma de percibir, sentir y vivir la ciudad.",
+        // Ficha técnica real del catálogo 2026.
+        ficha: [
+          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Ancho × alto", valor: "120 × 180 mm" },
+          { campo: "Profundidad", valor: "90 mm" },
+          { campo: "Peso promedio", valor: "1,765 kg" },
         ],
-        ficha: fichaCelosiaPendiente(),
         renders: [
-          { src: "/images/renders/triangulo-1.jpg", alt: "Edificio con balcones de celosía Triángulo al atardecer" },
-          { src: "/images/renders/triangulo-2.jpg", alt: "Balcón de celosía Triángulo con una persona asomada" },
-          { src: "/images/renders/triangulo-3.jpg", alt: "Detalle de balcones con celosía Triángulo" },
-          { src: "/images/renders/triangulo-4.jpg", alt: "Balcones de celosía Triángulo iluminados al anochecer" },
-          { src: "/images/renders/triangulo-5.jpg", alt: "Fachada con paños de celosía Triángulo" },
-          { src: "/images/renders/triangulo-6.jpg", alt: "Edificio de celosía Triángulo visto desde la vereda" },
+          { src: "/images/renders/prisma-1.jpg", alt: "Edificio con balcones de celosía Prisma al atardecer" },
+          { src: "/images/renders/prisma-2.jpg", alt: "Balcón de celosía Prisma con una persona asomada" },
+          { src: "/images/renders/prisma-3.jpg", alt: "Detalle de balcones con celosía Prisma" },
+          { src: "/images/renders/prisma-4.jpg", alt: "Balcones de celosía Prisma iluminados al anochecer" },
+          { src: "/images/renders/prisma-5.jpg", alt: "Fachada con paños de celosía Prisma" },
+          { src: "/images/renders/prisma-6.jpg", alt: "Edificio de celosía Prisma visto desde la vereda" },
         ],
       },
       {
-        slug: "2s",
-        href: "/productos/celosias/2s",
-        nombre: "2S",
-        descripcion: "Curvas en “S” enfrentadas que generan un ritmo ondulado y continuo.",
-        imgReposo: "/brand/celosias/celosia-2s-hueso.svg",
-        img: "/images/celosias/fantini-celosia-2s.webp",
-        imgLabel: "Foto de la celosía modelo 2S",
-        desarrollo: [
-          "2S enfrenta dos curvas en “S” dentro de cada módulo. Al repetirse, el paño se vuelve una onda continua, suave y rítmica, que suaviza la rigidez de un muro.",
-          "Es una buena elección para ambientes donde se busca movimiento sin estridencia: livings, recepciones y galerías.",
+        slug: "trama",
+        href: "/productos/celosias/trama",
+        nombre: "Trama",
+        descripcion: "Una trama orgánica de líneas libres, inspirada en los patrones de la naturaleza.",
+        imgReposo: "/brand/celosias/celosia-trama-hueso.svg",
+        img: "/images/celosias/fantini-celosia-trama.webp",
+        imgLabel: "Foto de la celosía modelo Trama",
+        // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
+        origen: "Inspirada en los patrones de la naturaleza: una trama orgánica de líneas libres que se encuentran como ramas, grietas o nervaduras, formando una pieza única.",
+        espacio: "En este espacio, la celosía se convierte en parte del diseño de la barra, acompañando sus curvas y aportando una textura que le da identidad al lugar. Su geometría orgánica, inspirada en las formas de la naturaleza, genera un juego de luces y profundidades que cambia según desde dónde se la mire. Nos interesa cómo un material puede adaptarse a distintas superficies y dialogar con otros elementos, como la madera, el bronce y la iluminación, construyendo una atmósfera con personalidad propia.",
+        // Ficha técnica real del catálogo 2026.
+        ficha: [
+          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Ancho × alto", valor: "120 × 120 mm" },
+          { campo: "Profundidad", valor: "90 mm" },
+          { campo: "Peso promedio", valor: "1,33 kg" },
         ],
-        ficha: fichaCelosiaPendiente(),
         renders: [
-          { src: "/images/renders/2s-1.jpg", alt: "Barra de bar revestida en celosía 2S" },
-          { src: "/images/renders/2s-2.jpg", alt: "Fachada de local comercial con celosía 2S" },
-          { src: "/images/renders/2s-3.jpg", alt: "Barra de bar curva con frente de celosía 2S" },
-          { src: "/images/renders/2s-4.jpg", alt: "Bar con barra de celosía 2S y vista al ingreso" },
-          { src: "/images/renders/2s-5.jpg", alt: "Detalle de la barra de celosía 2S" },
-          { src: "/images/renders/2s-6.jpg", alt: "Fachada de celosía 2S con terraza" },
+          { src: "/images/renders/trama-1.jpg", alt: "Barra de bar revestida en celosía Trama" },
+          { src: "/images/renders/trama-2.jpg", alt: "Fachada de local comercial con celosía Trama" },
+          { src: "/images/renders/trama-3.jpg", alt: "Barra de bar curva con frente de celosía Trama" },
+          { src: "/images/renders/trama-4.jpg", alt: "Bar con barra de celosía Trama y vista al ingreso" },
+          { src: "/images/renders/trama-5.jpg", alt: "Detalle de la barra de celosía Trama" },
+          { src: "/images/renders/trama-6.jpg", alt: "Fachada de celosía Trama con terraza" },
         ],
       },
       {
         slug: "lua",
         href: "/productos/celosias/lua",
         nombre: "Lua",
-        descripcion: "Medias lunas que juegan con la luz y la sombra. El modelo más cálido y orgánico.",
+        descripcion: "Las fases de la luna, de la creciente a la llena, en una sola pieza.",
         imgReposo: "/brand/celosias/celosia-lua-hueso.svg",
         img: "/images/celosias/fantini-celosia-lua.webp",
         imgLabel: "Foto de la celosía modelo Lua",
-        desarrollo: [
-          "Lua juega con medias lunas que se encuentran y se separan en cada módulo. Es el modelo más cálido y orgánico de la línea: la luz entra en formas redondeadas y la sombra se vuelve parte del diseño.",
-          "Pensada para espacios que buscan calma y textura — dormitorios, patios, galerías — donde la celosía se vive de cerca.",
+        // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
+        origen: "Las fases de la luna, de la creciente a la llena, en una sola pieza. Un ciclo completo hecho geometría, heredero de los cobogós que el modernismo brasileño convirtió en arquitectura.",
+        espacio: "LUA nos invita a pensar el dormitorio desde las sensaciones que despierta la luz natural. Su geometría, inspirada en las fases de la luna, permite que el sol atraviese el espacio dibujando formas que se proyectan sobre las paredes, el piso y los objetos cotidianos. Nos interesa cómo esa luz va transformando la atmósfera a lo largo del día, haciendo visible el paso del tiempo y generando distintas maneras de percibir un mismo lugar. LUA se convierte así en parte de la experiencia de habitar, aportando intimidad, calidez y una relación más sensible con la luz y sus movimientos.",
+        // Ficha técnica real del catálogo 2026.
+        ficha: [
+          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Ancho × alto", valor: "240 × 120 mm" },
+          { campo: "Profundidad", valor: "80 mm" },
+          { campo: "Peso promedio", valor: "1,80 kg" },
         ],
-        ficha: fichaCelosiaPendiente(),
         renders: [
           { src: "/images/renders/lua-1.jpg", alt: "Comedor con balcón de celosía Lua al atardecer" },
           { src: "/images/renders/lua-2.jpg", alt: "Dormitorio con la luz atravesando un paño de celosía Lua" },
@@ -546,6 +530,8 @@ export const celosias = {
           { src: "/images/renders/lua-4.jpg", alt: "Comedor con la sombra de la celosía Lua sobre el muro de ladrillo" },
           { src: "/images/renders/lua-5.jpg", alt: "Dormitorio con la trama de sombras de la celosía Lua" },
           { src: "/images/renders/lua-6.jpg", alt: "Fachada con balcones de celosía Lua en dos niveles" },
+          { src: "/images/renders/lua-7.jpg", alt: "Balcón de celosía Lua en la fachada del edificio" },
+          { src: "/images/renders/lua-8.jpg", alt: "Dormitorio de hormigón con la trama de sombras de un paño de celosía Lua" },
         ],
       },
     ] satisfies ModeloCelosia[],
@@ -559,21 +545,23 @@ export const celosias = {
         nombre: "Interiores",
         descripcion: "Separá espacios sin cerrarlos ni oscurecerlos.",
         imagenes: [
-          { src: "/images/renders/cobogo-1.jpg", alt: "Living con un muro divisor de celosía Cobogó de piso a techo" },
+          { src: "/images/renders/art-deco-1.jpg", alt: "Living con un muro divisor de celosía Art Deco de piso a techo" },
           { src: "/images/renders/quadrado-2.jpg", alt: "Recepción con un divisor de celosía Quadrado" },
           { src: "/images/renders/lua-2.jpg", alt: "Dormitorio con la luz atravesando un paño de celosía Lua" },
           { src: "/images/renders/quadrado-3.jpg", alt: "Baño integrado con ventana de celosía Quadrado" },
-          { src: "/images/renders/cobogo-2.jpg", alt: "Recepción de oficinas con celosía Cobogó detrás del mostrador" },
+          { src: "/images/renders/art-deco-2.jpg", alt: "Recepción de oficinas con celosía Art Deco detrás del mostrador" },
           { src: "/images/renders/lua-1.jpg", alt: "Comedor con balcón de celosía Lua al atardecer" },
-          { src: "/images/renders/2s-1.jpg", alt: "Barra de bar revestida en celosía 2S" },
+          { src: "/images/renders/trama-1.jpg", alt: "Barra de bar revestida en celosía Trama" },
           { src: "/images/renders/lua-4.jpg", alt: "Comedor con la sombra de la celosía Lua sobre el muro de ladrillo" },
           { src: "/images/renders/quadrado-4.jpg", alt: "Vanitory con las sombras de la celosía Quadrado" },
-          { src: "/images/renders/cobogo-4.jpg", alt: "Paño de celosía Cobogó bañado por la luz cenital" },
+          { src: "/images/renders/art-deco-4.jpg", alt: "Paño de celosía Art Deco bañado por la luz cenital" },
           { src: "/images/renders/lua-5.jpg", alt: "Dormitorio con la trama de sombras de la celosía Lua" },
-          { src: "/images/renders/2s-3.jpg", alt: "Barra de bar curva con frente de celosía 2S" },
+          { src: "/images/renders/trama-3.jpg", alt: "Barra de bar curva con frente de celosía Trama" },
           { src: "/images/renders/quadrado-5.jpg", alt: "Dormitorio con un cabecero calado de celosía Quadrado" },
-          { src: "/images/renders/cobogo-5.jpg", alt: "Hall de ingreso con celosía Cobogó en primer plano" },
-          { src: "/images/renders/2s-4.jpg", alt: "Bar con barra de celosía 2S y vista al ingreso" },
+          { src: "/images/renders/art-deco-5.jpg", alt: "Hall de ingreso con celosía Art Deco en primer plano" },
+          { src: "/images/renders/trama-4.jpg", alt: "Bar con barra de celosía Trama y vista al ingreso" },
+          { src: "/images/renders/lua-8.jpg", alt: "Dormitorio de hormigón con la trama de sombras de un paño de celosía Lua" },
+          { src: "/images/renders/quadrado-7.jpg", alt: "Dormitorio con un paño de celosía Quadrado iluminado detrás de la cama" },
         ],
       },
       {
@@ -581,19 +569,18 @@ export const celosias = {
         descripcion: "Galerías, patios y quinchos con sombra y ventilación.",
         imagenes: [
           { src: "/images/renders/lua-3.jpg", alt: "Balcón de celosía Lua visto desde afuera, con el comedor iluminado" },
-          { src: "/images/renders/triangulo-2.jpg", alt: "Balcón de celosía Triángulo con una persona asomada" },
+          { src: "/images/renders/prisma-2.jpg", alt: "Balcón de celosía Prisma con una persona asomada" },
           { src: "/images/renders/quadrado-1.jpg", alt: "Baño con celosía Quadrado frente a un patio verde" },
-          { src: "/images/renders/2s-6.jpg", alt: "Fachada de celosía 2S con terraza" },
+          { src: "/images/renders/trama-6.jpg", alt: "Fachada de celosía Trama con terraza" },
           { src: "/images/renders/lua-6.jpg", alt: "Fachada con balcones de celosía Lua en dos niveles" },
           { src: "/images/renders/quadrado-6.jpg", alt: "Detalle de celosía Quadrado con plantas" },
-          { src: "/images/renders/cobogo-3.jpg", alt: "Ingreso con puerta de madera flanqueada por celosía Cobogó" },
-          { src: "/images/renders/triangulo-3.jpg", alt: "Detalle de balcones con celosía Triángulo" },
-          { src: "/images/renders/2s-8.jpg", alt: "Frente de celosía 2S con la terraza del bar" },
+          { src: "/images/renders/art-deco-3.jpg", alt: "Ingreso con puerta de madera flanqueada por celosía Art Deco" },
+          { src: "/images/renders/prisma-3.jpg", alt: "Detalle de balcones con celosía Prisma" },
+          { src: "/images/renders/quadrado-8.jpg", alt: "Baño con ventana a un patio cerrado con celosía Quadrado" },
           { src: "/images/renders/lua-7.jpg", alt: "Balcón de celosía Lua en la fachada del edificio" },
-          { src: "/images/renders/triangulo-4.jpg", alt: "Balcones de celosía Triángulo iluminados al anochecer" },
+          { src: "/images/renders/prisma-4.jpg", alt: "Balcones de celosía Prisma iluminados al anochecer" },
           { src: "/images/renders/quadrado-3.jpg", alt: "Baño integrado con ventana de celosía Quadrado" },
-          { src: "/images/renders/2s-2.jpg", alt: "Fachada de local comercial con celosía 2S" },
-          { src: "/images/renders/triangulo-8.jpg", alt: "Balcones en serie revestidos en celosía Triángulo" },
+          { src: "/images/renders/trama-2.jpg", alt: "Fachada de local comercial con celosía Trama" },
           { src: "/images/renders/lua-1.jpg", alt: "Comedor con balcón de celosía Lua al atardecer" },
         ],
       },
@@ -601,36 +588,20 @@ export const celosias = {
         nombre: "Fachadas",
         descripcion: "Un frente con textura, privacidad y carácter.",
         imagenes: [
-          { src: "/images/renders/triangulo-1.jpg", alt: "Edificio con balcones de celosía Triángulo al atardecer" },
-          { src: "/images/renders/2s-2.jpg", alt: "Fachada de local comercial con celosía 2S" },
-          { src: "/images/renders/triangulo-5.jpg", alt: "Fachada con paños de celosía Triángulo" },
-          { src: "/images/renders/2s-7.jpg", alt: "Local comercial con frente de celosía 2S y terraza a la calle" },
-          { src: "/images/renders/triangulo-4.jpg", alt: "Balcones de celosía Triángulo iluminados al anochecer" },
+          { src: "/images/renders/prisma-1.jpg", alt: "Edificio con balcones de celosía Prisma al atardecer" },
+          { src: "/images/renders/trama-2.jpg", alt: "Fachada de local comercial con celosía Trama" },
+          { src: "/images/renders/prisma-5.jpg", alt: "Fachada con paños de celosía Prisma" },
+          { src: "/images/renders/prisma-4.jpg", alt: "Balcones de celosía Prisma iluminados al anochecer" },
           { src: "/images/renders/lua-6.jpg", alt: "Fachada con balcones de celosía Lua en dos niveles" },
-          { src: "/images/renders/triangulo-6.jpg", alt: "Edificio de celosía Triángulo visto desde la vereda" },
-          { src: "/images/renders/2s-6.jpg", alt: "Fachada de celosía 2S con terraza" },
-          { src: "/images/renders/triangulo-7.jpg", alt: "Frente completo de un edificio con celosía Triángulo" },
+          { src: "/images/renders/prisma-6.jpg", alt: "Edificio de celosía Prisma visto desde la vereda" },
+          { src: "/images/renders/trama-6.jpg", alt: "Fachada de celosía Trama con terraza" },
           { src: "/images/renders/lua-7.jpg", alt: "Balcón de celosía Lua en la fachada del edificio" },
-          { src: "/images/renders/triangulo-3.jpg", alt: "Detalle de balcones con celosía Triángulo" },
-          { src: "/images/renders/2s-8.jpg", alt: "Frente de celosía 2S con la terraza del bar" },
-          { src: "/images/renders/triangulo-8.jpg", alt: "Balcones en serie revestidos en celosía Triángulo" },
+          { src: "/images/renders/prisma-3.jpg", alt: "Detalle de balcones con celosía Prisma" },
           { src: "/images/renders/lua-3.jpg", alt: "Balcón de celosía Lua visto desde afuera, con el comedor iluminado" },
-          { src: "/images/renders/triangulo-2.jpg", alt: "Balcón de celosía Triángulo con una persona asomada" },
+          { src: "/images/renders/prisma-2.jpg", alt: "Balcón de celosía Prisma con una persona asomada" },
         ],
       },
     ],
-  },
-  instalacion: {
-    titulo: "Cómo se instala",
-    // Acá los marcadores 01/02/03 sí corresponden: es una secuencia real.
-    pendiente: "[PENDIENTE: pasos reales de instalación]",
-    pasos: [
-      { n: "01", titulo: "Base y replanteo", texto: "[PENDIENTE] Se define la ubicación y se prepara la base sobre superficie firme y nivelada." },
-      { n: "02", titulo: "Colocación", texto: "[PENDIENTE] Se van montando las piezas cerámicas con el material de asiento indicado." },
-      { n: "03", titulo: "Terminación", texto: "[PENDIENTE] Se completa el paño y se dan las terminaciones finales." },
-    ],
-    img: "/images/renders/triangulo-3.jpg",
-    imgLabel: "Detalle de balcones con celosía Triángulo",
   },
   cta: {
     titulo: "¿Te imaginás una celosía en tu proyecto?",
@@ -649,7 +620,7 @@ export const contacto = {
   meta: {
     title: "Contacto — Pedí tu presupuesto | Tejas Fantini",
     description:
-      "Pedí presupuesto o asesoramiento sobre tejas coloniales y celosías cerámicas. Fábrica en Colonia Caroya, Córdoba.",
+      "Pedí presupuesto o asesoramiento sobre tejas y celosías cerámicas. Fábrica en Colonia Caroya, Córdoba.",
   },
   hero: {
     kicker: "Contacto",
@@ -672,8 +643,111 @@ export const contacto = {
   },
 };
 
+/* ------------------------- MANUAL DE COLOCACIÓN -------------------- */
+export interface SistemaColocacion {
+  id: string;
+  nombre: string;
+  img: string;
+  imgLabel: string;
+  /** Capas del techo, de abajo hacia arriba (coinciden con los números de la imagen). */
+  capas: string[];
+}
+
+export const manual = {
+  meta: {
+    title: "Manual de colocación — Tejas y celosías | Tejas Fantini",
+    description:
+      "Cómo se colocan las tejas cerámicas sobre madera y sobre losa, y una guía general para instalar celosías cerámicas. Fabricación propia en Colonia Caroya.",
+  },
+  hero: {
+    kicker: "Productos",
+    titulo: "Manual de colocación",
+    subcopy:
+      "Cómo se colocan nuestras tejas y celosías. Una guía para tu obra; ante cualquier duda, te asesoramos.",
+  },
+  tejas: {
+    kicker: "Tejas",
+    titulo: "Instrucciones de colocación",
+    intro: "Elegí el tipo de techo para ver cómo se arma, capa por capa.",
+    // Esquemas y capas del sitio anterior de Tejas Fantini (material del cliente).
+    sistemas: [
+      {
+        id: "madera",
+        nombre: "Sobre madera",
+        img: "/images/manual/techo-madera.webp",
+        imgLabel: "Esquema de un techo de tejas sobre estructura de madera, con sus capas numeradas",
+        capas: ["Entablonado", "Aislación hidráulica", "Listón principal", "Listón", "Cabio / tirante", "Teja canal", "Teja cobija", "Alfajía"],
+      },
+      {
+        id: "losa",
+        nombre: "Sobre losa",
+        img: "/images/manual/techo-losa.webp",
+        imgLabel: "Esquema de un techo de tejas sobre losa, con sus capas numeradas",
+        capas: [
+          "Losa",
+          "Membrana asfáltica (aislante hidrófugo)",
+          "Listones de poliestireno expandido (7 × 5 cm)",
+          "Mortero a la cal",
+          "Teja canal",
+          "Teja cobija",
+          "Adhesivo impermeable potenciado (Klaukol)",
+        ],
+      },
+    ] satisfies SistemaColocacion[],
+  },
+  celosias: {
+    kicker: "Celosías",
+    titulo: "Cómo se instala una celosía",
+    intro:
+      "Las celosías se levantan pieza por pieza, como un muro calado. Estos son los pasos generales para un paño interior o exterior.",
+    // GUÍA GENERAL PROVISORIA: buenas prácticas habituales para muros calados de
+    // cerámica. Reemplazar por las instrucciones oficiales de Fantini cuando
+    // las mande el cliente (Fran las está pidiendo).
+    pasos: [
+      {
+        titulo: "Planificá el paño",
+        texto:
+          "Definí dónde va, su tamaño y si es interior o exterior. La celosía es un cerramiento: no soporta cargas de la estructura. En paños grandes, preveé columnas, vigas o un marco donde anclarla.",
+      },
+      {
+        titulo: "Base firme y replanteo",
+        texto:
+          "Arrancá sobre una base firme, limpia y nivelada (contrapiso, viga o solera). Marcá los ejes y tendé hilos para guiar la primera hilada.",
+      },
+      {
+        titulo: "Asentá las piezas",
+        texto:
+          "Humedecé las piezas antes de colocarlas y asentalas con mortero de asiento o adhesivo cementicio, con juntas parejas de alrededor de 1 cm.",
+      },
+      {
+        titulo: "Plomo y nivel",
+        texto:
+          "Hilada por hilada, verificá con nivel y plomada que el paño quede derecho. Retirá el mortero que rebalsa antes de que fragüe.",
+      },
+      {
+        titulo: "Refuerzo y anclaje",
+        texto:
+          "En paños altos o anchos, colocá armadura en las juntas horizontales cada algunas hiladas y anclala a la estructura lateral. El refuerzo lo define el profesional a cargo de la obra.",
+      },
+      {
+        titulo: "Terminación",
+        texto:
+          "Tomá las juntas y limpiá la superficie con cepillo suave y agua. En exteriores podés aplicar un hidrorrepelente transparente que no cambie el color del cerámico.",
+      },
+    ],
+    nota: "Guía general de referencia: cada obra es distinta. Para tu proyecto, consultanos o consultá con el profesional a cargo.",
+    img: "/images/renders/quadrado-3.jpg",
+    imgLabel: "Baño integrado con ventana de celosía Quadrado",
+  },
+  cta: {
+    titulo: "¿Dudas con la colocación?",
+    subcopy: "Contanos tu obra y te asesoramos con las piezas, las cantidades y la colocación.",
+    cta: ctaPresupuesto,
+  },
+};
+
 /* ------------------------------- FOOTER ----------------------------- */
 export const footer = {
-  tagline: "Tejas coloniales cerámicas y celosías. Fabricación propia en Colonia Caroya.",
+  tagline: "Tejas cerámicas y celosías. Fabricación propia en Colonia Caroya.",
   legal: `© ${new Date().getFullYear()} Tejas Fantini`,
 };

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { useSwipe } from "@/lib/useSwipe";
 
 export interface GalleryImage {
@@ -49,6 +50,7 @@ export function ProductGallery({ images, dark = false, className = "" }: Product
             <div key={img.src} className="relative h-full w-full shrink-0">
               <Image
                 src={img.src}
+                quality={IMG_QUALITY}
                 alt={img.alt}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"

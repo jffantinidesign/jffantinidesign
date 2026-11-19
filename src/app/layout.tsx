@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: `%s`,
   },
   description:
-    "Fábrica de tejas coloniales cerámicas con más de 60 años de oficio en Colonia Caroya, Córdoba. Fabricación propia. Tejas y la nueva línea de celosías.",
+    "Fábrica de tejas cerámicas con más de 70 años de oficio en Colonia Caroya, Córdoba. Fabricación propia. Tejas y la nueva línea de celosías.",
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",

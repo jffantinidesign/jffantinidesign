@@ -1,5 +1,6 @@
 import { HoverRevealLink } from "@/components/HoverRevealLink";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import type { Ratio, TileItem } from "@/lib/content";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { Reveal } from "@/components/Reveal";
@@ -76,6 +77,7 @@ export function CollectionGrid({ items, ratio = "4/3", columns = 3, fit = "cover
             )}
             <Image
               src={item.img}
+              quality={IMG_QUALITY}
               alt={item.imgLabel}
               fill
               sizes={perColSizes}
@@ -90,6 +92,7 @@ export function CollectionGrid({ items, ratio = "4/3", columns = 3, fit = "cover
           <div className={`relative ${ratioClass[ratio]} w-full overflow-hidden rounded-[var(--radius)] border border-border`}>
             <Image
               src={item.img}
+              quality={IMG_QUALITY}
               alt={item.imgLabel}
               fill
               sizes={perColSizes}

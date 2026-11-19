@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { NAV, CONTACT, whatsappLink } from "@/lib/site";
 import { footer } from "@/lib/content";
+import { sinPendiente } from "@/lib/pendiente";
 
 export function Footer() {
   return (
@@ -79,7 +80,7 @@ export function Footer() {
             </li>
           </ul>
           <h2 className="mt-6 font-mono text-sm font-semibold uppercase tracking-wide text-bg">Horarios</h2>
-          <p className="mt-3 text-sm text-bg/70">{CONTACT.horarios}</p>
+          <p className="mt-3 text-sm text-bg/70">{sinPendiente(CONTACT.horarios)}</p>
         </div>
       </div>
 

@@ -37,6 +37,23 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    // AVIF primero (mejor calidad por byte), WebP como respaldo.
+    formats: ["image/avif", "image/webp"],
+    // 75 = default (logos, miniaturas); 90 = fotos y renders (IMG_QUALITY).
+    qualities: [75, 90],
+    // Las variantes optimizadas se cachean 31 días: AVIF es lento de generar.
+    minimumCacheTTL: 2678400,
+  },
+  // Modelos de celosía renombrados (catálogo 2026). Redirección permanente
+  // para no romper links ya compartidos del sitio publicado.
+  async redirects() {
+    return [
+      { source: "/productos/celosias/triangulo", destination: "/productos/celosias/prisma", permanent: true },
+      { source: "/productos/celosias/cobogo", destination: "/productos/celosias/art-deco", permanent: true },
+      { source: "/productos/celosias/2s", destination: "/productos/celosias/trama", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

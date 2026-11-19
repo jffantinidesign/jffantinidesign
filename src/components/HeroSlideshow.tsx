@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import type { ImageItem } from "@/lib/content";
 import { useSwipe } from "@/lib/useSwipe";
 
@@ -61,6 +62,7 @@ export function HeroSlideshow({ images, children, interval = 6000 }: HeroSlidesh
         <Image
           key={img.src}
           src={img.src}
+          quality={IMG_QUALITY}
           alt={img.alt}
           fill
           priority={i === 0}

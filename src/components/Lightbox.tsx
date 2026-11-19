@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { IMG_QUALITY } from "@/lib/images";
 import type { ImageItem } from "@/lib/content";
 
 interface LightboxProps {
@@ -9,6 +11,10 @@ interface LightboxProps {
   /** Índice con el que abre. */
   inicial: number;
   onClose: () => void;
+  /** Avisa el índice visible (para que quien lo abrió quede en la misma foto). */
+  onCambio?: (indice: number) => void;
+  /** Link opcional por foto (ej. "Celosía Lua →" a la página del modelo). */
+  enlace?: (indice: number) => { label: string; href: string } | undefined;
 }
 
 const UMBRAL = 50;
@@ -22,7 +28,13 @@ const UMBRAL = 50;
  * - Girar el celular: el render se ve horizontal a pantalla completa.
  * - Desktop: flechas en pantalla y del teclado.
  */
-export function Lightbox({ images, inicial, onClose }: LightboxProps) {
+export function Lightbox({
+  images,
+  inicial,
+  onClose,
+  onCambio,
+  enlace,
+}: LightboxProps) {
   const [actual, setActual] = useState(inicial);
   const total = images.length;
   const cerrarRef = useRef<HTMLButtonElement>(null);
@@ -32,6 +44,10 @@ export function Lightbox({ images, inicial, onClose }: LightboxProps) {
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+
+  useEffect(() => {
+    onCambio?.(actual);
+  }, [actual, onCambio]);
 
   const anterior = () => setActual((a) => (a - 1 + total) % total);
   const siguiente = () => setActual((a) => (a + 1) % total);
@@ -90,6 +106,7 @@ export function Lightbox({ images, inicial, onClose }: LightboxProps) {
   };
 
   const img = images[actual];
+  const link = enlace?.(actual);
 
   return (
     <div
@@ -100,22 +117,31 @@ export function Lightbox({ images, inicial, onClose }: LightboxProps) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      {/* Renders apilados con fundido (precarga los vecinos). */}
-      {images.map((im, i) => (
-        <Image
-          key={im.src}
-          src={im.src}
-          alt={i === actual ? im.alt : ""}
-          aria-hidden={i !== actual}
-          fill
-          sizes="100vw"
-          className={`object-contain transition-opacity duration-300 ${i === actual ? "opacity-100" : "opacity-0"}`}
-        />
-      ))}
+      {/* Renders apilados con fundido. Solo se montan el actual y sus vecinos
+          (precarga para deslizar), así una galería larga no carga todo junto. */}
+      {images.map((im, i) => {
+        const d = Math.abs(i - actual);
+        if (d > 1 && d < total - 1) return null;
+        return (
+          <Image
+            key={im.src}
+            src={im.src}
+            quality={IMG_QUALITY}
+            alt={i === actual ? im.alt : ""}
+            aria-hidden={i !== actual}
+            fill
+            sizes="100vw"
+            className={`object-contain transition-opacity duration-300 ${i === actual ? "opacity-100" : "opacity-0"}`}
+          />
+        );
+      })}
 
       {/* Barra superior: contador + cerrar */}
       <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/60 to-transparent px-4 py-3 sm:px-6 sm:py-4">
-        <p className="font-mono text-xs tracking-widest text-bg/80" aria-live="polite">
+        <p
+          className="font-mono text-xs tracking-widest text-bg/80"
+          aria-live="polite"
+        >
           {actual + 1} / {total}
         </p>
         <button
@@ -125,7 +151,13 @@ export function Lightbox({ images, inicial, onClose }: LightboxProps) {
           aria-label="Cerrar visor"
           className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-bg transition-colors hover:bg-white/20"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
@@ -140,7 +172,13 @@ export function Lightbox({ images, inicial, onClose }: LightboxProps) {
             aria-label="Render anterior"
             className="absolute left-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 sm:flex"
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="m15 18-6-6 6-6" />
             </svg>
           </button>
@@ -150,7 +188,13 @@ export function Lightbox({ images, inicial, onClose }: LightboxProps) {
             aria-label="Render siguiente"
             className="absolute right-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 sm:flex"
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
@@ -160,6 +204,14 @@ export function Lightbox({ images, inicial, onClose }: LightboxProps) {
       {/* Pie: descripción + ayuda de gestos (se ocultan en horizontal en el celular) */}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-4 pb-6 pt-10 text-center max-lg:landscape:hidden sm:px-6">
         <p className="mx-auto max-w-xl text-sm text-bg/80">{img.alt}</p>
+        {link && (
+          <Link
+            href={link.href}
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-bg transition-colors hover:bg-white/20"
+          >
+            {link.label}
+          </Link>
+        )}
         <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-bg/50 sm:hidden">
           Deslizá para ver más · Girá el celular para verlo en grande
         </p>

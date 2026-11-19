@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { tienePendiente } from "@/lib/pendiente";
 
 interface SplitStoryProps {
   id: string;
@@ -19,6 +21,8 @@ interface SplitStoryProps {
    * fotos de producto (`bg-pieza`) — para piezas recortadas que no deben cortarse.
    */
   mediaFit?: "cover" | "contain";
+  /** Rótulo chico opcional arriba de cada párrafo (ej. "Origen", "Espacio"). */
+  rotulos?: string[];
 }
 
 /**
@@ -35,6 +39,7 @@ export function SplitStory({
   reverse = false,
   background = "bg",
   mediaFit = "cover",
+  rotulos,
 }: SplitStoryProps) {
   const contain = mediaFit === "contain";
   const mediaBlock = (
@@ -42,6 +47,7 @@ export function SplitStory({
       {img ? (
         <Image
           src={img}
+          quality={IMG_QUALITY}
           alt={imgLabel}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
@@ -60,12 +66,18 @@ export function SplitStory({
         <h2 id={id} className="mt-3 text-h2 text-text">
           {titulo}
         </h2>
-        <div className="mt-5 max-w-md space-y-4">
-          {parrafos.map((p, i) => (
-            <p key={i} className="text-base leading-relaxed text-text-muted">
-              {p}
-            </p>
-          ))}
+        <div className={`mt-5 ${rotulos ? "max-w-lg space-y-7" : "max-w-md space-y-4"}`}>
+          {parrafos
+            .map((p, i) => ({ p, rotulo: rotulos?.[i] }))
+            .filter(({ p }) => !tienePendiente(p))
+            .map(({ p, rotulo }, i) => (
+              <div key={i}>
+                {rotulo && (
+                  <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-text">{rotulo}</p>
+                )}
+                <p className="text-base leading-relaxed text-text-muted">{p}</p>
+              </div>
+            ))}
         </div>
       </Reveal>
     </div>

@@ -1,6 +1,8 @@
+import Link from "next/link";
 import type { FichaItem } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
+import { tienePendiente } from "@/lib/pendiente";
 
 interface FichaTecnicaProps {
   id: string;
@@ -10,6 +12,8 @@ interface FichaTecnicaProps {
   ilustracion?: string;
   ilustracionAlt?: string;
   pendiente?: string;
+  /** Link opcional debajo de la tabla (ej. al Manual de colocación). */
+  enlace?: { label: string; href: string };
 }
 
 /**
@@ -17,7 +21,7 @@ interface FichaTecnicaProps {
  * (`.bg-grid` — reservada a secciones técnicas, explicativas y comparativas)
  * y una tabla campo → valor en líneas finas.
  */
-export function FichaTecnica({ id, titulo, items, ilustracion, ilustracionAlt = "", pendiente }: FichaTecnicaProps) {
+export function FichaTecnica({ id, titulo, items, ilustracion, ilustracionAlt = "", pendiente, enlace }: FichaTecnicaProps) {
   return (
     <Section background="dark" className="bg-grid" aria-labelledby={id}>
       <div className={`grid grid-cols-1 gap-12 ${ilustracion ? "lg:grid-cols-[1fr_1.4fr] lg:items-center" : ""}`}>
@@ -34,7 +38,8 @@ export function FichaTecnica({ id, titulo, items, ilustracion, ilustracionAlt = 
             {titulo}
           </h2>
           <dl className="mt-8 border-t border-bg/20">
-            {items.map((item) => (
+            {/* Solo filas con datos confirmados: las [PENDIENTE] no se muestran. */}
+            {items.filter((item) => !tienePendiente(item.valor)).map((item) => (
               <div
                 key={item.campo}
                 className="grid grid-cols-1 gap-1 border-b border-bg/20 py-3 sm:grid-cols-[1fr_1.4fr] sm:gap-4"
@@ -44,7 +49,15 @@ export function FichaTecnica({ id, titulo, items, ilustracion, ilustracionAlt = 
               </div>
             ))}
           </dl>
-          {pendiente && <p className="mt-4 text-xs text-bg/50">{pendiente}</p>}
+          {pendiente && !tienePendiente(pendiente) && <p className="mt-4 text-xs text-bg/50">{pendiente}</p>}
+          {enlace && (
+            <Link
+              href={enlace.href}
+              className="mt-8 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-bg underline decoration-bg/40 underline-offset-4 transition-colors hover:decoration-bg sm:text-sm"
+            >
+              {enlace.label}
+            </Link>
+          )}
         </div>
       </div>
     </Section>

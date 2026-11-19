@@ -1,12 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import type { Metadata } from "next";
 import { productosHub, celosias, ctaPresupuesto } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
-import { HeroSlideshow } from "@/components/HeroSlideshow";
-import { CollectionGrid } from "@/components/CollectionGrid";
+import { GaleriaCarrusel, type FotoGaleria } from "@/components/GaleriaCarrusel";
 
 export const metadata: Metadata = {
   title: productosHub.meta.title,
@@ -15,55 +15,29 @@ export const metadata: Metadata = {
 };
 
 export default function GaleriaVirtualPage() {
-  const { hero, destacadas, modelos, celosiasBloque, tejas } = productosHub;
+  const { hero, celosiasBloque, tejas } = productosHub;
+  // Todas las fotos de todos los modelos, cada una con el link a su modelo.
+  const fotos: FotoGaleria[] = celosias.modelos.items.flatMap((m) =>
+    m.renders.map((r) => ({ ...r, modelo: { nombre: m.nombre, href: m.href } })),
+  );
 
   return (
     <>
-      {/* Inicio — las 5 destacadas (renders) a pantalla completa en slideshow;
-          título y bienvenida entran suave, anclados abajo a la izquierda. */}
+      {/* Galería virtual — solo fotos: todos los renders de celosía, uno por
+          vez a pantalla completa, en orden aleatorio y con autoplay. Cada foto
+          lleva a la página de su modelo. */}
       <Section background="dark" full className="!py-0">
-        <HeroSlideshow images={destacadas.imagenes}>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
-          />
-          <div className="container-app relative z-10 pb-20 sm:pb-24">
-            <p className="galeria-intro font-mono text-sm font-semibold uppercase tracking-widest text-bg/80">
-              {hero.kicker}
-            </p>
-            <h1 className="galeria-intro mt-3 text-h1 text-bg" style={{ animationDelay: "150ms" }}>
-              {hero.titulo}
-            </h1>
+        <GaleriaCarrusel fotos={fotos}>
+          <div className="container-app pointer-events-none relative z-10 pb-28 sm:pb-24">
+            <h1 className="galeria-intro text-h1 text-bg">{hero.titulo}</h1>
             <p
-              className="galeria-intro mt-5 max-w-2xl text-base leading-relaxed text-bg/85 sm:text-lg"
-              style={{ animationDelay: "350ms" }}
+              className="galeria-intro mt-3 max-w-md text-base leading-relaxed text-bg/85 sm:text-lg"
+              style={{ animationDelay: "250ms" }}
             >
               {hero.subcopy}
             </p>
           </div>
-        </HeroSlideshow>
-      </Section>
-
-      {/* Modelos de celosía — mismo armado que en /productos/celosias: ícono de
-          reposo sobre fondo oscuro y foto de la pieza al pasar el cursor. */}
-      <Section background="dark" aria-labelledby="modelos-titulo" id="modelos">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="modelos-titulo" className="text-h2 text-bg">
-              {modelos.titulo}
-            </h2>
-            <p className="mt-2 max-w-2xl text-bg/70">{modelos.subcopy}</p>
-          </div>
-          <Link
-            href={modelos.linkGeneral.href}
-            className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/80 underline decoration-bg/30 underline-offset-4 hover:text-bg hover:decoration-bg"
-          >
-            {modelos.linkGeneral.label} →
-          </Link>
-        </div>
-        <div className="mt-10">
-          <CollectionGrid items={celosias.modelos.items} ratio="1/1" columns={5} fit="contain" tone="dark" />
-        </div>
+        </GaleriaCarrusel>
       </Section>
 
       {/* Celosías — franja a sangre hacia la página general, con el texto del
@@ -76,6 +50,7 @@ export default function GaleriaVirtualPage() {
           >
             <Image
               src={celosiasBloque.img}
+              quality={IMG_QUALITY}
               alt={celosiasBloque.imgLabel}
               fill
               sizes="100vw"
@@ -84,10 +59,7 @@ export default function GaleriaVirtualPage() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/75 via-black/35 to-transparent" />
             <div className="absolute inset-0 flex items-center justify-end">
               <div className="max-w-xl p-8 text-right sm:p-12 lg:p-16">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/70">
-                  {celosiasBloque.kicker}
-                </p>
-                <h2 className="mt-2 text-h1 text-bg">{celosiasBloque.nombre}</h2>
+                <h2 className="text-h1 text-bg">{celosiasBloque.nombre}</h2>
                 <p className="mt-3 text-lg leading-relaxed text-bg/85">{celosiasBloque.descripcion}</p>
                 <span className="mt-6 inline-block font-mono text-sm font-semibold text-bg">
                   {celosiasBloque.cta} →
@@ -104,6 +76,7 @@ export default function GaleriaVirtualPage() {
           <Link href={tejas.href} className="group relative block h-[62vh] min-h-[420px] max-h-[640px] overflow-hidden">
             <Image
               src={tejas.img}
+              quality={IMG_QUALITY}
               alt={tejas.imgLabel}
               fill
               sizes="100vw"
@@ -112,8 +85,7 @@ export default function GaleriaVirtualPage() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
             <div className="absolute inset-0 flex items-center">
               <div className="max-w-xl p-8 sm:p-12 lg:p-16">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/70">{tejas.kicker}</p>
-                <h2 className="mt-2 text-h1 text-bg">{tejas.nombre}</h2>
+                <h2 className="text-h1 text-bg">{tejas.nombre}</h2>
                 <p className="mt-3 text-lg leading-relaxed text-bg/85">{tejas.descripcion}</p>
                 <span className="mt-6 inline-block font-mono text-sm font-semibold text-bg">{tejas.cta} →</span>
               </div>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { nosotros } from "@/lib/content";
+import { whatsappLink } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function NosotrosPage() {
-  const { hero, manifiesto, materiaYDiseno, mirada, hitos, cta } = nosotros;
+  const { hero, manifiesto, hitos, cta } = nosotros;
 
   return (
     <>
@@ -29,6 +31,7 @@ export default function NosotrosPage() {
       <Section background="dark" full className="relative isolate overflow-hidden">
         <Image
           src={hero.img}
+          quality={IMG_QUALITY}
           alt=""
           aria-hidden="true"
           fill
@@ -54,6 +57,7 @@ export default function NosotrosPage() {
             {manifiesto.img ? (
               <Image
                 src={manifiesto.img}
+                quality={IMG_QUALITY}
                 alt={manifiesto.imgLabel}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -95,71 +99,6 @@ export default function NosotrosPage() {
         </div>
       </Section>
 
-      {/* Materia y Diseño — posicionamiento hacia arquitectos y diseñadores de interiores */}
-      <Section background="dark" aria-labelledby="materia-titulo" full className="relative isolate overflow-hidden">
-        <Image
-          src="/brand/patterns/Fantini-Pattern-negativo.png"
-          alt=""
-          aria-hidden="true"
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover opacity-10"
-        />
-        <div className="container-app grid grid-cols-1 items-start gap-10 lg:grid-cols-[auto_1fr]">
-          <Image
-            src="/brand/logo/Fantini-Isotipo-hueso.svg"
-            alt=""
-            aria-hidden="true"
-            width={96}
-            height={96}
-            className="h-16 w-16 opacity-90 lg:h-20 lg:w-20"
-          />
-          <div>
-            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">
-              {materiaYDiseno.kicker}
-            </p>
-            <h2 id="materia-titulo" className="mt-3 text-h2 text-bg">
-              {materiaYDiseno.titulo}
-            </h2>
-            <div className="mt-6 max-w-2xl space-y-4">
-              {materiaYDiseno.parrafos.map((p, i) => (
-                <p key={i} className="text-base leading-relaxed text-bg/80">
-                  {p}
-                </p>
-              ))}
-            </div>
-            <p className="mt-6 text-xs text-bg/50">{materiaYDiseno.pendiente}</p>
-          </div>
-        </div>
-      </Section>
-
-      {/* Nuestra mirada — por qué materia y diseño (bajada de la presentación).
-          Fondo oscuro con la grilla del manual y tarjetas translúcidas. */}
-      <Section background="dark" aria-labelledby="mirada-titulo" className="overflow-x-clip">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div>
-            <p className="font-mono text-sm font-semibold uppercase tracking-widest text-bg/70">
-              {mirada.kicker}
-            </p>
-            <h2 id="mirada-titulo" className="mt-3 text-h2 text-bg">
-              {mirada.titulo}
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-bg/80">{mirada.intro}</p>
-          </div>
-          <Reveal variant="right">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius)] border border-border">
-              <Image
-                src={mirada.img}
-                alt={mirada.imgLabel}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-
       {/* Hitos — solo si hay datos reales (§5.3). */}
       {hitos.items.length > 0 && (
         <Section background="surface" aria-labelledby="hitos-titulo">
@@ -189,9 +128,19 @@ export default function NosotrosPage() {
         />
         <div className="container-app flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <h2 className="text-h2 text-bg">{cta.titulo}</h2>
-          <Button href={cta.cta.href} variant="dark" className="shrink-0">
-            {cta.cta.label}
-          </Button>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Button href={cta.cta.href} variant="dark">
+              {cta.cta.label}
+            </Button>
+            <a
+              href={whatsappLink("Hola Tejas Fantini, quería hacerles una consulta.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-[var(--radius)] border border-bg/60 px-6 py-3 font-mono text-sm font-semibold uppercase tracking-wide text-bg transition-colors duration-200 hover:bg-bg/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg"
+            >
+              Escribinos por WhatsApp
+            </a>
+          </div>
         </div>
       </Section>
     </>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import type { Metadata } from "next";
 import { home } from "@/lib/content";
 import { Section } from "@/components/Section";
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const { hero, lineas, trayectoria, conceptos, ctaFinal } = home;
+  // El fondo fijo (bg-fixed) va por CSS, así que se pide la versión optimizada
+  // de next/image (AVIF/WebP, calidad IMG_QUALITY) en lugar del JPEG master.
+  const trayectoriaBg = trayectoria.img
+    ? getImageProps({ src: trayectoria.img, alt: "", width: 1920, height: 1080, quality: IMG_QUALITY }).props.src
+    : null;
 
   return (
     <>
@@ -24,13 +30,31 @@ export default function HomePage() {
           al margen inferior izquierdo (regla 80/20 del manual). */}
       <Section background="dark" full className="!py-0">
         <HeroSlideshow images={hero.imagenes}>
-          <div className="hero-write absolute left-8 top-8 z-10 w-40 sm:left-12 sm:top-12 sm:w-56">
+          {/* Sellos de marca en una fila, como en la banda de "Dos líneas":
+              "Desde 1955" se escribe, aparece el ícono y se despliega
+              "Materia y diseño" (salió del logo del header, donde no se leía). */}
+          <div className="absolute left-8 top-8 z-10 flex items-center gap-2.5 sm:left-12 sm:top-12 sm:gap-4">
             <Image
               src="/brand/sellos/Fantini-1955-hueso.svg"
               alt="Desde 1955"
               width={280}
               height={34}
-              className="h-auto w-full"
+              className="hero-write h-auto w-32 sm:w-56"
+            />
+            <Image
+              src="/brand/sellos/Fantini-MateriaYDiseno-Icono-hueso.svg"
+              alt=""
+              aria-hidden="true"
+              width={48}
+              height={22}
+              className="hero-mark-icon h-3 w-auto opacity-90 sm:h-5"
+            />
+            <Image
+              src="/brand/sellos/Fantini-MateriaYDiseno-hueso.svg"
+              alt="Materia y diseño"
+              width={360}
+              height={33}
+              className="hero-mark-text h-auto w-32 sm:w-56"
             />
           </div>
           <Reveal className="relative z-10 p-8 pb-20 sm:p-12">
@@ -85,34 +109,36 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Filas Celosías / Tejas — regla de composición del manual: el cuadrado
-          como módulo, ~80% imagen / 20% texto, texto chico anclado a un
-          margen. Celosías con el margen a la izquierda, Tejas a la derecha. */}
+      {/* Filas Celosías / Tejas — ~2/3 imagen y 1/3 texto grande sobre fondo
+          oscuro (antes 80/20 con texto chico: quedaba mucho negro vacío).
+          Celosías con el texto a la izquierda, Tejas a la derecha. */}
       {lineas.items.map((item, i) => {
         const marginOnLeft = i === 0;
         const mediaBlock = (
           <HoverRevealLink
             href={item.href!}
             aria-label={`Ver ${item.nombre.toLowerCase()}`}
-            className={`group relative block min-h-[60vh] overflow-hidden bg-surface lg:col-span-4 lg:min-h-[75vh] ${
+            className={`group relative block min-h-[60vh] overflow-hidden bg-surface lg:col-span-2 lg:min-h-[75vh] ${
               marginOnLeft ? "lg:order-2" : "lg:order-1"
             }`}
           >
             {item.imgReposo && (
               <Image
                 src={item.imgReposo}
+                quality={IMG_QUALITY}
                 alt={item.imgLabel}
                 fill
-                sizes="(min-width: 1024px) 80vw, 100vw"
+                sizes="(min-width: 1024px) 67vw, 100vw"
                 className="object-cover"
               />
             )}
             {item.img ? (
               <Image
                 src={item.img}
+                quality={IMG_QUALITY}
                 alt={item.imgLabel}
                 fill
-                sizes="(min-width: 1024px) 80vw, 100vw"
+                sizes="(min-width: 1024px) 67vw, 100vw"
                 className={`object-cover transition-transform duration-700 ease-out ${
                   marginOnLeft
                     ? "translate-x-full group-hover:translate-x-0 group-[&.is-touched]:translate-x-0"
@@ -126,19 +152,18 @@ export default function HomePage() {
         );
         const textBlock = (
           <div
-            className={`flex flex-col items-center justify-center bg-dark px-6 py-8 text-center lg:col-span-1 lg:px-4 lg:py-10 ${
+            className={`flex flex-col justify-center bg-dark px-8 py-14 sm:px-12 lg:col-span-1 lg:px-12 lg:py-16 xl:px-16 ${
               marginOnLeft ? "lg:order-1" : "lg:order-2"
             }`}
           >
-            <Reveal className="flex flex-col items-center">
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/70">
-                {item.kicker}
+            <Reveal className="flex flex-col items-start">
+              <h3 className="text-h1 leading-none text-bg">{item.nombre}</h3>
+              <p className="mt-6 max-w-sm font-display text-xl italic leading-snug text-bg/85 sm:text-2xl">
+                {item.descripcion}
               </p>
-              <h3 className="mt-2 text-base font-semibold text-bg">{item.nombre}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-bg/70">{item.descripcion}</p>
               <Link
                 href={item.href!}
-                className="mt-3 inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-widest text-bg/90 underline decoration-bg/40 underline-offset-4 transition-colors hover:text-bg hover:decoration-bg"
+                className="mt-8 inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-widest text-bg underline decoration-bg/40 underline-offset-4 transition-colors hover:decoration-bg"
               >
                 Ver {item.nombre.toLowerCase()} →
               </Link>
@@ -153,7 +178,7 @@ export default function HomePage() {
             full
             className="!py-0"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-5">
+            <div className="grid grid-cols-1 lg:grid-cols-3">
               {mediaBlock}
               {textBlock}
             </div>
@@ -161,18 +186,16 @@ export default function HomePage() {
         );
       })}
 
-      {/* Pull-quote + banda 60 años */}
+      {/* Pull-quote "Desde 1955" sobre un render de celosía fijo al scrollear */}
       <Section background="dark" aria-label="Trayectoria" full className="relative isolate overflow-hidden">
-        {trayectoria.img && (
+        {trayectoriaBg && (
           <div
             aria-hidden="true"
-            role="img"
-            aria-label={trayectoria.imgLabel}
             className="absolute inset-0 -z-20 bg-cover bg-center bg-fixed"
-            style={{ backgroundImage: `url(${trayectoria.img})` }}
+            style={{ backgroundImage: `url(${trayectoriaBg})` }}
           />
         )}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/80" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/70" />
         <div className="container-app">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
@@ -193,20 +216,22 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Conceptos que valoramos — extractos escritos que alternan de margen
-          (izquierda / derecha) sobre fondo hueso con un render muy tenue, para
-          alternar con la banda oscura de trayectoria. */}
-      <Section background="bg" full aria-label={conceptos.titulo} className="relative isolate overflow-hidden">
+      {/* Conceptos que valoramos — extractos que alternan de margen
+          (izquierda / derecha) sobre un render a la vista, con un velo oscuro
+          para leer el texto (antes: render casi tapado por un velo blanco). */}
+      <Section background="dark" full aria-label={conceptos.titulo} className="relative isolate overflow-hidden">
         <Image
           src={conceptos.img}
+          quality={IMG_QUALITY}
           alt=""
           aria-hidden="true"
           fill
           sizes="100vw"
-          className="-z-10 object-cover opacity-[0.12] grayscale-[30%]"
+          className="-z-20 object-cover"
         />
-        <div className="container-app py-6 sm:py-12">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-text-muted sm:text-sm">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/60" />
+        <div className="container-app py-6 [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] sm:py-12">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-bg/75 sm:text-sm">
             {conceptos.titulo}
           </p>
           <ul className="mt-14 space-y-20 sm:mt-20 sm:space-y-32">
@@ -218,8 +243,8 @@ export default function HomePage() {
                     variant={derecha ? "right" : "left"}
                     className={`reveal-slow max-w-xl ${derecha ? "ml-auto text-right" : ""}`}
                   >
-                    <h3 className="text-h2 text-text">{item.titulo}</h3>
-                    <p className="mt-4 font-display text-lg font-normal italic leading-relaxed text-text-muted sm:text-xl">
+                    <h3 className="text-h2 text-bg">{item.titulo}</h3>
+                    <p className="mt-4 font-display text-lg font-normal italic leading-relaxed text-bg/85 sm:text-xl">
                       {item.descripcion}
                     </p>
                   </Reveal>

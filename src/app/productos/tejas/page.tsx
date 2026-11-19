@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { tejas } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
 };
 
 export default function TejasPage() {
-  const { hero, descripcion, comoSeFabrica, caracteristicas, ficha, galeria, cta } = tejas;
+  const { hero, descripcion, modelos, comoSeFabrica, caracteristicas, ficha, galeria, cta } = tejas;
 
   return (
     <>
       <JsonLd
         data={productData({
-          name: "Tejas coloniales cerámicas",
+          name: "Tejas cerámicas",
           description: tejas.meta.description,
           url: `${SITE_URL}/productos/tejas`,
         })}
@@ -85,6 +86,56 @@ export default function TejasPage() {
         background="bg"
       />
 
+      {/* Modelos — Colonial y Caribe. Si un modelo todavía no tiene foto
+          (Caribe), muestra un panel de marca con su nombre. */}
+      <Section background="surface" aria-labelledby="modelos-tejas-titulo">
+        <h2 id="modelos-tejas-titulo" className="text-h2 text-text">
+          {modelos.titulo}
+        </h2>
+        <p className="mt-2 max-w-2xl text-text-muted">{modelos.subcopy}</p>
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+          {modelos.items.map((m, i) => (
+            <Reveal key={m.nombre} delay={i * 100}>
+              <article>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius)] bg-dark">
+                  {m.img ? (
+                    <Image
+                      src={m.img}
+                      quality={IMG_QUALITY}
+                      alt={m.imgLabel}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div role="img" aria-label={m.imgLabel} className="absolute inset-0 isolate flex items-end p-8">
+                      <Image
+                        src="/brand/patterns/Fantini-Pattern-negativo.png"
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        className="-z-10 object-cover opacity-15"
+                      />
+                      <p className="text-h1 uppercase leading-none text-bg">{m.nombre}</p>
+                    </div>
+                  )}
+                </div>
+                <div className="mt-5 flex items-center gap-3">
+                  <h3 className="text-h3 text-text">Teja {m.nombre}</h3>
+                  {m.etiqueta && (
+                    <span className="rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-bg">
+                      {m.etiqueta}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 max-w-md text-text-muted">{m.descripcion}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
       {/* Cómo se fabrica */}
       <AccordionMedia
         id="fabrica-titulo"
@@ -129,7 +180,13 @@ export default function TejasPage() {
       </Section>
 
       {/* Ficha técnica — fondo cuadriculado (sección técnica) */}
-      <FichaTecnica id="ficha-titulo" titulo={ficha.titulo} items={ficha.items} pendiente={ficha.pendiente} />
+      <FichaTecnica
+        id="ficha-titulo"
+        titulo={ficha.titulo}
+        items={ficha.items}
+        pendiente={ficha.pendiente}
+        enlace={{ label: "Ver manual de colocación →", href: "/productos/manual-de-colocacion" }}
+      />
 
       {/* Galería */}
       <Section background="bg" aria-labelledby="galeria-titulo" className="!pb-8">

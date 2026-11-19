@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { useSwipe } from "@/lib/useSwipe";
 
 export interface GalleryImage {
@@ -72,6 +73,7 @@ export function UsosGallery({ categorias }: UsosGalleryProps) {
       >
         <Image
           src={current.src}
+          quality={IMG_QUALITY}
           alt={current.alt}
           fill
           sizes="(min-width: 1024px) 900px, 100vw"

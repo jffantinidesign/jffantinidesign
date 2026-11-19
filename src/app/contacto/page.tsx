@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { contacto } from "@/lib/content";
 import { CONTACT, whatsappLink } from "@/lib/site";
+import { sinPendiente } from "@/lib/pendiente";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd, breadcrumbData } from "@/components/JsonLd";
@@ -27,6 +29,7 @@ export default function ContactoPage() {
       <Section background="dark" full className="relative isolate overflow-hidden">
         <Image
           src="/images/contacto-fondo.jpg"
+          quality={IMG_QUALITY}
           alt=""
           aria-hidden="true"
           fill
@@ -53,7 +56,6 @@ export default function ContactoPage() {
           <aside className="space-y-6">
             <div>
               <h2 className="text-h3 text-text">{datos.titulo}</h2>
-              <p className="mt-1 text-xs text-text-muted">{datos.pendiente}</p>
             </div>
             <ul className="space-y-4 text-sm text-text">
               <li>
@@ -85,7 +87,7 @@ export default function ContactoPage() {
               </li>
               <li>
                 <span className="block font-semibold">Horarios</span>
-                <span className="text-text-muted">{CONTACT.horarios}</span>
+                <span className="text-text-muted">{sinPendiente(CONTACT.horarios)}</span>
               </li>
             </ul>
           </aside>

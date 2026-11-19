@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IMG_QUALITY } from "@/lib/images";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
@@ -53,6 +54,7 @@ export function AccordionMedia({
       {img ? (
         <Image
           src={img}
+          quality={IMG_QUALITY}
           alt={imgLabel}
           fill
           sizes="(min-width: 1024px) 45vw, 100vw"

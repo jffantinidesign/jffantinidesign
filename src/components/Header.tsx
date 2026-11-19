@@ -38,7 +38,9 @@ export function Header() {
       <div className="container-app flex items-center justify-between gap-4 py-3">
         <Link href="/" aria-label="Tejas Fantini — Inicio" className="block w-32 shrink-0 sm:w-40">
           <Image
-            src="/brand/logo/Fantini-Isologotipo-hueso.svg"
+            // Variante sin "Materia y diseño": en el header ese texto quedaba
+            // ilegible. El sello "Materia y diseño" va grande en el hero de Inicio.
+            src="/brand/logo/Fantini-Isologotipo-sinMyD-hueso.svg"
             alt="Tejas Fantini"
             width={160}
             height={53}

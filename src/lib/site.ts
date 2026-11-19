@@ -11,8 +11,8 @@ export const SITE_URL = "https://tejasfantini.com.ar";
 export const SITE_NAME = "Tejas Fantini";
 export const LEGAL_NAME = "Juan Fernando Fantini y Cía SRL";
 
-// Trayectoria: dato ancla real de la marca (+60 años).
-export const TRAYECTORIA_ANIOS = 60;
+// Trayectoria: dato ancla real de la marca (desde 1955, +70 años).
+export const TRAYECTORIA_ANIOS = 70;
 
 // --- Contacto [PENDIENTE: confirmar todos los datos reales con el cliente] ---
 export const CONTACT = {
@@ -68,11 +68,12 @@ export const NAV = [
     children: [
       { href: "/productos/celosias", label: "Celosías" },
       { href: "/productos/celosias/quadrado", label: "Quadrado", sub: true },
-      { href: "/productos/celosias/cobogo", label: "Cobogó", sub: true },
-      { href: "/productos/celosias/triangulo", label: "Triángulo", sub: true },
-      { href: "/productos/celosias/2s", label: "2S", sub: true },
+      { href: "/productos/celosias/art-deco", label: "Art Deco", sub: true },
+      { href: "/productos/celosias/prisma", label: "Prisma", sub: true },
+      { href: "/productos/celosias/trama", label: "Trama", sub: true },
       { href: "/productos/celosias/lua", label: "Lua", sub: true },
       { href: "/productos/tejas", label: "Tejas" },
+      { href: "/productos/manual-de-colocacion", label: "Manual de colocación" },
     ],
   },
   { href: "/contacto", label: "Contacto" },
