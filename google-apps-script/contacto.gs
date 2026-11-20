@@ -23,7 +23,7 @@
 
 const SHEET_NAME = "Contactos";
 // Dejá "" para no enviar aviso por email. Podés poner varios separados por coma.
-const NOTIFY_EMAIL = "";
+const NOTIFY_EMAIL = "ventas@jffantini.com.ar";
 
 function doPost(e) {
   try {

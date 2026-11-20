@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { IMG_QUALITY } from "@/lib/images";
 import { celosias } from "@/lib/content";
-import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
@@ -10,13 +10,15 @@ import { CollectionGrid } from "@/components/CollectionGrid";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { UsosGallery } from "@/components/UsosGallery";
 import { SplitStory } from "@/components/SplitStory";
-import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
+import { JsonLd, itemListData, webPageData, breadcrumbData } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: celosias.meta.title,
   description: celosias.meta.description,
-  alternates: { canonical: "/productos/celosias" },
-};
+  path: "/productos/celosias",
+  image: celosias.meta.ogImage,
+  imageAlt: celosias.meta.ogAlt,
+});
 
 export default function CelosiasPage() {
   const { hero, queEs, modelos, estetica, usos, cta } = celosias;
@@ -24,12 +26,14 @@ export default function CelosiasPage() {
   return (
     <>
       <JsonLd
-        data={productData({
+        data={webPageData({
+          type: "CollectionPage",
           name: "Celosías cerámicas",
           description: celosias.meta.description,
-          url: `${SITE_URL}/productos/celosias`,
+          path: "/productos/celosias",
         })}
       />
+      <JsonLd data={itemListData(celosias.modelos.items.map((m) => ({ name: `Celosía cerámica ${m.nombre}`, path: m.href })))} />
       <JsonLd
         data={breadcrumbData([
           { name: "Inicio", path: "/" },

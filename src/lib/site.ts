@@ -14,19 +14,18 @@ export const LEGAL_NAME = "Juan Fernando Fantini y Cía SRL";
 // Trayectoria: dato ancla real de la marca (desde 1955, +70 años).
 export const TRAYECTORIA_ANIOS = 70;
 
-// --- Contacto [PENDIENTE: confirmar todos los datos reales con el cliente] ---
+// --- Contacto (datos reales enviados por el cliente, nov. 2026) ---
 export const CONTACT = {
-  // [PENDIENTE: número real de WhatsApp]. Formato internacional sin signos para wa.me.
-  whatsappNumber: "5493525000000", // placeholder
-  whatsappDisplay: "+54 9 3525 00-0000", // placeholder
-  // [PENDIENTE: email real]
-  email: "info@tejasfantini.com.ar", // placeholder
-  // [PENDIENTE: teléfono fijo real]
-  phoneDisplay: "+54 3525 00-0000", // placeholder
+  // WhatsApp: formato internacional sin signos para wa.me.
+  whatsappNumber: "5493525455646",
+  whatsappDisplay: "+54 9 3525 45-5646",
+  /** Mismo número en E.164, para tel: y JSON-LD (no hay línea fija). */
+  telephone: "+5493525455646",
+  email: "ventas@jffantini.com.ar",
   // Dirección real de la fábrica, confirmada por el cliente.
-  address: "C. 39 1500, X5223 Colonia Caroya, Córdoba",
-  streetAddress: "C. 39 1500",
-  postalCode: "X5223",
+  address: "Calle 39 N° 1500, 5223 Colonia Caroya, Córdoba, Argentina",
+  streetAddress: "Calle 39 N° 1500",
+  postalCode: "5223",
   addressLocality: "Colonia Caroya",
   addressRegion: "Córdoba",
   addressCountry: "AR",
@@ -53,7 +52,9 @@ export function whatsappLink(mensaje?: string): string {
 export const RATING = {
   value: 4.6,
   count: 60, // [PENDIENTE: confirmar recuento exacto de reseñas]
-  verificable: true,
+  // Google no admite marcar como datos estructurados reseñas de terceros
+  // (Google Maps) en la ficha de la propia empresa: queda solo como texto visible.
+  verificable: false,
 } as const;
 
 /** Navegación principal (header + footer). */
@@ -64,7 +65,7 @@ export const NAV = [
     href: "/productos",
     label: "Productos",
     // Los modelos se listan a mano (no se importan de content.ts para evitar un
-    // import circular); mantener en sync con celosias.modelos.items.
+    // import circular); mantener en sync con celosias.modelos.items y tejas.modelos.items.
     children: [
       { href: "/productos/celosias", label: "Celosías" },
       { href: "/productos/celosias/quadrado", label: "Quadrado", sub: true },
@@ -73,6 +74,8 @@ export const NAV = [
       { href: "/productos/celosias/trama", label: "Trama", sub: true },
       { href: "/productos/celosias/lua", label: "Lua", sub: true },
       { href: "/productos/tejas", label: "Tejas" },
+      { href: "/productos/tejas/colonial", label: "Colonial", sub: true },
+      { href: "/productos/tejas/caribe", label: "Caribe", sub: true },
       { href: "/productos/manual-de-colocacion", label: "Manual de colocación" },
     ],
   },

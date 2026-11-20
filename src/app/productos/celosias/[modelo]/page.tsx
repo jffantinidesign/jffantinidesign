@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { IMG_QUALITY } from "@/lib/images";
 import Link from "next/link";
@@ -26,11 +27,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const modelo = getModelo((await params).modelo);
   if (!modelo) return {};
-  return {
-    title: `Celosía ${modelo.nombre} — galería y ficha técnica | Tejas Fantini`,
-    description: `${modelo.descripcion} Mirá la celosía cerámica ${modelo.nombre} aplicada y su ficha técnica.`,
-    alternates: { canonical: modelo.href },
-  };
+  return pageMetadata({
+    title: `Celosía cerámica ${modelo.nombre} · Ficha técnica`,
+    description: `Celosía cerámica ${modelo.nombre}: ${modelo.descripcion} Mirala aplicada y consultá su ficha técnica.`,
+    path: modelo.href,
+    image: `/og/celosia-${modelo.slug}.jpg`,
+    imageAlt: modelo.renders[0]?.alt ?? `Celosía cerámica ${modelo.nombre}`,
+  });
 }
 
 export default async function ModeloPage({ params }: Props) {
@@ -49,6 +52,9 @@ export default async function ModeloPage({ params }: Props) {
           name: `Celosía cerámica ${modelo.nombre}`,
           description: modelo.descripcion,
           url: `${SITE_URL}${modelo.href}`,
+          images: [modelo.img, ...modelo.renders.slice(0, 3).map((r) => r.src)],
+          category: "Celosías cerámicas",
+          sku: `celosia-${modelo.slug}`,
         })}
       />
       <JsonLd

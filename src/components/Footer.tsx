@@ -36,6 +36,21 @@ export function Footer() {
                 <Link href={item.href} className="text-bg/70 transition-colors hover:text-bg">
                   {item.label}
                 </Link>
+                {/* Categorías de producto siempre en el HTML (el submenú del header
+                    solo se monta al abrirlo, y los buscadores no lo ven). */}
+                {"children" in item && item.children && (
+                  <ul className="mt-2 space-y-2 pl-4">
+                    {item.children
+                      .filter((child) => !("sub" in child))
+                      .map((child) => (
+                        <li key={child.href}>
+                          <Link href={child.href} className="text-bg/60 transition-colors hover:text-bg">
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -46,11 +61,6 @@ export function Footer() {
           <h2 className="font-mono text-sm font-semibold uppercase tracking-wide text-bg">Contacto</h2>
           <ul className="mt-4 space-y-2 text-sm text-bg/70">
             <li>{CONTACT.address}</li>
-            <li>
-              <a href={`tel:${CONTACT.phoneDisplay.replace(/\s/g, "")}`} className="hover:text-bg">
-                {CONTACT.phoneDisplay}
-              </a>
-            </li>
             <li>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-bg">
                 WhatsApp: {CONTACT.whatsappDisplay}

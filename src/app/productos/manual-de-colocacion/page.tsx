@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { IMG_QUALITY } from "@/lib/images";
 import { manual } from "@/lib/content";
@@ -10,14 +11,36 @@ import { Reveal } from "@/components/Reveal";
 import { ColocacionTejas } from "@/components/ColocacionTejas";
 import { JsonLd, breadcrumbData } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+type Descarga = (typeof manual.descargas)[number];
+
+/** Enlace de descarga de un manual en PDF (mismo origen: `download` funciona). */
+function LinkDescarga({ d, tone }: { d: Descarga; tone: "light" | "dark" }) {
+  return (
+    <a
+      href={d.href}
+      download
+      className={`inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-widest underline underline-offset-4 transition-colors ${
+        tone === "dark"
+          ? "text-bg decoration-bg/40 hover:decoration-bg"
+          : "text-accent decoration-accent/40 hover:text-accent-hover hover:decoration-accent"
+      }`}
+    >
+      Descargar el manual completo (PDF) ↓
+    </a>
+  );
+}
+
+export const metadata: Metadata = pageMetadata({
   title: manual.meta.title,
   description: manual.meta.description,
-  alternates: { canonical: "/productos/manual-de-colocacion" },
-};
+  path: "/productos/manual-de-colocacion",
+  image: manual.meta.ogImage,
+  imageAlt: manual.meta.ogAlt,
+});
 
 export default function ManualColocacionPage() {
-  const { hero, tejas, celosias, cta } = manual;
+  const { hero, descargas, tejas, celosias, cta } = manual;
+  const pdf = (id: string) => descargas.find((d) => d.id === id)!;
 
   return (
     <>
@@ -48,6 +71,7 @@ export default function ManualColocacionPage() {
             {[
               { href: "#tejas", label: tejas.kicker },
               { href: "#celosias", label: celosias.kicker },
+              { href: "#descargas", label: "Manuales PDF" },
             ].map((l) => (
               <a
                 key={l.href}
@@ -61,6 +85,34 @@ export default function ManualColocacionPage() {
         </div>
       </Section>
 
+      {/* Manuales completos para descargar */}
+      <Section background="surface" id="descargas" aria-labelledby="descargas-titulo" className="scroll-mt-20 !py-12 sm:!py-16">
+        <h2 id="descargas-titulo" className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">
+          Manuales técnicos en PDF
+        </h2>
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {descargas.map((d) => (
+            <li key={d.id}>
+              <a
+                href={d.href}
+                download
+                className="group flex h-full flex-col justify-between gap-6 rounded-[var(--radius)] border border-border bg-bg p-6 transition-colors hover:border-accent sm:p-8"
+              >
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-widest text-text/55">{d.meta}</p>
+                  <h3 className="mt-3 text-h3 text-text">{d.titulo}</h3>
+                  <p className="mt-2 text-text-muted">{d.descripcion}</p>
+                </div>
+                <span className="inline-flex items-center gap-2 font-mono text-sm font-semibold uppercase tracking-widest text-accent">
+                  Descargar PDF
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       {/* Tejas — selector madera / losa con capas numeradas y esquema */}
       <Section background="bg" id="tejas" aria-labelledby="tejas-titulo" className="scroll-mt-20">
         <p className="font-mono text-sm font-semibold uppercase tracking-widest text-accent">{tejas.kicker}</p>
@@ -70,6 +122,24 @@ export default function ManualColocacionPage() {
         <p className="mt-3 max-w-2xl text-text-muted">{tejas.intro}</p>
         <div className="mt-10">
           <ColocacionTejas sistemas={tejas.sistemas} />
+        </div>
+
+        {/* Teja Caribe — datos clave del manual oficial */}
+        <div className="mt-16 border-t border-border pt-12">
+          <h3 className="text-h3 text-text">{tejas.caribe.titulo}</h3>
+          <dl className="mt-6 grid grid-cols-1 gap-x-12 sm:grid-cols-2">
+            {tejas.caribe.puntos.map((p) => (
+              <div key={p.campo} className="flex flex-col gap-1 border-b border-border py-4 sm:flex-row sm:gap-6">
+                <dt className="shrink-0 font-mono text-xs font-semibold uppercase tracking-widest text-text/60 sm:w-40 sm:pt-0.5">
+                  {p.campo}
+                </dt>
+                <dd className="text-text">{p.valor}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8">
+            <LinkDescarga d={pdf("tejas")} tone="light" />
+          </div>
         </div>
       </Section>
 
@@ -116,6 +186,9 @@ export default function ManualColocacionPage() {
           ))}
         </ol>
         <p className="mt-8 max-w-2xl text-sm text-bg/60">{celosias.nota}</p>
+        <div className="mt-6">
+          <LinkDescarga d={pdf("celosias")} tone="dark" />
+        </div>
       </Section>
 
       {/* CTA */}

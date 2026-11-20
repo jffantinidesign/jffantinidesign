@@ -1,37 +1,40 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
+import Link from "next/link";
 import { IMG_QUALITY } from "@/lib/images";
 import { tejas } from "@/lib/content";
-import { SITE_URL } from "@/lib/site";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { SplitStory } from "@/components/SplitStory";
-import { AccordionMedia } from "@/components/AccordionMedia";
-import { FichaTecnica } from "@/components/FichaTecnica";
 import { RenderGallery } from "@/components/RenderGallery";
-import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
+import { JsonLd, itemListData, webPageData, breadcrumbData } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: tejas.meta.title,
   description: tejas.meta.description,
-  alternates: { canonical: "/productos/tejas" },
-};
+  path: "/productos/tejas",
+  image: tejas.meta.ogImage,
+  imageAlt: tejas.meta.ogAlt,
+});
 
 export default function TejasPage() {
-  const { hero, descripcion, modelos, comoSeFabrica, caracteristicas, ficha, galeria, cta } = tejas;
+  const { hero, modelos, descripcion, caracteristicas, galeria, cta } = tejas;
 
   return (
     <>
       <JsonLd
-        data={productData({
-          name: "Tejas cerámicas",
+        data={webPageData({
+          type: "CollectionPage",
+          name: "Tejas cerámicas Colonial y Caribe",
           description: tejas.meta.description,
-          url: `${SITE_URL}/productos/tejas`,
+          path: "/productos/tejas",
         })}
       />
+      <JsonLd data={itemListData(modelos.items.map((m) => ({ name: `Teja cerámica ${m.nombre}`, path: m.href })))} />
       <JsonLd
         data={breadcrumbData([
           { name: "Inicio", path: "/" },
@@ -40,9 +43,8 @@ export default function TejasPage() {
         ])}
       />
 
-      {/* Hero — fotos de tejas a pantalla completa (con fundido y swipe);
-          kicker, título, frase y CTA anclados abajo a la izquierda, igual
-          que en Celosías y la Galería virtual. */}
+      {/* Hero — fotos de techos a pantalla completa (con fundido y swipe);
+          texto y CTA anclados abajo a la izquierda, igual que en Celosías. */}
       <Section background="dark" full className="!py-0">
         <HeroSlideshow images={hero.imagenes}>
           <div
@@ -75,84 +77,54 @@ export default function TejasPage() {
         </HeroSlideshow>
       </Section>
 
-      {/* Descripción */}
-      <SplitStory
-        id="desc-titulo"
-        eyebrow={hero.kicker}
-        titulo={descripcion.titulo}
-        parrafos={descripcion.parrafos}
-        img={descripcion.img}
-        imgLabel={descripcion.imgLabel}
-        background="bg"
-      />
-
-      {/* Modelos — Colonial y Caribe. Si un modelo todavía no tiene foto
-          (Caribe), muestra un panel de marca con su nombre. */}
-      <Section background="surface" aria-labelledby="modelos-tejas-titulo">
+      {/* Modelos — Colonial y Caribe, cada uno con su foto de producto y
+          enlace a su página. */}
+      <Section background="bg" aria-labelledby="modelos-tejas-titulo">
         <h2 id="modelos-tejas-titulo" className="text-h2 text-text">
           {modelos.titulo}
         </h2>
         <p className="mt-2 max-w-2xl text-text-muted">{modelos.subcopy}</p>
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
           {modelos.items.map((m, i) => (
-            <Reveal key={m.nombre} delay={i * 100}>
-              <article>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius)] bg-dark">
-                  {m.img ? (
+            <li key={m.slug}>
+              <Reveal delay={i * 100}>
+                <Link href={m.href} className="group block">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius)] bg-pieza">
                     <Image
                       src={m.img}
                       quality={IMG_QUALITY}
                       alt={m.imgLabel}
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
                     />
-                  ) : (
-                    <div role="img" aria-label={m.imgLabel} className="absolute inset-0 isolate flex items-end p-8">
-                      <Image
-                        src="/brand/patterns/Fantini-Pattern-negativo.png"
-                        alt=""
-                        aria-hidden="true"
-                        fill
-                        sizes="(min-width: 768px) 50vw, 100vw"
-                        className="-z-10 object-cover opacity-15"
-                      />
-                      <p className="text-h1 uppercase leading-none text-bg">{m.nombre}</p>
-                    </div>
-                  )}
-                </div>
-                <div className="mt-5 flex items-center gap-3">
-                  <h3 className="text-h3 text-text">Teja {m.nombre}</h3>
-                  {m.etiqueta && (
-                    <span className="rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-bg">
-                      {m.etiqueta}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 max-w-md text-text-muted">{m.descripcion}</p>
-              </article>
-            </Reveal>
+                  </div>
+                  <h3 className="mt-5 text-h3 text-text">Teja {m.nombre}</h3>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-widest text-text/55">{m.resumen}</p>
+                  <p className="mt-3 max-w-md text-text-muted">{m.descripcion}</p>
+                  <span className="mt-4 inline-block font-mono text-sm font-semibold text-accent">
+                    Ver Teja {m.nombre} →
+                  </span>
+                </Link>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
-      {/* Cómo se fabrica */}
-      <AccordionMedia
-        id="fabrica-titulo"
-        eyebrow="Proceso"
-        titulo={comoSeFabrica.titulo}
-        items={comoSeFabrica.pasos.map((paso) => ({
-          titulo: paso.titulo,
-          contenido: <p>{paso.texto}</p>,
-        }))}
-        img={comoSeFabrica.img}
-        imgLabel={comoSeFabrica.imgLabel}
+      {/* Descripción */}
+      <SplitStory
+        id="desc-titulo"
+        eyebrow="Tejas Fantini"
+        titulo={descripcion.titulo}
+        parrafos={descripcion.parrafos}
+        img={descripcion.img}
+        imgLabel={descripcion.imgLabel}
         background="surface"
-        mediaFit="full"
       />
 
-      {/* Características técnicas — grilla de módulos cuadrados tipo "plano"
-          sobre fondo oscuro, con la trama de grilla del manual de fondo. */}
+      {/* Ventajas del cerámico — grilla de módulos sobre fondo oscuro, con
+          la trama de grilla del manual de fondo. */}
       <Section background="dark" className="bg-grid" aria-labelledby="carac-titulo">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 id="carac-titulo" className="text-h2 text-bg">
@@ -179,18 +151,9 @@ export default function TejasPage() {
         </div>
       </Section>
 
-      {/* Ficha técnica — fondo cuadriculado (sección técnica) */}
-      <FichaTecnica
-        id="ficha-titulo"
-        titulo={ficha.titulo}
-        items={ficha.items}
-        pendiente={ficha.pendiente}
-        enlace={{ label: "Ver manual de colocación →", href: "/productos/manual-de-colocacion" }}
-      />
-
       {/* Galería */}
       <Section background="bg" aria-labelledby="galeria-titulo" className="!pb-8">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-text-muted">Aplicaciones</p>
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-text-muted">Obras</p>
         <h2 id="galeria-titulo" className="mt-2 text-h2 text-text">
           {galeria.titulo}
         </h2>

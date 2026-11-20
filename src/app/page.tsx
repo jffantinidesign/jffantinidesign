@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import { IMG_QUALITY } from "@/lib/images";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { home } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
@@ -10,11 +11,14 @@ import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { HoverRevealLink } from "@/components/HoverRevealLink";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: home.meta.title,
   description: home.meta.description,
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  image: home.meta.ogImage,
+  imageAlt: home.meta.ogAlt,
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const { hero, lineas, trayectoria, conceptos, ctaFinal } = home;

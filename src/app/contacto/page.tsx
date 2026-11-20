@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { IMG_QUALITY } from "@/lib/images";
 import { contacto } from "@/lib/content";
@@ -6,19 +7,29 @@ import { CONTACT, whatsappLink } from "@/lib/site";
 import { sinPendiente } from "@/lib/pendiente";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
-import { JsonLd, breadcrumbData } from "@/components/JsonLd";
+import { JsonLd, breadcrumbData, webPageData } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: contacto.meta.title,
   description: contacto.meta.description,
-  alternates: { canonical: "/contacto" },
-};
+  path: "/contacto",
+  image: contacto.meta.ogImage,
+  imageAlt: contacto.meta.ogAlt,
+});
 
 export default function ContactoPage() {
   const { hero, datos, mapa } = contacto;
 
   return (
     <>
+      <JsonLd
+        data={webPageData({
+          type: "ContactPage",
+          name: "Contacto y presupuesto",
+          description: contacto.meta.description,
+          path: "/contacto",
+        })}
+      />
       <JsonLd
         data={breadcrumbData([
           { name: "Inicio", path: "/" },
@@ -28,7 +39,7 @@ export default function ContactoPage() {
 
       <Section background="dark" full className="relative isolate overflow-hidden">
         <Image
-          src="/images/contacto-fondo.jpg"
+          src={hero.img}
           quality={IMG_QUALITY}
           alt=""
           aria-hidden="true"
@@ -37,7 +48,7 @@ export default function ContactoPage() {
           priority
           className="-z-20 object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/70" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-dark/90 via-dark/70 to-dark/35" />
         <div className="container-app">
           <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">{hero.kicker}</p>
           <h1 className="mt-4 text-h1 text-bg">{hero.titulo}</h1>
@@ -61,12 +72,6 @@ export default function ContactoPage() {
               <li>
                 <span className="block font-semibold">Dirección</span>
                 <span className="text-text-muted">{CONTACT.address}</span>
-              </li>
-              <li>
-                <span className="block font-semibold">Teléfono</span>
-                <a href={`tel:${CONTACT.phoneDisplay.replace(/\s/g, "")}`} className="text-text-muted hover:text-accent">
-                  {CONTACT.phoneDisplay}
-                </a>
               </li>
               <li>
                 <span className="block font-semibold">WhatsApp</span>

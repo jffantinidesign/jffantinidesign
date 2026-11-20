@@ -2,17 +2,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { IMG_QUALITY } from "@/lib/images";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { productosHub, celosias, ctaPresupuesto } from "@/lib/content";
 import { Section } from "@/components/Section";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { GaleriaCarrusel, type FotoGaleria } from "@/components/GaleriaCarrusel";
+import { JsonLd, webPageData, breadcrumbData } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: productosHub.meta.title,
   description: productosHub.meta.description,
-  alternates: { canonical: "/productos" },
-};
+  path: "/productos",
+  image: productosHub.meta.ogImage,
+  imageAlt: productosHub.meta.ogAlt,
+});
 
 export default function GaleriaVirtualPage() {
   const { hero, celosiasBloque, tejas } = productosHub;
@@ -23,6 +27,20 @@ export default function GaleriaVirtualPage() {
 
   return (
     <>
+      <JsonLd
+        data={webPageData({
+          type: "CollectionPage",
+          name: "Galería virtual de celosías y tejas cerámicas",
+          description: productosHub.meta.description,
+          path: "/productos",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbData([
+          { name: "Inicio", path: "/" },
+          { name: "Productos", path: "/productos" },
+        ])}
+      />
       {/* Galería virtual — solo fotos: todos los renders de celosía, uno por
           vez a pantalla completa, en orden aleatorio y con autoplay. Cada foto
           lleva a la página de su modelo. */}

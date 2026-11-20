@@ -36,21 +36,33 @@ const fontTelegraf = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Cada página pasa su título sin marca; la plantilla la agrega (ver lib/seo.ts).
   title: {
-    default: `${SITE_NAME} — Tejas cerámicas y celosías`,
-    template: `%s`,
+    default: `${SITE_NAME} — Tejas y celosías cerámicas en Córdoba`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Fábrica de tejas cerámicas con más de 70 años de oficio en Colonia Caroya, Córdoba. Fabricación propia. Tejas y la nueva línea de celosías.",
+    "Fábrica familiar de tejas y celosías cerámicas en Colonia Caroya, Córdoba, desde 1955. Tejas Colonial y Caribe y cinco modelos de celosía.",
   applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  publisher: SITE_NAME,
+  category: "construcción",
+  // Respaldo para páginas sin metadata propia (ej. 404): cada página define la suya.
   openGraph: {
     type: "website",
     locale: "es_AR",
     siteName: SITE_NAME,
     url: SITE_URL,
+    images: [{ url: "/og/inicio.jpg", width: 1200, height: 630, alt: "Celosía cerámica Quadrado de Fantini en un baño frente a un patio" }],
   },
-  twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", images: ["/og/inicio.jpg"] },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  // Evita que iOS convierta números (medidas, años) en links de llamada.
+  formatDetection: { telephone: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

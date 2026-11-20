@@ -42,6 +42,15 @@ export interface ImageItem {
   posMobile?: string;
 }
 
+/** SEO de una página: título sin marca (la plantilla agrega " | Tejas Fantini"), descripción e imagen para compartir. */
+export interface PageMeta {
+  title: string;
+  description: string;
+  /** JPG 1200×630 en /public/og. */
+  ogImage: string;
+  ogAlt: string;
+}
+
 /** Fila de ficha técnica (campo → valor). */
 export interface FichaItem {
   campo: string;
@@ -66,10 +75,12 @@ export interface ModeloCelosia extends TileItem {
 /* ------------------------------ INICIO ------------------------------ */
 export const home = {
   meta: {
-    title: `${"Tejas Fantini"} — Tejas cerámicas y celosías | Colonia Caroya`,
+    title: "Tejas Fantini — Tejas y celosías cerámicas en Córdoba",
     description:
-      "Fábrica de tejas cerámicas con más de 70 años de oficio en Colonia Caroya, Córdoba. Fabricación propia. Conocé nuestras tejas y la nueva línea de celosías.",
-  },
+      "Fábrica familiar de tejas y celosías cerámicas en Colonia Caroya, Córdoba, desde 1955. Tejas Colonial y Caribe y cinco modelos de celosía. Pedí presupuesto.",
+    ogImage: "/og/inicio.jpg",
+    ogAlt: "Baño con celosía cerámica Quadrado frente a un patio verde",
+  } satisfies PageMeta,
   hero: {
     titulo: "Tejas y Celosías",
     cta: { label: "Ver la galería", href: "/productos" },
@@ -96,10 +107,10 @@ export const home = {
       },
       {
         nombre: "Tejas",
-        descripcion: "Tejas cerámicas de fabricación propia, en dos modelos: Colonial y Caribe.",
-        imgLabel: "Foto: tejas cerámicas apiladas",
-        img: "/images/tejas-referencia.jpg",
-        imgReposo: "/images/tejas-reposo.png",
+        descripcion: "Tejas cerámicas de fabricación propia, en dos modelos —Colonial y Caribe— y en color natural o negro.",
+        imgLabel: "Techo de tejas cerámicas Fantini",
+        img: "/images/tejas/tejas-techo-general.jpg",
+        imgReposo: "/images/tejas/colonial-techo-chimenea.jpg",
         href: "/productos/tejas",
       },
     ] satisfies TileItem[],
@@ -143,31 +154,66 @@ export const home = {
 /* ----------------------------- NOSOTROS ----------------------------- */
 export const nosotros = {
   meta: {
-    title: "Nuestra historia — Tejas Fantini",
+    title: "Nosotros: fábrica de cerámica desde 1955",
     description:
-      "Más de 70 años fabricando tejas cerámicas en Colonia Caroya, Córdoba. La historia de un oficio de familia.",
-  },
+      "Fábrica familiar en Colonia Caroya, Córdoba. Desde 1955 transformamos el barro en tejas, ladrillos y celosías cerámicas. Conocé la historia de Fantini.",
+    ogImage: "/og/nosotros.jpg",
+    ogAlt: "Cerros de arcilla roja bajo un cielo con nubes",
+  } satisfies PageMeta,
   hero: {
-    kicker: "Nosotros",
-    titulo: "Nuestra historia",
-    subcopy: `Más de ${TRAYECTORIA_ANIOS} años haciendo tejas cerámicas en Colonia Caroya.`,
-    /** Imagen de fondo del hero (foto real de teja colonial). */
-    img: "/images/teja-colonial-2.jpg",
+    kicker: "Nosotros · Desde 1955",
+    // Texto del cliente (2.ª corrección): la frase de apertura de la historia.
+    titulo: `Hace más de ${TRAYECTORIA_ANIOS} años que nuestro trabajo empieza en la tierra.`,
+    /** Foto de arcilla a sangre (vertical 4:5, se recorta según la pantalla). */
+    img: "/images/nosotros/arcilla.jpg",
   },
-  manifiesto: {
-    cita: "El oficio no se apura: el barro tiene sus tiempos y nosotros los respetamos.",
-    // Un solo texto "quiénes somos": la historia desde 1955 y la nueva etapa
-    // Materia y diseño (antes eran dos secciones).
+  historia: {
+    titulo: "Nuestra historia",
+    lead: "Somos una fábrica familiar ubicada en Colonia Caroya, Córdoba. Desde 1955 trabajamos el barro, transformándolo a través del fuego en piezas de cerámica pensadas para perdurar en el tiempo.",
     parrafos: [
-      "Somos una fábrica de familia en Colonia Caroya. Desde 1955 —hace más de setenta años— trabajamos el barro con el mismo oficio: moldear y cocer piezas de cerámica que aguanten el tiempo y le den carácter a cada techo.",
-      "Con los años sumamos oficio, máquinas y una línea hermana de ladrillos cerámicos. Hoy abrimos una nueva etapa, Materia y diseño: la materia sigue siendo el punto de partida, pero no alcanza con que una pieza sea resistente — también tiene que aportarle carácter a un proyecto.",
-      "Por eso trabajamos cada vez más cerca de estudios de arquitectura y diseñadores de interiores, y sumamos las celosías: el mismo barro cocido, llevado a los espacios que habitamos.",
+      "Fundada por Juan Fernando Fantini, nuestra historia se construyó de generación en generación. En 1977 se incorporó su hijo Hugo y, diez años más tarde, Ariel, dando continuidad a un legado familiar basado en el oficio, la calidad y el compromiso con lo que hacemos.",
+      "Con el paso de los años, incorporamos nuevas tecnologías, ampliamos nuestra producción y sumamos una línea de ladrillos cerámicos. Pero el origen sigue siendo el mismo: la tierra, la materia y la transformación.",
     ],
     /** Foto histórica real de la familia Fantini (vertical). */
     img: "/images/nosotros-historica.webp",
     imgLabel: "Foto histórica en blanco y negro: la familia Fantini reunida al pie de la chimenea de ladrillo del horno",
     /** Epígrafe chico debajo de la historia. [PENDIENTE: confirmar año/lugar de la foto] */
     imgCaption: "Archivo familiar Fantini — Colonia Caroya",
+  },
+  /** Fotos de archivo de la planta (escaneos ~1100 px: no mostrarlas más anchas que ~800 px CSS c/u). */
+  archivo: {
+    kicker: "Archivo Fantini",
+    imagenes: [
+      {
+        src: "/images/nosotros/archivo-vagoneta.jpg",
+        width: 1104,
+        height: 824,
+        alt: "Foto de archivo a color: en la planta, un hombre empuja una vagoneta cargada sobre rieles mientras otros miran desde atrás",
+        caption: "La planta, archivo familiar",
+      },
+      {
+        src: "/images/nosotros/archivo-planta.jpg",
+        width: 1086,
+        height: 732,
+        alt: "Foto de archivo a color: maquinaria de la planta, con la cinta transportadora y la protección naranja de la polea",
+        caption: "Maquinaria de la planta, archivo familiar",
+      },
+    ],
+  },
+  nuevaMirada: {
+    titulo: "Una nueva mirada sobre la materia",
+    /** Bajada en tres tiempos: cada oración entra animada en su propia línea. */
+    lead: ["Hoy volvemos a mirar lo que hacemos.", "A transformar.", "A crear con otra visión."],
+    /** Fondo: render de un paño de celosía Art Deco con luz cenital (bajo un velo oscuro). */
+    img: "/images/renders/art-deco-4.jpg",
+    // "Fantini. Materia y Diseño" va en cursiva (se marca en la página).
+    parrafos: [
+      "La materia sigue siendo nuestro punto de partida, pero descubrimos nuevas posibilidades en ella. Una forma, una textura, un patrón, un espacio.",
+      "Así nace Fantini. Materia y Diseño, una nueva etapa que amplía nuestra mirada sobre la cerámica y su relación con la arquitectura y los espacios que habitamos.",
+      "A nuestra trayectoria en la producción de tejas y ladrillos se suma ahora el desarrollo de celosías cerámicas, llevando el mismo conocimiento de la materia hacia nuevas formas de expresión y diseño.",
+      "Porque creemos que la materia no solo construye, también puede transformar la manera en que habitamos y percibimos los espacios.",
+    ],
+    firma: "Fantini. Materia y Diseño. Desde 1955.",
   },
   hitos: {
     titulo: "Hitos",
@@ -182,10 +228,12 @@ export const nosotros = {
 /* -------------------------- PRODUCTOS (HUB) ------------------------- */
 export const productosHub = {
   meta: {
-    title: "Galería virtual — Celosías y Tejas | Tejas Fantini",
+    title: "Productos: celosías y tejas cerámicas",
     description:
-      "Un espacio de inspiración con cada modelo de celosía cerámica aplicado en interiores, exteriores y fachadas, y nuestras tejas de fabricación propia.",
-  },
+      "Galería virtual de celosías cerámicas aplicadas en interiores, exteriores y fachadas, y tejas Colonial y Caribe de fabricación propia en Córdoba.",
+    ogImage: "/og/productos.jpg",
+    ogAlt: "Living con un muro divisor de celosía cerámica Art Deco",
+  } satisfies PageMeta,
   hero: {
     kicker: "Productos",
     titulo: "Galería virtual",
@@ -202,81 +250,135 @@ export const productosHub = {
   tejas: {
     nombre: "Tejas",
     descripcion:
-      "Tejas cerámicas de fabricación propia, modelos Colonial y Caribe. La línea de siempre, con la calidad de siempre.",
-    imgLabel: "Techo terminado con tejas coloniales Fantini",
-    // Imagen de referencia (banco de imágenes) — reemplazar por foto real de producto.
-    img: "/images/teja-techo.png",
+      "Tejas cerámicas de fabricación propia, en dos modelos —Colonial y Caribe— y en color natural o negro.",
+    imgLabel: "Techo de tejas cerámicas Fantini con las sierras de fondo",
+    img: "/images/tejas/tejas-techo-general.jpg",
     href: "/productos/tejas",
     cta: "Ver tejas",
   },
 };
 
 /* ------------------------------- TEJAS ------------------------------ */
+/** Modelo de teja (página /productos/tejas/[modelo]). */
+export interface ModeloTeja {
+  slug: string;
+  nombre: string;
+  href: string;
+  descripcion: string;
+  /** Dato corto para la tarjeta del modelo (medidas · rendimiento). */
+  resumen: string;
+  /** Meta description de su página (120–155 caracteres). */
+  metaDescripcion: string;
+  /** Foto de producto de la pieza, sobre fondo --color-pieza (#0C0908). */
+  img: string;
+  imgLabel: string;
+  /** Texto de "Sobre el modelo". */
+  parrafos: string[];
+  /** Fotos de techos con el modelo; la primera es el hero de la página. */
+  fotos: ImageItem[];
+  ficha: FichaItem[];
+  /** Manual en PDF propio del modelo (si existe). */
+  manualPdf?: string;
+}
+
+const modelosTeja: ModeloTeja[] = [
+  {
+    slug: "colonial",
+    nombre: "Colonial",
+    href: "/productos/tejas/colonial",
+    descripcion: "La teja curva de siempre: canal y cobija que se alternan para un techo de líneas suaves.",
+    resumen: "20 × 44 cm · 25 piezas por m² · natural o negra",
+    metaDescripcion:
+      "Teja cerámica Colonial de fabricación propia en Córdoba: 20 × 44 cm, 25 piezas por m², en color natural o negro. Ficha técnica y colocación.",
+    img: "/images/tejas/colonial-pieza.webp",
+    imgLabel: "Teja cerámica Colonial Fantini, vista de producto sobre fondo negro",
+    parrafos: [
+      "La teja colonial, también llamada muslera o lomada, es la pieza curva que se coloca alternando canal y cobija. El resultado es un techo de líneas suaves y sombras profundas, en el color natural del barro cocido o en negro.",
+      "Se coloca sobre estructura de madera o sobre losa. En el manual de colocación está el armado de cada sistema, capa por capa.",
+    ],
+    fotos: [
+      { src: "/images/tejas/colonial-techo-chimenea.jpg", alt: "Techo de tejas coloniales Fantini con chimenea de ladrillo" },
+      { src: "/images/tejas/colonial-techo-cumbrera.jpg", alt: "Cumbrera de un techo de tejas coloniales contra el cielo despejado" },
+    ],
+    ficha: [
+      { campo: "Material", valor: "Cerámico de barro cocido" },
+      { campo: "Medidas de la pieza", valor: "20 × 44 cm" },
+      { campo: "Peso por pieza", valor: "1,8 kg" },
+      { campo: "Piezas por m²", valor: "25" },
+      { campo: "Peso por m²", valor: "45 kg" },
+      { campo: "Largo útil", valor: "36 cm" },
+      // El catálogo dice "35 % (ángulo 10°)": 35 % son ~19°. Confirmar con el cliente.
+      { campo: "Pendiente mínima de techo", valor: "[PENDIENTE: 35 % o 10°]" },
+      { campo: "Colores", valor: "Natural del barro cocido o negro" },
+    ],
+  },
+  {
+    slug: "caribe",
+    nombre: "Caribe",
+    href: "/productos/tejas/caribe",
+    descripcion:
+      "Una pieza que une la curva de la teja colonial con un ala que se solapa con la siguiente: menos piezas por m² y un techo de líneas regulares.",
+    resumen: "27 × 45 cm · 10 piezas por m² · natural o negra",
+    metaDescripcion:
+      "Teja cerámica Caribe de fabricación propia en Córdoba: 27 × 45 cm, 10 piezas por m², natural o negra. Ficha técnica y manual de instalación en PDF.",
+    img: "/images/tejas/caribe-pieza.webp",
+    imgLabel: "Teja cerámica Caribe Fantini, vista de producto sobre fondo negro",
+    // Textos del manual de instalación de la Teja Caribe (PDF del cliente).
+    parrafos: [
+      "La Teja Caribe es un revestimiento para techos de casas, conjuntos residenciales y quinchos, entre otros. Brinda protección y una estética tradicional que realza el carácter de la construcción. Está disponible en el color natural del barro cocido y en negro.",
+      "Se coloca de derecha a izquierda y de abajo hacia arriba, sobre costaneras cada 370 a 380 mm y con una pendiente mínima del 30 %. Se fija con alambre galvanizado, clavo o tornillo, y la cumbrera se resuelve con teja colonial.",
+    ],
+    fotos: [{ src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" }],
+    ficha: [
+      { campo: "Material", valor: "Cerámico de barro cocido" },
+      { campo: "Medidas nominales", valor: "27 × 45 cm" },
+      { campo: "Peso por pieza", valor: "3 kg aprox." },
+      { campo: "Piezas por m² colocado", valor: "10" },
+      { campo: "Peso por m² colocado", valor: "30 kg" },
+      { campo: "Colores", valor: "Natural del barro cocido o negro" },
+      { campo: "Pendiente mínima", valor: "30 %" },
+      { campo: "Fijación", valor: "Alambre galvanizado calibre 16, clavo de 1,5\"–2\" o tornillo" },
+      { campo: "Unidades por pallet", valor: "400" },
+    ],
+    manualPdf: "/descargas/manual-instalacion-teja-caribe-fantini.pdf",
+  },
+];
+
 export const tejas = {
   meta: {
-    title: "Tejas cerámicas — Colonial y Caribe | Tejas Fantini",
+    title: "Tejas cerámicas Colonial y Caribe",
     description:
-      "Tejas de cerámica de fabricación propia en Colonia Caroya, modelos Colonial y Caribe. Resistentes, estéticas y pensadas para durar. Pedí tu presupuesto.",
-  },
+      "Tejas cerámicas de fabricación propia en Córdoba: modelos Colonial y Caribe, en color natural o negro. Medidas, piezas por m² y fichas técnicas.",
+    ogImage: "/og/tejas.jpg",
+    ogAlt: "Techo de tejas cerámicas Fantini con las sierras de fondo",
+  } satisfies PageMeta,
   hero: {
-    kicker: "Línea tradicional",
+    kicker: "Productos",
     titulo: "Tejas",
-    subcopy:
-      "La teja de siempre, hecha como corresponde. Cerámico de barro cocido para techos que duran generaciones.",
+    subcopy: "Tejas cerámicas de fabricación propia, en dos modelos —Colonial y Caribe— y en color natural o negro.",
     disponibilidad: "Fabricación propia · consultá plazos y cantidades",
     cta: ctaPresupuesto,
-    imgLabel: "Foto: primer plano de teja cerámica Fantini",
-    // Fotos reales de techos de teja colonial — mismo criterio de galería que
-    // Celosías (contexto + detalle + textura + materia prima), con las 5
-    // fotos reales disponibles del banco de imágenes.
+    // Solo fotos de buena resolución (2.ª corrección del cliente).
     imagenes: [
-      { src: "/images/teja-colonial-2.jpg", alt: "Techo de tejas coloniales con chimenea de ladrillo" },
-      { src: "/images/teja-colonial-1.jpg", alt: "Techo de tejas coloniales cerámicas contra un cielo despejado" },
-      { src: "/images/tejas-reposo.png", alt: "Techo terminado con tejas coloniales Fantini" },
-      { src: "/images/teja-techo.png", alt: "Detalle de la textura de las tejas coloniales cerámicas" },
-      { src: "/images/tejas-referencia.jpg", alt: "Pila de tejas coloniales recién cocidas" },
-    ],
+      { src: "/images/tejas/tejas-techo-general.jpg", alt: "Techo de tejas cerámicas Fantini con las sierras de fondo" },
+      { src: "/images/tejas/colonial-techo-chimenea.jpg", alt: "Techo de tejas coloniales Fantini con chimenea de ladrillo" },
+      { src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" },
+      { src: "/images/tejas/colonial-techo-cumbrera.jpg", alt: "Cumbrera de un techo de tejas coloniales contra el cielo despejado" },
+    ] satisfies ImageItem[],
+  },
+  modelos: {
+    titulo: "Modelos",
+    subcopy: "Dos modelos de teja cerámica, con el mismo barro y la misma cocción. Los dos están disponibles en color natural y en negro.",
+    items: modelosTeja,
   },
   descripcion: {
     titulo: "Las tejas de Fantini",
     parrafos: [
       "Nuestras tejas se fabrican con barro de la zona, moldeado y cocido en nuestra planta de Colonia Caroya. El resultado es una pieza resistente, estable y con esa estética cálida que solo da el cerámico.",
-      "Hoy elegir teja es una decisión estética que sigue siendo tan funcional como siempre: la cobertura de la arquitectura de siempre, con el carácter del barro cocido.",
-      "[PENDIENTE: completar con datos reales de proceso, medidas y rendimiento por m².]",
+      "Elegir teja es una decisión estética que sigue siendo tan funcional como siempre: la cobertura de la arquitectura de siempre, con el carácter del barro cocido.",
     ],
-    /** Imagen de referencia (banco de imágenes) — reemplazar por foto real de planta. */
-    img: "/images/tejas-referencia.jpg",
-    imgLabel: "Foto: pila de tejas cerámicas recién cocidas",
-  },
-  // Modelos de teja (tarjetas). Caribe todavía sin foto ni ficha: la tarjeta
-  // muestra un panel de marca hasta que llegue la foto (agregar `img`).
-  modelos: {
-    titulo: "Modelos",
-    subcopy: "Dos modelos de teja cerámica, con el mismo barro y la misma cocción.",
-    items: [
-      {
-        nombre: "Colonial",
-        descripcion: "La teja curva de siempre, también llamada muslera o lomada: canal y cobija que se alternan para un techo de líneas suaves.",
-        img: "/images/tejas-referencia.jpg",
-        imgLabel: "Pila de tejas coloniales recién cocidas",
-      },
-      {
-        nombre: "Caribe",
-        descripcion: "El nuevo modelo de la línea de tejas Fantini. Consultanos medidas, colores y disponibilidad.",
-        etiqueta: "Nuevo",
-        imgLabel: "Teja cerámica modelo Caribe",
-      },
-    ] as { nombre: string; descripcion: string; img?: string; imgLabel: string; etiqueta?: string }[],
-  },
-  comoSeFabrica: {
-    titulo: "Cómo se fabrica",
-    pasos: [
-      { titulo: "Barro de la zona", texto: "Materia prima natural, seleccionada y preparada en planta." },
-      { titulo: "Moldeado", texto: "Cada pieza toma forma en el molde de su modelo." },
-      { titulo: "Cocción", texto: "Horneado que le da dureza, color y resistencia al tiempo." },
-    ],
-    img: "/images/teja-techo.png",
-    imgLabel: "Detalle de la textura de las tejas cerámicas recién cocidas",
+    img: "/images/tejas/colonial-techo-cumbrera.jpg",
+    imgLabel: "Cumbrera de un techo de tejas coloniales contra el cielo despejado",
   },
   caracteristicas: {
     titulo: "Ventajas del cerámico",
@@ -299,7 +401,7 @@ export const tejas = {
       {
         titulo: "Estética que dura",
         descripcion:
-          "El color de la arcilla cocida es parte de la pieza, no una pintura: no se descascara ni se decolora con el sol, y gana carácter con el tiempo.",
+          "El cerámico no necesita pintura: el color de la teja no se descascara con el sol ni con la lluvia, y el techo gana carácter con el tiempo.",
       },
       {
         titulo: "Bajo mantenimiento",
@@ -312,47 +414,38 @@ export const tejas = {
       },
     ] satisfies ValueItem[],
   },
-  ficha: {
-    titulo: "Ficha técnica · Teja Colonial",
-    pendiente: "[PENDIENTE: pendiente mínima y variantes de color]",
-    items: [
-      { campo: "Material", valor: "Cerámico de barro cocido" },
-      { campo: "Modelo", valor: "Colonial" },
-      { campo: "Medidas de la pieza", valor: "20 × 44 cm" },
-      { campo: "Peso por pieza", valor: "1,8 kg" },
-      { campo: "Piezas por m²", valor: "25" },
-      { campo: "Peso por m²", valor: "45 kg" },
-      { campo: "Largo útil", valor: "36 cm" },
-      // El catálogo dice "35 % (ángulo 10°)": 35 % son ~19°. Confirmar con el cliente.
-      { campo: "Pendiente mínima de techo", valor: "[PENDIENTE: 35 % o 10°]" },
-      { campo: "Color", valor: "Natural del barro cocido [PENDIENTE: confirmar variantes]" },
-    ] satisfies FichaItem[],
-  },
   galeria: {
     titulo: "Galería",
-    // [PENDIENTE: renders / fotos de obras con tejas Fantini]
     imagenes: [
-      { src: "/images/teja-colonial-1.jpg", alt: "Techo de tejas coloniales cerámicas contra un cielo despejado" },
-      { src: "/images/teja-colonial-2.jpg", alt: "Techo de tejas coloniales con chimenea de ladrillo" },
-      { src: "/images/tejas-reposo.png", alt: "Techo terminado con tejas coloniales Fantini" },
+      { src: "/images/tejas/tejas-techo-general.jpg", alt: "Techo de tejas cerámicas Fantini con las sierras de fondo" },
+      { src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" },
+      { src: "/images/tejas/colonial-techo-chimenea.jpg", alt: "Techo de tejas coloniales Fantini con chimenea de ladrillo" },
+      { src: "/images/tejas/colonial-techo-cumbrera.jpg", alt: "Cumbrera de un techo de tejas coloniales contra el cielo despejado" },
     ] satisfies ImageItem[],
   },
   cta: { titulo: "¿Cuántas tejas necesitás?", subcopy: "Contanos tu proyecto y te pasamos un presupuesto.", cta: ctaPresupuesto },
 };
 
+/** Modelo de teja por slug (páginas /productos/tejas/[modelo]). */
+export function getModeloTeja(slug: string): ModeloTeja | undefined {
+  return modelosTeja.find((m) => m.slug === slug);
+}
+
 /* ------------------------------ CELOSÍAS ---------------------------- */
 export const celosias = {
   meta: {
-    title: "Celosías cerámicas — dividí ambientes sin obra | Tejas Fantini",
+    title: "Celosías cerámicas: divisores y fachadas",
     description:
-      "Celosías de cerámica de fabricación propia para dividir ambientes sin cerrarlos: dejan pasar la luz y el aire, con la textura del barro cocido. Conocé los cinco modelos.",
-  },
+      "Celosías de cerámica de fabricación propia: Quadrado, Art Deco, Prisma, Trama y Lua. Divisores, fachadas y barandas que dejan pasar la luz y el aire.",
+    ogImage: "/og/celosias.jpg",
+    ogAlt: "Comedor con balcón de celosía cerámica Lua al atardecer",
+  } satisfies PageMeta,
   hero: {
     kicker: "Celosías",
     titulo: "Celosías.",
     subcopy: "Dividen el espacio sin cerrarlo: dejan pasar la luz, el aire y el diseño.",
     cta: ctaPresupuesto,
-    imgLabel: "Foto grande: celosía cerámica como divisor de ambiente",
+    imgLabel: "Celosía cerámica como divisor de ambiente",
     // Un render de cada modelo.
     imagenes: [
       { src: "/images/renders/lua-1.jpg", alt: "Comedor con balcón de celosía Lua al atardecer", posMobile: "6% 50%" },
@@ -403,7 +496,7 @@ export const celosias = {
         descripcion: "El cuadrado, la forma más honesta de la arquitectura.",
         imgReposo: "/brand/celosias/celosia-quadrado-hueso.svg",
         img: "/images/celosias/fantini-celosia-quadrado.webp",
-        imgLabel: "Foto de la celosía modelo Quadrado",
+        imgLabel: "Pieza de celosía cerámica Quadrado",
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "El cuadrado, la forma más honesta de la arquitectura. Sin ornamento, sin gesto de más: módulo, ritmo y proporción. La base de la que parte toda grilla.",
         espacio: "QUADRADO nos invita a explorar nuevas formas de dividir y conectar los espacios, entendiendo que la privacidad también puede construirse a través de la luz. Su geometría simple y repetitiva genera un límite permeable que permite conservar la intimidad sin perder la continuidad visual ni la relación entre los ambientes. Nos interesa cómo su trama deja entrever lo que sucede del otro lado, permitiendo que la luz natural atraviese el material y dibuje sombras que acompañan la espacialidad.",
@@ -432,7 +525,7 @@ export const celosias = {
         descripcion: "Un sol que irradia desde el centro, encerrado en geometría pura.",
         imgReposo: "/brand/celosias/celosia-art-deco-hueso.svg",
         img: "/images/celosias/fantini-celosia-art-deco.webp",
-        imgLabel: "Foto de la celosía modelo Art Deco",
+        imgLabel: "Pieza de celosía cerámica Art Deco",
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Un sol que irradia desde el centro, encerrado en geometría pura. Es el gesto más reconocible del Art Deco, el estilo que marcó la arquitectura y el diseño de los años 1920 y 1930.",
         espacio: "Pensamos la celosía ART DECO como una forma de conectar los espacios, manteniendo cierta independencia entre ellos. En este caso, acompaña la transición entre el hall de ingreso y el living, dejando pasar la luz y permitiendo descubrir lo que sucede del otro lado. Su geometría y la calidez del material le dan personalidad al ambiente, recuperando algo de la esencia de una época y llevándola a una forma más actual de habitar.",
@@ -458,7 +551,7 @@ export const celosias = {
         descripcion: "Triángulos que se alternan, como las caras de un prisma.",
         imgReposo: "/brand/celosias/celosia-prisma-hueso.svg",
         img: "/images/celosias/fantini-celosia-prisma.webp",
-        imgLabel: "Foto de la celosía modelo Prisma",
+        imgLabel: "Pieza de celosía cerámica Prisma",
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Triángulos que se alternan, como las caras de un prisma. Una forma pura que, igual que el cristal, transforma la luz que la atraviesa.",
         espacio: "PRISMA nos invita a pensar la arquitectura desde la experiencia de habitar, desde las sensaciones que puede despertar un material en relación con su entorno. En medio del movimiento de la ciudad, su trama construye una nueva manera de mirar hacia afuera, dejando que la luz atraviese los espacios, dibuje sombras y transforme las atmósferas a lo largo del día. Su ritmo y su color aportan calidez al paisaje urbano, mientras su geometría resuelve la fachada integrando protección solar, baranda e identidad arquitectónica en un mismo gesto. Una envolvente que nos permite explorar cómo un mismo elemento puede transformar nuestra forma de percibir, sentir y vivir la ciudad.",
@@ -485,7 +578,7 @@ export const celosias = {
         descripcion: "Una trama orgánica de líneas libres, inspirada en los patrones de la naturaleza.",
         imgReposo: "/brand/celosias/celosia-trama-hueso.svg",
         img: "/images/celosias/fantini-celosia-trama.webp",
-        imgLabel: "Foto de la celosía modelo Trama",
+        imgLabel: "Pieza de celosía cerámica Trama",
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Inspirada en los patrones de la naturaleza: una trama orgánica de líneas libres que se encuentran como ramas, grietas o nervaduras, formando una pieza única.",
         espacio: "En este espacio, la celosía se convierte en parte del diseño de la barra, acompañando sus curvas y aportando una textura que le da identidad al lugar. Su geometría orgánica, inspirada en las formas de la naturaleza, genera un juego de luces y profundidades que cambia según desde dónde se la mire. Nos interesa cómo un material puede adaptarse a distintas superficies y dialogar con otros elementos, como la madera, el bronce y la iluminación, construyendo una atmósfera con personalidad propia.",
@@ -512,7 +605,7 @@ export const celosias = {
         descripcion: "Las fases de la luna, de la creciente a la llena, en una sola pieza.",
         imgReposo: "/brand/celosias/celosia-lua-hueso.svg",
         img: "/images/celosias/fantini-celosia-lua.webp",
-        imgLabel: "Foto de la celosía modelo Lua",
+        imgLabel: "Pieza de celosía cerámica Lua",
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Las fases de la luna, de la creciente a la llena, en una sola pieza. Un ciclo completo hecho geometría, heredero de los cobogós que el modernismo brasileño convirtió en arquitectura.",
         espacio: "LUA nos invita a pensar el dormitorio desde las sensaciones que despierta la luz natural. Su geometría, inspirada en las fases de la luna, permite que el sol atraviese el espacio dibujando formas que se proyectan sobre las paredes, el piso y los objetos cotidianos. Nos interesa cómo esa luz va transformando la atmósfera a lo largo del día, haciendo visible el paso del tiempo y generando distintas maneras de percibir un mismo lugar. LUA se convierte así en parte de la experiencia de habitar, aportando intimidad, calidez y una relación más sensible con la luz y sus movimientos.",
@@ -618,14 +711,18 @@ export function getModelo(slug: string): ModeloCelosia | undefined {
 /* ------------------------------ CONTACTO ---------------------------- */
 export const contacto = {
   meta: {
-    title: "Contacto — Pedí tu presupuesto | Tejas Fantini",
+    title: "Contacto y presupuesto",
     description:
-      "Pedí presupuesto o asesoramiento sobre tejas y celosías cerámicas. Fábrica en Colonia Caroya, Córdoba.",
-  },
+      "Pedí presupuesto o asesoramiento sobre tejas y celosías cerámicas. Escribinos por WhatsApp o visitá la fábrica en Calle 39 N° 1500, Colonia Caroya.",
+    ogImage: "/og/contacto.jpg",
+    ogAlt: "Living con un muro divisor de celosía cerámica Art Deco",
+  } satisfies PageMeta,
   hero: {
     kicker: "Contacto",
     titulo: "Pedí tu presupuesto o asesoramiento",
     subcopy: "Completá el formulario o escribinos por WhatsApp. Te respondemos a la brevedad.",
+    /** Fondo del hero: render de living con muro de celosía Art Deco. */
+    img: "/images/renders/art-deco-1.jpg",
   },
   form: {
     // Estados en la voz del sitio, sin disculpas genéricas.
@@ -635,7 +732,7 @@ export const contacto = {
   },
   datos: {
     titulo: "Datos directos",
-    pendiente: "[PENDIENTE: confirmar teléfono, WhatsApp, horarios y email reales]",
+    pendiente: "[PENDIENTE: confirmar horarios de atención]",
   },
   mapa: {
     titulo: "Cómo llegar",
@@ -655,20 +752,52 @@ export interface SistemaColocacion {
 
 export const manual = {
   meta: {
-    title: "Manual de colocación — Tejas y celosías | Tejas Fantini",
+    title: "Manual de colocación de tejas y celosías",
     description:
-      "Cómo se colocan las tejas cerámicas sobre madera y sobre losa, y una guía general para instalar celosías cerámicas. Fabricación propia en Colonia Caroya.",
-  },
+      "Cómo instalar tejas Colonial y Caribe y colocar celosías cerámicas: pendientes, fijaciones, refuerzos y juntas. Descargá los manuales técnicos en PDF.",
+    ogImage: "/og/manual.jpg",
+    ogAlt: "Baño con ventana de celosía cerámica Quadrado",
+  } satisfies PageMeta,
   hero: {
     kicker: "Productos",
     titulo: "Manual de colocación",
     subcopy:
-      "Cómo se colocan nuestras tejas y celosías. Una guía para tu obra; ante cualquier duda, te asesoramos.",
+      "Lo esencial para instalar nuestras tejas y celosías cerámicas, y los manuales técnicos completos para descargar. Ante cualquier duda, te asesoramos.",
   },
+  /** Manuales completos en PDF (public/descargas). Actualizar peso/páginas si cambia el archivo. */
+  descargas: [
+    {
+      id: "tejas",
+      titulo: "Manual de instalación · Teja Caribe",
+      descripcion: "Costaneras, pendiente, orden de colocación, cumbrera, remates laterales y ficha técnica.",
+      href: "/descargas/manual-instalacion-teja-caribe-fantini.pdf",
+      meta: "PDF · 10 páginas · 4,9 MB",
+    },
+    {
+      id: "celosias",
+      titulo: "Manual técnico de colocación · Celosías",
+      descripcion: "Para arquitectos y constructores: sistemas, límites de proyecto, armadura, detalles y cómputo de materiales.",
+      href: "/descargas/manual-colocacion-celosias-fantini.pdf",
+      meta: "PDF · 15 páginas · 1,5 MB",
+    },
+  ],
   tejas: {
     kicker: "Tejas",
-    titulo: "Instrucciones de colocación",
+    titulo: "Cómo se instalan las tejas",
     intro: "Elegí el tipo de techo para ver cómo se arma, capa por capa.",
+    /** Resumen del manual oficial de la Teja Caribe (PDF del cliente, nov. 2026). */
+    caribe: {
+      titulo: "Teja Caribe: lo esencial",
+      puntos: [
+        { campo: "Pendiente mínima", valor: "30 %" },
+        { campo: "Fijación", valor: "Alambre galvanizado calibre 16, clavo de 1,5\"–2\" o tornillo" },
+        { campo: "Costaneras", valor: "Cada 370–380 mm; la primera, 20 mm más alta que las siguientes" },
+        { campo: "Alero", valor: "Mínimo 50 mm" },
+        { campo: "Orden de colocación", valor: "De derecha a izquierda y de abajo hacia arriba" },
+        { campo: "Cumbrera", valor: "Teja colonial con traslape de 5 a 10 cm, sobre mortero o fijada al rastrel" },
+        { campo: "Rendimiento", valor: "10 tejas por m² · 30 kg/m² (pieza de 27 × 45 cm, 3 kg)" },
+      ] satisfies FichaItem[],
+    },
     // Esquemas y capas del sitio anterior de Tejas Fantini (material del cliente).
     sistemas: [
       {
@@ -697,45 +826,44 @@ export const manual = {
   },
   celosias: {
     kicker: "Celosías",
-    titulo: "Cómo se instala una celosía",
+    titulo: "Cómo se colocan las celosías",
     intro:
-      "Las celosías se levantan pieza por pieza, como un muro calado. Estos son los pasos generales para un paño interior o exterior.",
-    // GUÍA GENERAL PROVISORIA: buenas prácticas habituales para muros calados de
-    // cerámica. Reemplazar por las instrucciones oficiales de Fantini cuando
-    // las mande el cliente (Fran las está pidiendo).
+      "La celosía es un cerramiento calado, no una estructura: cada paño va dentro de un marco y se levanta hilada por hilada con Fantini Pegamento. Estas son las claves del manual técnico.",
+    // Resumen del manual técnico oficial de celosías (PDF del cliente, v1.0
+    // nov. 2026). Reemplaza la guía general provisoria que había antes.
     pasos: [
       {
-        titulo: "Planificá el paño",
+        titulo: "Siempre dentro de un marco",
         texto:
-          "Definí dónde va, su tamaño y si es interior o exterior. La celosía es un cerramiento: no soporta cargas de la estructura. En paños grandes, preveé columnas, vigas o un marco donde anclarla.",
+          "Columnas, vigas, losas o perfiles toman el viento, el sismo y el empuje. La celosía nunca recibe cargas de losas, vigas ni dinteles.",
       },
       {
-        titulo: "Base firme y replanteo",
+        titulo: "Primera hilada a nivel",
         texto:
-          "Arrancá sobre una base firme, limpia y nivelada (contrapiso, viga o solera). Marcá los ejes y tendé hilos para guiar la primera hilada.",
+          "Sobre un zócalo con barrera hidrófuga, la primera hilada se asienta en mortero nivelado. Antes, presentá una hilada en seco para ajustar el módulo.",
       },
       {
-        titulo: "Asentá las piezas",
+        titulo: "Pegamento, piezas secas",
         texto:
-          "Humedecé las piezas antes de colocarlas y asentalas con mortero de asiento o adhesivo cementicio, con juntas parejas de alrededor de 1 cm.",
+          "Las piezas no se mojan. Dos cordones de 10 mm sobre la cara de asiento y uno vertical de 6 a 8 mm, con juntas de 2 a 3 mm.",
       },
       {
-        titulo: "Plomo y nivel",
+        titulo: "Refuerzo con escalerilla",
         texto:
-          "Hilada por hilada, verificá con nivel y plomada que el paño quede derecho. Retirá el mortero que rebalsa antes de que fragüe.",
+          "Cada 2 a 4 hiladas según el uso, una cama de mortero con escalerilla de alambre anclada al marco. Es lo que le da resistencia al paño.",
       },
       {
-        titulo: "Refuerzo y anclaje",
+        titulo: "Juntas de movimiento",
         texto:
-          "En paños altos o anchos, colocá armadura en las juntas horizontales cada algunas hiladas y anclala a la estructura lateral. El refuerzo lo define el profesional a cargo de la obra.",
+          "Dejá 10 a 15 mm a los lados y 15 a 20 mm arriba, con relleno compresible y sellador. Nunca calces el paño contra la viga con mortero rígido.",
       },
       {
-        titulo: "Terminación",
+        titulo: "Jornada y curado",
         texto:
-          "Tomá las juntas y limpiá la superficie con cepillo suave y agua. En exteriores podés aplicar un hidrorrepelente transparente que no cambie el color del cerámico.",
+          "Máximo 1,20 m de altura por jornada, protegido de la lluvia. El pegamento cura por completo a las 72 h: hasta entonces, no cargues ni golpees el paño.",
       },
     ],
-    nota: "Guía general de referencia: cada obra es distinta. Para tu proyecto, consultanos o consultá con el profesional a cargo.",
+    nota: "Barandas, parapetos y fachadas en altura requieren el cálculo de un profesional habilitado. En el manual técnico encontrás los límites de proyecto, la armadura, los detalles constructivos y el cómputo de materiales.",
     img: "/images/renders/quadrado-3.jpg",
     imgLabel: "Baño integrado con ventana de celosía Quadrado",
   },
