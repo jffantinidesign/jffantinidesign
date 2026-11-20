@@ -38,6 +38,7 @@ export const CONTACT = {
   instagram: "https://instagram.com/tejasfantini",
   instagramHandle: "@tejasfantini",
   instagramLadrillos: "https://instagram.com/fantiniladrillosceramicos",
+  facebook: "https://www.facebook.com/p/Fantini-Tejas-Coloniales-61555711080661/",
 } as const;
 
 export const WHATSAPP_LINK = `https://wa.me/${CONTACT.whatsappNumber}`;

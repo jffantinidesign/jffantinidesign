@@ -57,7 +57,7 @@ export function localBusinessData(): Record<string, unknown> {
       availableLanguage: "es",
     },
     knowsAbout: ["Tejas cerámicas", "Celosías cerámicas", "Ladrillos cerámicos"],
-    sameAs: [CONTACT.instagram, CONTACT.instagramLadrillos],
+    sameAs: [CONTACT.instagram, CONTACT.facebook, CONTACT.instagramLadrillos],
     // [PENDIENTE: geo (lat/long) y openingHours cuando se confirmen los horarios].
   };
 

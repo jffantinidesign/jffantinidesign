@@ -84,6 +84,11 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-bg">
+                Facebook Fantini Tejas Coloniales
+              </a>
+            </li>
+            <li>
               <a href={CONTACT.instagramLadrillos} target="_blank" rel="noopener noreferrer" className="hover:text-bg">
                 Fantini Ladrillos Cerámicos
               </a>

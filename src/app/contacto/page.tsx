@@ -91,6 +91,17 @@ export default function ContactoPage() {
                 </a>
               </li>
               <li>
+                <span className="block font-semibold">Redes</span>
+                <span className="flex flex-wrap gap-x-4 gap-y-1">
+                  <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-accent">
+                    Instagram
+                  </a>
+                  <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-accent">
+                    Facebook
+                  </a>
+                </span>
+              </li>
+              <li>
                 <span className="block font-semibold">Horarios</span>
                 <span className="text-text-muted">{sinPendiente(CONTACT.horarios)}</span>
               </li>
