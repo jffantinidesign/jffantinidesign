@@ -56,8 +56,15 @@ export default function NosotrosPage() {
       />
 
       {/* Hero — la arcilla a sangre: "nuestro trabajo empieza en la tierra".
-          Texto anclado abajo a la izquierda (regla 80/20 del manual). */}
-      <Section background="dark" full className="relative isolate flex min-h-[82svh] items-end overflow-hidden !py-0">
+          Texto anclado abajo a la izquierda (regla 80/20 del manual).
+          En celu (vertical) ocupa casi toda la pantalla y la foto entra entera
+          a lo alto; en PC la foto es vertical y la pantalla apaisada, así que
+          la franja es más baja y se centra en el valle con el horizonte. */}
+      <Section
+        background="dark"
+        full
+        className="relative isolate flex min-h-[82svh] items-end overflow-hidden !py-0 lg:h-[58svh] lg:min-h-[420px] lg:max-h-[600px]"
+      >
         <Image
           src={hero.img}
           quality={IMG_QUALITY}
@@ -66,10 +73,10 @@ export default function NosotrosPage() {
           fill
           priority
           sizes="100vw"
-          className="-z-10 object-cover object-[50%_62%]"
+          className="-z-10 object-cover object-[50%_62%] lg:object-[50%_40%]"
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-dark/85 via-dark/35 to-dark/10" />
-        <div className="container-app pb-14 pt-40 sm:pb-20">
+        <div className="container-app pb-14 pt-40 sm:pb-20 lg:pb-16 lg:pt-28">
           <p className="font-mono text-sm font-semibold uppercase tracking-widest text-bg/85">{hero.kicker}</p>
           <h1 className="mt-5 max-w-3xl text-h1 text-bg">{hero.titulo}</h1>
         </div>
@@ -120,10 +127,10 @@ export default function NosotrosPage() {
         </div>
       </Section>
 
-      {/* Archivo — las dos fotos apaisadas, grandes y a la misma altura. Tope de
+      {/* Archivo — fotos apaisadas a la misma altura (si hay más de una). Tope de
           ancho para no estirar los escaneos más allá de su resolución. */}
       <Section background="dark" full aria-label={archivo.kicker}>
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6">
+        <div className={`mx-auto px-4 sm:px-6 ${archivo.imagenes.length > 1 ? "max-w-[1600px]" : "max-w-4xl"}`}>
           <Reveal>
             <p className="font-mono text-sm font-semibold uppercase tracking-widest text-surface">{archivo.kicker}</p>
           </Reveal>

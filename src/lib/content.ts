@@ -180,17 +180,11 @@ export const nosotros = {
     /** Epígrafe chico debajo de la historia. [PENDIENTE: confirmar año/lugar de la foto] */
     imgCaption: "Archivo familiar Fantini — Colonia Caroya",
   },
-  /** Fotos de archivo de la planta (escaneos ~1100 px: no mostrarlas más anchas que ~800 px CSS c/u). */
+  /** Fotos de archivo de la planta (escaneos ~1100 px: no mostrarlas más anchas que ~800 px CSS c/u).
+   *  La de la vagoneta con los bloques de arcilla pasó a ser el fondo de "Una nueva mirada". */
   archivo: {
     kicker: "Archivo Fantini",
     imagenes: [
-      {
-        src: "/images/nosotros/archivo-vagoneta.jpg",
-        width: 1104,
-        height: 824,
-        alt: "Foto de archivo a color: en la planta, un hombre empuja una vagoneta cargada sobre rieles mientras otros miran desde atrás",
-        caption: "La planta, archivo familiar",
-      },
       {
         src: "/images/nosotros/archivo-planta.jpg",
         width: 1086,
@@ -204,8 +198,9 @@ export const nosotros = {
     titulo: "Una nueva mirada sobre la materia",
     /** Bajada en tres tiempos: cada oración entra animada en su propia línea. */
     lead: ["Hoy volvemos a mirar lo que hacemos.", "A transformar.", "A crear con otra visión."],
-    /** Fondo: render de un paño de celosía Art Deco con luz cenital (bajo un velo oscuro). */
-    img: "/images/renders/art-deco-4.jpg",
+    /** Fondo: foto de archivo — la vagoneta cargada de bloques de arcilla en la planta (bajo un velo oscuro).
+     *  Escaneo de 1104 px: a sangre se ve algo blando, el velo lo disimula. Antes: "/images/renders/art-deco-4.jpg". */
+    img: "/images/nosotros/archivo-vagoneta.jpg",
     // "Fantini. Materia y Diseño" va en cursiva (se marca en la página).
     parrafos: [
       "La materia sigue siendo nuestro punto de partida, pero descubrimos nuevas posibilidades en ella. Una forma, una textura, un patrón, un espacio.",
