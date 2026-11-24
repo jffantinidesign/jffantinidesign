@@ -130,7 +130,7 @@ export const home = {
     items: [
       {
         titulo: "Wabi-sabi",
-        descripcion: "La belleza de lo natural e imperfecto: el barro cocido, sus texturas y el paso del tiempo como valor, no como defecto.",
+        descripcion: "La belleza de lo natural e imperfecto: la tierra cocida, sus texturas y el paso del tiempo como valor, no como defecto.",
       },
       {
         titulo: "Diseño lento",
@@ -156,7 +156,7 @@ export const nosotros = {
   meta: {
     title: "Nosotros: fábrica de cerámica desde 1955",
     description:
-      "Fábrica familiar en Colonia Caroya, Córdoba. Desde 1955 transformamos el barro en tejas, ladrillos y celosías cerámicas. Conocé la historia de Fantini.",
+      "Fábrica familiar en Colonia Caroya, Córdoba. Desde 1955 transformamos la tierra en tejas, ladrillos y celosías cerámicas. Conocé la historia de Fantini.",
     ogImage: "/og/nosotros.jpg",
     ogAlt: "Cerros de arcilla roja bajo un cielo con nubes",
   } satisfies PageMeta,
@@ -169,7 +169,7 @@ export const nosotros = {
   },
   historia: {
     titulo: "Nuestra historia",
-    lead: "Somos una fábrica familiar ubicada en Colonia Caroya, Córdoba. Desde 1955 trabajamos el barro, transformándolo a través del fuego en piezas de cerámica pensadas para perdurar en el tiempo.",
+    lead: "Somos una fábrica familiar ubicada en Colonia Caroya, Córdoba. Desde 1955 trabajamos la tierra, transformándola a través del fuego en piezas de cerámica pensadas para perdurar en el tiempo.",
     parrafos: [
       "Fundada por Juan Fernando Fantini, nuestra historia se construyó de generación en generación. En 1977 se incorporó su hijo Hugo y, diez años más tarde, Ariel, dando continuidad a un legado familiar basado en el oficio, la calidad y el compromiso con lo que hacemos.",
       "Con el paso de los años, incorporamos nuevas tecnologías, ampliamos nuestra producción y sumamos una línea de ladrillos cerámicos. Pero el origen sigue siendo el mismo: la tierra, la materia y la transformación.",
@@ -236,7 +236,7 @@ export const productosHub = {
   },
   celosiasBloque: {
     nombre: "Celosías",
-    descripcion: "Divisores de ambiente de cerámica: separan sin cerrar, con la calidez del barro cocido.",
+    descripcion: "Divisores de ambiente de cerámica: separan sin cerrar, con la calidez de la tierra cocida.",
     imgLabel: "Living con un muro divisor de celosía Art Deco de piso a techo",
     img: "/images/renders/art-deco-1.jpg",
     href: "/productos/celosias",
@@ -288,7 +288,7 @@ const modelosTeja: ModeloTeja[] = [
     img: "/images/tejas/colonial-pieza.webp",
     imgLabel: "Teja cerámica Colonial Fantini, vista de producto sobre fondo negro",
     parrafos: [
-      "La teja colonial, también llamada muslera o lomada, es la pieza curva que se coloca alternando canal y cobija. El resultado es un techo de líneas suaves y sombras profundas, en el color natural del barro cocido o en negro.",
+      "La teja colonial, también llamada muslera o lomada, es la pieza curva que se coloca alternando canal y cobija. El resultado es un techo de líneas suaves y sombras profundas, en el color natural de la tierra cocida o en negro.",
       "Se coloca sobre estructura de madera o sobre losa. En el manual de colocación está el armado de cada sistema, capa por capa.",
     ],
     fotos: [
@@ -296,7 +296,7 @@ const modelosTeja: ModeloTeja[] = [
       { src: "/images/tejas/colonial-techo-cumbrera.jpg", alt: "Cumbrera de un techo de tejas coloniales contra el cielo despejado" },
     ],
     ficha: [
-      { campo: "Material", valor: "Cerámico de barro cocido" },
+      { campo: "Material", valor: "Cerámico de tierra cocida" },
       { campo: "Medidas de la pieza", valor: "20 × 44 cm" },
       { campo: "Peso por pieza", valor: "1,8 kg" },
       { campo: "Piezas por m²", valor: "25" },
@@ -304,7 +304,7 @@ const modelosTeja: ModeloTeja[] = [
       { campo: "Largo útil", valor: "36 cm" },
       // El catálogo dice "35 % (ángulo 10°)": 35 % son ~19°. Confirmar con el cliente.
       { campo: "Pendiente mínima de techo", valor: "[PENDIENTE: 35 % o 10°]" },
-      { campo: "Colores", valor: "Natural del barro cocido o negro" },
+      { campo: "Colores", valor: "Natural de la tierra cocida o negro" },
     ],
   },
   {
@@ -320,17 +320,17 @@ const modelosTeja: ModeloTeja[] = [
     imgLabel: "Teja cerámica Caribe Fantini, vista de producto sobre fondo negro",
     // Textos del manual de instalación de la Teja Caribe (PDF del cliente).
     parrafos: [
-      "La Teja Caribe es un revestimiento para techos de casas, conjuntos residenciales y quinchos, entre otros. Brinda protección y una estética tradicional que realza el carácter de la construcción. Está disponible en el color natural del barro cocido y en negro.",
+      "La Teja Caribe es un revestimiento para techos de casas, conjuntos residenciales y quinchos, entre otros. Brinda protección y una estética tradicional que realza el carácter de la construcción. Está disponible en el color natural de la tierra cocida y en negro.",
       "Se coloca de derecha a izquierda y de abajo hacia arriba, sobre costaneras cada 370 a 380 mm y con una pendiente mínima del 30 %. Se fija con alambre galvanizado, clavo o tornillo, y la cumbrera se resuelve con teja colonial.",
     ],
     fotos: [{ src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" }],
     ficha: [
-      { campo: "Material", valor: "Cerámico de barro cocido" },
+      { campo: "Material", valor: "Cerámico de tierra cocida" },
       { campo: "Medidas nominales", valor: "27 × 45 cm" },
       { campo: "Peso por pieza", valor: "3 kg aprox." },
       { campo: "Piezas por m² colocado", valor: "10" },
       { campo: "Peso por m² colocado", valor: "30 kg" },
-      { campo: "Colores", valor: "Natural del barro cocido o negro" },
+      { campo: "Colores", valor: "Natural de la tierra cocida o negro" },
       { campo: "Pendiente mínima", valor: "30 %" },
       { campo: "Fijación", valor: "Alambre galvanizado calibre 16, clavo de 1,5\"–2\" o tornillo" },
       { campo: "Unidades por pallet", valor: "400" },
@@ -363,26 +363,26 @@ export const tejas = {
   },
   modelos: {
     titulo: "Modelos",
-    subcopy: "Dos modelos de teja cerámica, con el mismo barro y la misma cocción. Los dos están disponibles en color natural y en negro.",
+    subcopy: "Dos modelos de teja cerámica, con la misma tierra y la misma cocción. Los dos están disponibles en color natural y en negro.",
     items: modelosTeja,
   },
   descripcion: {
     titulo: "Las tejas de Fantini",
     parrafos: [
-      "Nuestras tejas se fabrican con barro de la zona, moldeado y cocido en nuestra planta de Colonia Caroya. El resultado es una pieza resistente, estable y con esa estética cálida que solo da el cerámico.",
-      "Elegir teja es una decisión estética que sigue siendo tan funcional como siempre: la cobertura de la arquitectura de siempre, con el carácter del barro cocido.",
+      "Nuestras tejas se fabrican con tierra de la zona, moldeada y cocida en nuestra planta de Colonia Caroya. El resultado es una pieza resistente, estable y con esa estética cálida que solo da el cerámico.",
+      "Elegir teja es una decisión estética que sigue siendo tan funcional como siempre: la cobertura de la arquitectura de siempre, con el carácter de la tierra cocida.",
     ],
     img: "/images/tejas/colonial-techo-cumbrera.jpg",
     imgLabel: "Cumbrera de un techo de tejas coloniales contra el cielo despejado",
   },
   caracteristicas: {
     titulo: "Ventajas del cerámico",
-    subcopy: "Propiedades del barro cocido como material de cubierta — no del producto Fantini en particular.",
+    subcopy: "Propiedades de la tierra cocida como material de cubierta — no del producto Fantini en particular.",
     items: [
       {
         titulo: "Aislación térmica",
         descripcion:
-          "El barro cocido tiene alta inercia térmica: retiene el calor en invierno y demora el ingreso de calor en verano, ayudando a mantener una temperatura más estable adentro.",
+          "La tierra cocida tiene alta inercia térmica: retiene el calor en invierno y demora el ingreso de calor en verano, ayudando a mantener una temperatura más estable adentro.",
       },
       {
         titulo: "Durabilidad",
@@ -405,7 +405,7 @@ export const tejas = {
       },
       {
         titulo: "Material natural",
-        descripcion: "Es barro, agua y fuego: un material 100% natural y reciclable, sin componentes sintéticos.",
+        descripcion: "Es tierra, agua y fuego: un material 100% natural y reciclable, sin componentes sintéticos.",
       },
     ] satisfies ValueItem[],
   },
@@ -497,7 +497,7 @@ export const celosias = {
         espacio: "QUADRADO nos invita a explorar nuevas formas de dividir y conectar los espacios, entendiendo que la privacidad también puede construirse a través de la luz. Su geometría simple y repetitiva genera un límite permeable que permite conservar la intimidad sin perder la continuidad visual ni la relación entre los ambientes. Nos interesa cómo su trama deja entrever lo que sucede del otro lado, permitiendo que la luz natural atraviese el material y dibuje sombras que acompañan la espacialidad.",
         // Ficha técnica real del catálogo 2026.
         ficha: [
-          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "240 × 120 mm" },
           { campo: "Profundidad", valor: "80 mm" },
           { campo: "Peso promedio", valor: "1,79 kg" },
@@ -526,7 +526,7 @@ export const celosias = {
         espacio: "Pensamos la celosía ART DECO como una forma de conectar los espacios, manteniendo cierta independencia entre ellos. En este caso, acompaña la transición entre el hall de ingreso y el living, dejando pasar la luz y permitiendo descubrir lo que sucede del otro lado. Su geometría y la calidez del material le dan personalidad al ambiente, recuperando algo de la esencia de una época y llevándola a una forma más actual de habitar.",
         // Ficha técnica real del catálogo 2026.
         ficha: [
-          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "120 × 120 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,27 kg" },
@@ -552,7 +552,7 @@ export const celosias = {
         espacio: "PRISMA nos invita a pensar la arquitectura desde la experiencia de habitar, desde las sensaciones que puede despertar un material en relación con su entorno. En medio del movimiento de la ciudad, su trama construye una nueva manera de mirar hacia afuera, dejando que la luz atraviese los espacios, dibuje sombras y transforme las atmósferas a lo largo del día. Su ritmo y su color aportan calidez al paisaje urbano, mientras su geometría resuelve la fachada integrando protección solar, baranda e identidad arquitectónica en un mismo gesto. Una envolvente que nos permite explorar cómo un mismo elemento puede transformar nuestra forma de percibir, sentir y vivir la ciudad.",
         // Ficha técnica real del catálogo 2026.
         ficha: [
-          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "120 × 180 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,765 kg" },
@@ -579,7 +579,7 @@ export const celosias = {
         espacio: "En este espacio, la celosía se convierte en parte del diseño de la barra, acompañando sus curvas y aportando una textura que le da identidad al lugar. Su geometría orgánica, inspirada en las formas de la naturaleza, genera un juego de luces y profundidades que cambia según desde dónde se la mire. Nos interesa cómo un material puede adaptarse a distintas superficies y dialogar con otros elementos, como la madera, el bronce y la iluminación, construyendo una atmósfera con personalidad propia.",
         // Ficha técnica real del catálogo 2026.
         ficha: [
-          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "120 × 120 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,33 kg" },
@@ -606,7 +606,7 @@ export const celosias = {
         espacio: "LUA nos invita a pensar el dormitorio desde las sensaciones que despierta la luz natural. Su geometría, inspirada en las fases de la luna, permite que el sol atraviese el espacio dibujando formas que se proyectan sobre las paredes, el piso y los objetos cotidianos. Nos interesa cómo esa luz va transformando la atmósfera a lo largo del día, haciendo visible el paso del tiempo y generando distintas maneras de percibir un mismo lugar. LUA se convierte así en parte de la experiencia de habitar, aportando intimidad, calidez y una relación más sensible con la luz y sus movimientos.",
         // Ficha técnica real del catálogo 2026.
         ficha: [
-          { campo: "Material", valor: "Cerámico de barro cocido" },
+          { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "240 × 120 mm" },
           { campo: "Profundidad", valor: "80 mm" },
           { campo: "Peso promedio", valor: "1,80 kg" },

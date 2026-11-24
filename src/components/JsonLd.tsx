@@ -100,7 +100,7 @@ export function productData(opts: {
     url: opts.url,
     brand: { "@type": "Brand", name: SITE_NAME },
     manufacturer: { "@id": ORG_ID },
-    material: "Cerámica (barro cocido)",
+    material: "Cerámica (tierra cocida)",
   };
   if (opts.images?.length) data.image = opts.images.map(abs);
   if (opts.category) data.category = opts.category;
