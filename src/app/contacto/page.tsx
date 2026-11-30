@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { IMG_QUALITY } from "@/lib/images";
-import { contacto } from "@/lib/content";
+import { contacto, envios } from "@/lib/content";
 import { CONTACT, whatsappLink } from "@/lib/site";
 import { sinPendiente } from "@/lib/pendiente";
 import { Section } from "@/components/Section";
@@ -76,7 +76,7 @@ export default function ContactoPage() {
               <li>
                 <span className="block font-semibold">WhatsApp</span>
                 <a
-                  href={whatsappLink("Hola Tejas Fantini, quería hacerles una consulta.")}
+                  href={whatsappLink("Hola Fantini, quería hacerles una consulta.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-accent hover:text-accent-hover"
@@ -104,6 +104,10 @@ export default function ContactoPage() {
               <li>
                 <span className="block font-semibold">Horarios</span>
                 <span className="text-text-muted">{sinPendiente(CONTACT.horarios)}</span>
+              </li>
+              <li>
+                <span className="block font-semibold">{envios.titulo}</span>
+                <span className="text-text-muted">{envios.texto}</span>
               </li>
             </ul>
           </aside>

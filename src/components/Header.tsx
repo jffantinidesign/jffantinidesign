@@ -5,6 +5,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
+import { BotonPedido } from "@/components/pedido/PedidoDrawer";
+import { Miniatura } from "@/components/Miniatura";
 
 export function Header() {
   const pathname = usePathname();
@@ -36,12 +38,12 @@ export function Header() {
       }`}
     >
       <div className="container-app flex items-center justify-between gap-4 py-3">
-        <Link href="/" aria-label="Tejas Fantini — Inicio" className="block w-32 shrink-0 sm:w-40">
+        <Link href="/" aria-label="Fantini — Inicio" className="block w-32 shrink-0 sm:w-40">
           <Image
             // Variante sin "Materia y diseño": en el header ese texto quedaba
             // ilegible. El sello "Materia y diseño" va grande en el hero de Inicio.
             src="/brand/logo/Fantini-Isologotipo-sinMyD-hueso.svg"
-            alt="Tejas Fantini"
+            alt="Fantini"
             width={160}
             height={53}
             className="h-auto w-full"
@@ -50,7 +52,7 @@ export function Header() {
         </Link>
 
         {/* Nav desktop */}
-        <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-1 md:ml-auto md:flex">
           {NAV.map((item) =>
             "children" in item && item.children ? (
               <div
@@ -73,7 +75,7 @@ export function Header() {
                   </svg>
                 </Link>
                 {productsOpen && (
-                  <div className="absolute left-0 top-full min-w-44 rounded-[var(--radius)] border border-border bg-bg py-2 shadow-md">
+                  <div className="absolute left-0 top-full min-w-52 rounded-[var(--radius)] border border-border bg-bg py-2 shadow-md">
                     <Link
                       href={item.href}
                       className="block px-4 py-2 text-sm text-text hover:bg-surface hover:text-accent"
@@ -84,10 +86,11 @@ export function Header() {
                       <Link
                         key={child.href}
                         href={child.href}
-                        className={`block py-2 pr-4 text-sm hover:bg-surface hover:text-accent ${
-                          "sub" in child ? "pl-8 text-text-muted" : "pl-4 text-text"
+                        className={`flex items-center gap-3 py-2 pr-4 text-sm hover:bg-surface hover:text-accent ${
+                          "thumb" in child ? "py-1.5 pl-6 text-text-muted" : "sub" in child ? "pl-8 text-text-muted" : "pl-4 text-text"
                         }`}
                       >
+                        {"thumb" in child && <Miniatura src={child.thumb} zoom={"thumbZoom" in child} />}
                         {child.label}
                       </Link>
                     ))}
@@ -108,6 +111,8 @@ export function Header() {
           )}
         </nav>
 
+        <div className="flex items-center gap-1 md:contents">
+        <BotonPedido />
         {/* Botón hamburguesa (mobile) */}
         <button
           type="button"
@@ -121,6 +126,7 @@ export function Header() {
             {mobileOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
+        </div>
       </div>
 
       {/* Nav mobile */}
@@ -147,10 +153,11 @@ export function Header() {
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className={`block py-2 pr-3 text-sm text-bg/70 hover:text-surface ${
-                            "sub" in child ? "pl-7" : "pl-3"
+                          className={`flex items-center gap-3 py-2 pr-3 text-sm text-bg/70 hover:text-surface ${
+                            "thumb" in child ? "py-1.5 pl-5" : "sub" in child ? "pl-7" : "pl-3"
                           }`}
                         >
+                          {"thumb" in child && <Miniatura src={child.thumb} zoom={"thumbZoom" in child} />}
                           {child.label}
                         </Link>
                       </li>

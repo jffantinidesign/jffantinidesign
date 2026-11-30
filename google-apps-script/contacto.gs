@@ -1,10 +1,10 @@
 /**
- * Apps Script — Formulario de contacto de Tejas Fantini.
+ * Apps Script — Formulario de contacto de Fantini.
  * Recibe el POST de /api/contacto (ya validado y saneado en el servidor del
  * sitio) y lo guarda en Google Sheets. Opcionalmente manda un aviso por email.
  *
  * === Cómo desplegarlo (una sola vez) ===
- * 1. Creá una hoja de cálculo en Google Sheets (ej: "Tejas Fantini — Contactos").
+ * 1. Creá una hoja de cálculo en Google Sheets (ej: "Fantini — Contactos").
  * 2. Extensiones → Apps Script. Borrá el contenido y pegá este archivo.
  * 3. (Opcional) Cargá abajo NOTIFY_EMAIL con el mail donde querés recibir aviso
  *    de cada consulta. Dejalo en "" si no querés notificación.
@@ -74,7 +74,7 @@ function doPost(e) {
         "Mensaje:\n" + row[6] + "\n";
       MailApp.sendEmail({
         to: NOTIFY_EMAIL,
-        subject: "Tejas Fantini — Nueva consulta de " + (row[1] || "web"),
+        subject: "Fantini — Nueva consulta de " + (row[1] || "web"),
         body: cuerpo,
         replyTo: row[2] || undefined,
       });

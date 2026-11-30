@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <Image
             src="/brand/logo/Fantini-Isologotipo-hueso.svg"
-            alt="Tejas Fantini"
+            alt="Fantini"
             width={160}
             height={53}
             className="h-auto w-40"

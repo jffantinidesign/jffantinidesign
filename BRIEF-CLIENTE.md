@@ -1,4 +1,4 @@
-# Tejas Fantini — Información que necesitamos para completar el sitio
+# Fantini — Información que necesitamos para completar el sitio
 
 El sitio ya está construido y funcionando con **contenido y diseño provisorios**. Para dejarlo listo para publicar necesitamos que nos pasen los datos reales de abajo. Cada punto marcado como **[bloqueante]** frena la publicación; el resto se puede ir completando.
 

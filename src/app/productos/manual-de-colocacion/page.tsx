@@ -211,7 +211,7 @@ export default function ManualColocacionPage() {
               {cta.cta.label}
             </Button>
             <a
-              href={whatsappLink("Hola Tejas Fantini, tengo una consulta sobre la colocación.")}
+              href={whatsappLink("Hola Fantini, tengo una consulta sobre la colocación.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-[var(--radius)] border border-bg/60 px-6 py-3 font-mono text-sm font-semibold uppercase tracking-wide text-bg transition-colors duration-200 hover:bg-bg/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg"

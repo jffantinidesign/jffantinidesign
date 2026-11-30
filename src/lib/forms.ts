@@ -1,10 +1,14 @@
 /** Validación compartida entre cliente y API route (nunca confiar solo en el front). */
 
-export function clean(value: unknown, maxLen = 1000): string {
+export function clean(value: unknown, maxLen = 1000, multilinea = false): string {
   if (typeof value !== "string") return "";
   // Quita caracteres de control y limita longitud antes de reenviar o reflejar.
+  // En textos multilínea (mensaje) se conservan los saltos de línea.
+  const control = multilinea ? /[\x00-\x09\x0B-\x1F\x7F]/g : /[\x00-\x1F\x7F]/g;
   return value
-    .replace(/[\x00-\x1F\x7F]/g, "")
+    .replace(/\r\n?/g, "\n")
+    .replace(control, "")
+    .replace(/\n{3,}/g, "\n\n")
     .trim()
     .slice(0, maxLen);
 }
@@ -56,7 +60,7 @@ export function validateContacto(data: Record<string, unknown>): {
     telefono: clean(data.telefono, CONTACTO_LIMITS.telefono),
     tipoConsulta: clean(data.tipoConsulta, CONTACTO_LIMITS.tipoConsulta) as TipoConsulta,
     productoInteres: clean(data.productoInteres, CONTACTO_LIMITS.productoInteres) as ProductoInteres,
-    mensaje: clean(data.mensaje, CONTACTO_LIMITS.mensaje),
+    mensaje: clean(data.mensaje, CONTACTO_LIMITS.mensaje, true),
     website: clean(data.website, CONTACTO_LIMITS.website),
   };
 

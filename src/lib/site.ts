@@ -8,7 +8,7 @@
 // canonical, sitemap y JSON-LD. Mantener los slugs de las rutas estables (son
 // el destino de los redirects 301 desde el dominio viejo).
 export const SITE_URL = "https://tejasfantini.com.ar";
-export const SITE_NAME = "Tejas Fantini";
+export const SITE_NAME = "Fantini";
 export const LEGAL_NAME = "Juan Fernando Fantini y Cía SRL";
 
 // Trayectoria: dato ancla real de la marca (desde 1955, +70 años).
@@ -67,16 +67,18 @@ export const NAV = [
     label: "Productos",
     // Los modelos se listan a mano (no se importan de content.ts para evitar un
     // import circular); mantener en sync con celosias.modelos.items y tejas.modelos.items.
+    // `thumb`: miniatura del modelo en el desplegable (foto de producto sobre negro);
+    // `thumbZoom`: la foto de la teja tiene mucho margen, se amplía para que se lea.
     children: [
       { href: "/productos/celosias", label: "Celosías" },
-      { href: "/productos/celosias/quadrado", label: "Quadrado", sub: true },
-      { href: "/productos/celosias/art-deco", label: "Art Deco", sub: true },
-      { href: "/productos/celosias/prisma", label: "Prisma", sub: true },
-      { href: "/productos/celosias/trama", label: "Trama", sub: true },
-      { href: "/productos/celosias/lua", label: "Lua", sub: true },
+      { href: "/productos/celosias/quadrado", label: "Quadrado", sub: true, thumb: "/images/celosias/fantini-celosia-quadrado.webp" },
+      { href: "/productos/celosias/art-deco", label: "Art Deco", sub: true, thumb: "/images/celosias/fantini-celosia-art-deco.webp" },
+      { href: "/productos/celosias/prisma", label: "Prisma", sub: true, thumb: "/images/celosias/fantini-celosia-prisma.webp" },
+      { href: "/productos/celosias/trama", label: "Trama", sub: true, thumb: "/images/celosias/fantini-celosia-trama.webp" },
+      { href: "/productos/celosias/lua", label: "Lua", sub: true, thumb: "/images/celosias/fantini-celosia-lua.webp" },
       { href: "/productos/tejas", label: "Tejas" },
-      { href: "/productos/tejas/colonial", label: "Colonial", sub: true },
-      { href: "/productos/tejas/caribe", label: "Caribe", sub: true },
+      { href: "/productos/tejas/colonial", label: "Colonial", sub: true, thumb: "/images/tejas/colonial-pieza.webp", thumbZoom: true },
+      { href: "/productos/tejas/caribe", label: "Caribe", sub: true, thumb: "/images/tejas/caribe-pieza.webp", thumbZoom: true },
       { href: "/productos/manual-de-colocacion", label: "Manual de colocación" },
     ],
   },

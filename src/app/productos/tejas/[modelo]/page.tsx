@@ -11,6 +11,7 @@ import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { SplitStory } from "@/components/SplitStory";
 import { FichaTecnica } from "@/components/FichaTecnica";
+import { AgregarAlPedido } from "@/components/pedido/AgregarAlPedido";
 import { RenderGallery } from "@/components/RenderGallery";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
 
@@ -123,6 +124,9 @@ export default async function ModeloTejaPage({ params }: Props) {
         enlace={{ label: "Ver manual de colocación →", href: "/productos/manual-de-colocacion#tejas" }}
         descarga={modelo.manualPdf ? { label: "Descargar manual de instalación (PDF) ↓", href: modelo.manualPdf } : undefined}
       />
+
+      {/* Calculadora de pedido: m² → pallets → lista de pedido / WhatsApp. */}
+      <AgregarAlPedido tipo="teja" slug={modelo.slug} nombre={modelo.nombre} href={modelo.href} img={modelo.img} datos={modelo.pedido} />
 
       {/* Galería — solo si hay más fotos además de la del hero. */}
       {restoFotos.length > 0 && (

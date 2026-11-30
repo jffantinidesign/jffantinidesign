@@ -11,6 +11,7 @@ import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { SplitStory } from "@/components/SplitStory";
 import { FichaTecnica } from "@/components/FichaTecnica";
+import { AgregarAlPedido } from "@/components/pedido/AgregarAlPedido";
 import { RenderGallery } from "@/components/RenderGallery";
 import { CollectionGrid } from "@/components/CollectionGrid";
 import { JsonLd, productData, breadcrumbData } from "@/components/JsonLd";
@@ -130,6 +131,9 @@ export default async function ModeloPage({ params }: Props) {
         ilustracionAlt={`Ilustración del módulo de la celosía ${modelo.nombre}`}
         enlace={{ label: "Ver manual de colocación →", href: "/productos/manual-de-colocacion" }}
       />
+
+      {/* Calculadora de pedido: m² → pallets → lista de pedido / WhatsApp. */}
+      <AgregarAlPedido tipo="celosia" slug={modelo.slug} nombre={modelo.nombre} href={modelo.href} img={modelo.img} datos={modelo.pedido} />
 
       {/* Galería de renders */}
       <Section background="bg" aria-labelledby="galeria-titulo" className="!pb-8">

@@ -5,6 +5,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { PedidoDrawer } from "@/components/pedido/PedidoDrawer";
 import { JsonLd, localBusinessData } from "@/components/JsonLd";
 
 /* ⚠️ ZONA DE BRANDING — tipografías autohospedadas con next/font/local (sin
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <WhatsAppFloat />
+        <PedidoDrawer />
       </body>
     </html>
   );

@@ -15,6 +15,28 @@ export const ctaPresupuesto = {
   href: "/contacto#form",
 } as const;
 
+/** Envíos (3.ª corrección): todavía no se cotiza flete online. */
+export const envios = {
+  titulo: "Envíos a todo el país",
+  texto: "Hacemos envíos a todo el país. El costo se cotiza según destino y cantidad de pallets.",
+} as const;
+
+/** Copy de la calculadora / lista de pedido (se arma la consulta y sale por WhatsApp). */
+export const pedidoCopy = {
+  kicker: "Calculá tu pedido",
+  titulo: "¿Cuántos m² necesitás?",
+  ayuda: "Se entrega por pallet completo. Sumá los modelos que quieras y envianos el pedido por WhatsApp.",
+  agregar: "Agregar al pedido",
+  actualizar: "Actualizar pedido",
+  consultarSolo: "Consultar solo este por WhatsApp",
+  verPedido: "Ver pedido",
+  tituloLista: "Tu pedido",
+  vacio: "Todavía no agregaste productos. Entrá a la ficha de una teja o celosía y calculá los m² que necesitás.",
+  localidad: "Localidad / provincia de entrega (opcional)",
+  enviar: "Enviar pedido por WhatsApp",
+  sinPrecios: "Sin precios online: te respondemos con el presupuesto y el costo de envío.",
+} as const;
+
 export interface ValueItem {
   titulo: string;
   descripcion: string;
@@ -42,7 +64,7 @@ export interface ImageItem {
   posMobile?: string;
 }
 
-/** SEO de una página: título sin marca (la plantilla agrega " | Tejas Fantini"), descripción e imagen para compartir. */
+/** SEO de una página: título sin marca (la plantilla agrega " | Fantini"), descripción e imagen para compartir. */
 export interface PageMeta {
   title: string;
   description: string;
@@ -57,6 +79,14 @@ export interface FichaItem {
   valor: string;
 }
 
+/** Datos para calcular un pedido por m² (se vende por pallet completo). */
+export interface DatosPedido {
+  piezasM2: number;
+  piezasPallet: number;
+  /** m² que cubre un pallet completo. */
+  m2Pallet: number;
+}
+
 /** Modelo de celosía con página propia en /productos/celosias/[slug]. */
 export interface ModeloCelosia extends TileItem {
   slug: string;
@@ -68,6 +98,8 @@ export interface ModeloCelosia extends TileItem {
   /** El modelo aplicado en el espacio (texto del cliente). */
   espacio: string;
   ficha: FichaItem[];
+  /** Cantidades por m² y por pallet (calculadora de pedido). */
+  pedido: DatosPedido;
   /** Renders de aplicación — galería grande de la página del modelo. */
   renders: ImageItem[];
 }
@@ -75,7 +107,7 @@ export interface ModeloCelosia extends TileItem {
 /* ------------------------------ INICIO ------------------------------ */
 export const home = {
   meta: {
-    title: "Tejas Fantini — Tejas y celosías cerámicas en Córdoba",
+    title: "Fantini — Tejas y celosías cerámicas en Córdoba",
     description:
       "Fábrica familiar de tejas y celosías cerámicas en Colonia Caroya, Córdoba, desde 1955. Tejas Colonial y Caribe y cinco modelos de celosía. Pedí presupuesto.",
     ogImage: "/og/inicio.jpg",
@@ -171,7 +203,7 @@ export const nosotros = {
     titulo: "Nuestra historia",
     lead: "Somos una fábrica familiar ubicada en Colonia Caroya, Córdoba. Desde 1955 trabajamos la tierra, transformándola a través del fuego en piezas de cerámica pensadas para perdurar en el tiempo.",
     parrafos: [
-      "Fundada por Juan Fernando Fantini, nuestra historia se construyó de generación en generación. En 1977 se incorporó su hijo Hugo y, diez años más tarde, Ariel, dando continuidad a un legado familiar basado en el oficio, la calidad y el compromiso con lo que hacemos.",
+      "Fundada por Juan Fernando Fantini, nuestra historia se construyó de generación en generación. En 1977 se incorporó su hijo Hugo y, diez años más tarde, Ariel, dando continuidad a un legado familiar basado en el oficio, la calidad y el compromiso con lo que hacemos. Hoy se suma la nueva generación, Valentina y Renzo Fantini, que lleva ese mismo oficio hacia adelante.",
       "Con el paso de los años, incorporamos nuevas tecnologías, ampliamos nuestra producción y sumamos una línea de ladrillos cerámicos. Pero el origen sigue siendo el mismo: la tierra, la materia y la transformación.",
     ],
     /** Foto histórica real de la familia Fantini (vertical). */
@@ -272,6 +304,8 @@ export interface ModeloTeja {
   /** Fotos de techos con el modelo; la primera es el hero de la página. */
   fotos: ImageItem[];
   ficha: FichaItem[];
+  /** Cantidades por m² y por pallet (calculadora de pedido). */
+  pedido: DatosPedido;
   /** Manual en PDF propio del modelo (si existe). */
   manualPdf?: string;
 }
@@ -305,7 +339,11 @@ const modelosTeja: ModeloTeja[] = [
       // El catálogo dice "35 % (ángulo 10°)": 35 % son ~19°. Confirmar con el cliente.
       { campo: "Pendiente mínima de techo", valor: "[PENDIENTE: 35 % o 10°]" },
       { campo: "Colores", valor: "Natural de la tierra cocida o negro" },
+      // Dato del cliente (3.ª corrección).
+      { campo: "Unidades por pallet", valor: "730" },
+      { campo: "Rendimiento por pallet", valor: "29,2 m² aprox." },
     ],
+    pedido: { piezasM2: 25, piezasPallet: 730, m2Pallet: 29.2 },
   },
   {
     slug: "caribe",
@@ -334,7 +372,9 @@ const modelosTeja: ModeloTeja[] = [
       { campo: "Pendiente mínima", valor: "30 %" },
       { campo: "Fijación", valor: "Alambre galvanizado calibre 16, clavo de 1,5\"–2\" o tornillo" },
       { campo: "Unidades por pallet", valor: "400" },
+      { campo: "Rendimiento por pallet", valor: "40 m²" },
     ],
+    pedido: { piezasM2: 10, piezasPallet: 400, m2Pallet: 40 },
     manualPdf: "/descargas/manual-instalacion-teja-caribe-fantini.pdf",
   },
 ];
@@ -501,7 +541,12 @@ export const celosias = {
           { campo: "Ancho × alto", valor: "240 × 120 mm" },
           { campo: "Profundidad", valor: "80 mm" },
           { campo: "Peso promedio", valor: "1,79 kg" },
+          { campo: "Piezas por m²", valor: "35" },
+          { campo: "Piezas por pallet", valor: "135" },
+          { campo: "Rendimiento por pallet", valor: "5 m²" },
+          { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
+        pedido: { piezasM2: 35, piezasPallet: 135, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/quadrado-1.jpg", alt: "Baño con celosía Quadrado frente a un patio verde" },
           { src: "/images/renders/quadrado-2.jpg", alt: "Recepción con un divisor de celosía Quadrado" },
@@ -530,7 +575,12 @@ export const celosias = {
           { campo: "Ancho × alto", valor: "120 × 120 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,27 kg" },
+          { campo: "Piezas por m²", valor: "70" },
+          { campo: "Piezas por pallet", valor: "350" },
+          { campo: "Rendimiento por pallet", valor: "5 m²" },
+          { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
+        pedido: { piezasM2: 70, piezasPallet: 350, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/art-deco-1.jpg", alt: "Living con un muro divisor de celosía Art Deco de piso a techo" },
           { src: "/images/renders/art-deco-2.jpg", alt: "Recepción de oficinas con celosía Art Deco detrás del mostrador" },
@@ -556,7 +606,12 @@ export const celosias = {
           { campo: "Ancho × alto", valor: "120 × 180 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,765 kg" },
+          { campo: "Piezas por m²", valor: "46" },
+          { campo: "Piezas por pallet", valor: "230" },
+          { campo: "Rendimiento por pallet", valor: "5 m²" },
+          { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
+        pedido: { piezasM2: 46, piezasPallet: 230, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/prisma-1.jpg", alt: "Edificio con balcones de celosía Prisma al atardecer" },
           { src: "/images/renders/prisma-2.jpg", alt: "Balcón de celosía Prisma con una persona asomada" },
@@ -583,7 +638,12 @@ export const celosias = {
           { campo: "Ancho × alto", valor: "120 × 120 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,33 kg" },
+          { campo: "Piezas por m²", valor: "70" },
+          { campo: "Piezas por pallet", valor: "350" },
+          { campo: "Rendimiento por pallet", valor: "5 m²" },
+          { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
+        pedido: { piezasM2: 70, piezasPallet: 350, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/trama-1.jpg", alt: "Barra de bar revestida en celosía Trama" },
           { src: "/images/renders/trama-2.jpg", alt: "Fachada de local comercial con celosía Trama" },
@@ -610,7 +670,12 @@ export const celosias = {
           { campo: "Ancho × alto", valor: "240 × 120 mm" },
           { campo: "Profundidad", valor: "80 mm" },
           { campo: "Peso promedio", valor: "1,80 kg" },
+          { campo: "Piezas por m²", valor: "35" },
+          { campo: "Piezas por pallet", valor: "135" },
+          { campo: "Rendimiento por pallet", valor: "5 m²" },
+          { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
+        pedido: { piezasM2: 35, piezasPallet: 135, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/lua-1.jpg", alt: "Comedor con balcón de celosía Lua al atardecer" },
           { src: "/images/renders/lua-2.jpg", alt: "Dormitorio con la luz atravesando un paño de celosía Lua" },
@@ -703,6 +768,29 @@ export function getModelo(slug: string): ModeloCelosia | undefined {
   return celosias.modelos.items.find((m) => m.slug === slug);
 }
 
+/** Modelo pedible (armado del pedido en Contacto): tejas y celosías en una sola lista. */
+export interface ModeloPedible {
+  tipo: "teja" | "celosia";
+  slug: string;
+  nombre: string;
+  href: string;
+  /** Foto de la pieza sobre negro (miniatura). */
+  img: string;
+  datos: DatosPedido;
+}
+
+export const modelosPedibles: { tejas: ModeloPedible[]; celosias: ModeloPedible[] } = {
+  tejas: modelosTeja.map((m) => ({ tipo: "teja", slug: m.slug, nombre: m.nombre, href: m.href, img: m.img, datos: m.pedido })),
+  celosias: celosias.modelos.items.map((m) => ({
+    tipo: "celosia",
+    slug: m.slug,
+    nombre: m.nombre,
+    href: m.href,
+    img: m.img,
+    datos: m.pedido,
+  })),
+};
+
 /* ------------------------------ CONTACTO ---------------------------- */
 export const contacto = {
   meta: {
@@ -723,6 +811,9 @@ export const contacto = {
     // Estados en la voz del sitio, sin disculpas genéricas.
     enviando: "Enviando…",
     exito: "¡Listo! Recibimos tu consulta y te respondemos a la brevedad.",
+    // Presupuesto: el pedido sale armado por WhatsApp.
+    exitoWhatsApp: "¡Listo! Te abrimos WhatsApp con tu pedido armado.",
+    exitoWhatsAppAyuda: "Solo tenés que tocar Enviar en el chat. Si no se abrió, usá el botón de abajo.",
     error: "No pudimos enviar tu consulta. Probá de nuevo o escribinos por WhatsApp.",
   },
   datos: {
@@ -793,7 +884,7 @@ export const manual = {
         { campo: "Rendimiento", valor: "10 tejas por m² · 30 kg/m² (pieza de 27 × 45 cm, 3 kg)" },
       ] satisfies FichaItem[],
     },
-    // Esquemas y capas del sitio anterior de Tejas Fantini (material del cliente).
+    // Esquemas y capas del sitio anterior de Fantini (material del cliente).
     sistemas: [
       {
         id: "madera",
@@ -872,5 +963,5 @@ export const manual = {
 /* ------------------------------- FOOTER ----------------------------- */
 export const footer = {
   tagline: "Tejas cerámicas y celosías. Fabricación propia en Colonia Caroya.",
-  legal: `© ${new Date().getFullYear()} Tejas Fantini`,
+  legal: `© ${new Date().getFullYear()} Fantini`,
 };

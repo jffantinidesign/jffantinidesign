@@ -115,7 +115,7 @@ export default function TejasPage() {
       {/* Descripción */}
       <SplitStory
         id="desc-titulo"
-        eyebrow="Tejas Fantini"
+        eyebrow="Fantini"
         titulo={descripcion.titulo}
         parrafos={descripcion.parrafos}
         img={descripcion.img}

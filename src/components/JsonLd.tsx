@@ -27,7 +27,7 @@ export function localBusinessData(): Record<string, unknown> {
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": ORG_ID,
     name: SITE_NAME,
-    alternateName: ["Fantini Materia y Diseño", "Fantini"],
+    alternateName: ["Fantini Materia y Diseño", "Tejas Fantini"],
     legalName: LEGAL_NAME,
     description:
       "Fábrica familiar de tejas cerámicas, ladrillos y celosías cerámicas en Colonia Caroya, Córdoba, desde 1955.",

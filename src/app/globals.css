@@ -277,6 +277,175 @@ h1, h2, h3, h4 {
   }
 }
 
+/* ---------------- Lista de pedido (calculadora, header y panel) ----------------
+   Curvas: --ease-out-expo para entradas; --ease-drawer (tipo hoja de iOS) para
+   el panel lateral. El bloque reduced-motion de abajo las anula. */
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Panel lateral: siempre montado; data-state alterna abierto/cerrado.
+   Al cerrar, visibility se apaga recién cuando terminó el deslizamiento. */
+.pedido-drawer {
+  visibility: hidden;
+  transition: visibility 0s linear 560ms;
+}
+.pedido-drawer[data-state="open"] {
+  visibility: visible;
+  transition: visibility 0s;
+}
+.pedido-backdrop {
+  opacity: 0;
+  backdrop-filter: blur(0);
+  transition: opacity 450ms ease, backdrop-filter 450ms ease;
+}
+.pedido-drawer[data-state="open"] .pedido-backdrop {
+  opacity: 1;
+  backdrop-filter: blur(3px);
+}
+.pedido-panel {
+  transform: translateX(104%);
+  transition: transform 560ms var(--ease-drawer);
+  will-change: transform;
+}
+.pedido-drawer[data-state="open"] .pedido-panel {
+  transform: translateX(0);
+}
+
+/* Ítems y pie del panel: entran escalonados cada vez que se abre
+   (la animación se reinicia porque el selector vuelve a aplicar). */
+@keyframes pedido-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.pedido-drawer[data-state="open"] .pedido-stagger {
+  animation: pedido-in 600ms var(--ease-out-expo) both;
+  animation-delay: calc(140ms + var(--i, 0) * 60ms);
+}
+
+/* Quitar un ítem: la fila se colapsa en altura mientras se desvanece. */
+.pedido-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 380ms var(--ease-out-expo), opacity 220ms ease, transform 380ms var(--ease-out-expo);
+}
+.pedido-row > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.pedido-row[data-leaving] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+/* Aparición genérica (resultado del cálculo, confirmaciones). */
+@keyframes pedido-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pedido-fade-up {
+  animation: pedido-fade-up 420ms var(--ease-out-expo) both;
+}
+
+/* Pop: ícono del header al aparecer y cada pallet de la calculadora. */
+@keyframes pedido-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pedido-pop {
+  animation: pedido-pop 460ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+/* Contador del header: salto suave cuando llega un producto. */
+@keyframes pedido-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.45);
+  }
+  65% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pedido-bump {
+  animation: pedido-bump 520ms var(--ease-out-expo);
+}
+/* El ícono del carrito acompaña el salto con un leve giro. */
+@keyframes pedido-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
+.pedido-wiggle {
+  animation: pedido-wiggle 520ms ease;
+}
+
+/* Botón "Agregar": el texto rueda hacia arriba al cambiar de estado. */
+@keyframes pedido-roll {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pedido-roll {
+  animation: pedido-roll 380ms var(--ease-out-expo) both;
+}
+/* Tilde que se dibuja. */
+@keyframes pedido-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.pedido-check path {
+  stroke-dasharray: 24;
+  animation: pedido-check 420ms 120ms var(--ease-out-expo) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

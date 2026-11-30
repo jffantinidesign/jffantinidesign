@@ -11,7 +11,7 @@ interface ColocacionTejasProps {
 
 /**
  * Instrucciones de colocación de tejas con selector de tipo de techo
- * (ref. sitio anterior de Tejas Fantini): lista numerada de capas a un lado y
+ * (ref. sitio anterior de Fantini): lista numerada de capas a un lado y
  * el esquema con los mismos números del otro. Las pestañas siguen el patrón
  * ARIA de tabs (flechas izquierda/derecha para cambiar).
  */

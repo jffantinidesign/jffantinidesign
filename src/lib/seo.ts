@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
  * forma *superficial*: si una página define `openGraph`, reemplaza entero el
  * del layout. Por eso cada página arma el suyo acá, con su URL y su imagen.
  *
- * - `title`: sin la marca; el layout le agrega " | Tejas Fantini". Apuntar a
+ * - `title`: sin la marca; el layout le agrega " | Fantini". Apuntar a
  *   ≤ 45 caracteres para que el total no pase de ~60.
  * - `description`: 120–155 caracteres, con la palabra clave y un llamado.
  * - `image`: JPG 1200×630 en /public/og (los genera el script de la 2.ª corrección).

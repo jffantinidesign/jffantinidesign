@@ -1,6 +1,6 @@
-# Tejas Fantini — Sitio web
+# Fantini — Sitio web
 
-Sitio multipágina para **Tejas Fantini** (Juan Fernando Fantini y Cía SRL), fábrica de tejas coloniales cerámicas y celosías en Colonia Caroya, Córdoba.
+Sitio multipágina para **Fantini** (Juan Fernando Fantini y Cía SRL), fábrica de tejas coloniales cerámicas y celosías en Colonia Caroya, Córdoba.
 
 Reemplaza el WordPress anterior por un sitio estático/SSR en Next.js (sin panel público ni base de datos expuesta), pensado para recibir el branding final cambiando pocos tokens y para migrar de dominio conservando el posicionamiento SEO.
 
