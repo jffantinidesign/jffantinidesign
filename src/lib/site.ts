@@ -67,18 +67,17 @@ export const NAV = [
     label: "Productos",
     // Los modelos se listan a mano (no se importan de content.ts para evitar un
     // import circular); mantener en sync con celosias.modelos.items y tejas.modelos.items.
-    // `thumb`: miniatura del modelo en el desplegable (foto de producto sobre negro);
-    // `thumbZoom`: la foto de la teja tiene mucho margen, se amplía para que se lea.
+    // `thumb`: miniatura recortada del modelo en el desplegable (ver scripts/miniaturas-menu.mjs).
     children: [
       { href: "/productos/celosias", label: "Celosías" },
-      { href: "/productos/celosias/quadrado", label: "Quadrado", sub: true, thumb: "/images/celosias/fantini-celosia-quadrado.webp" },
-      { href: "/productos/celosias/art-deco", label: "Art Deco", sub: true, thumb: "/images/celosias/fantini-celosia-art-deco.webp" },
-      { href: "/productos/celosias/prisma", label: "Prisma", sub: true, thumb: "/images/celosias/fantini-celosia-prisma.webp" },
-      { href: "/productos/celosias/trama", label: "Trama", sub: true, thumb: "/images/celosias/fantini-celosia-trama.webp" },
-      { href: "/productos/celosias/lua", label: "Lua", sub: true, thumb: "/images/celosias/fantini-celosia-lua.webp" },
+      { href: "/productos/celosias/quadrado", label: "Quadrado", sub: true, thumb: "/images/menu/celosia-quadrado.webp" },
+      { href: "/productos/celosias/art-deco", label: "Art Deco", sub: true, thumb: "/images/menu/celosia-art-deco.webp" },
+      { href: "/productos/celosias/prisma", label: "Prisma", sub: true, thumb: "/images/menu/celosia-prisma.webp" },
+      { href: "/productos/celosias/trama", label: "Trama", sub: true, thumb: "/images/menu/celosia-trama.webp" },
+      { href: "/productos/celosias/lua", label: "Lua", sub: true, thumb: "/images/menu/celosia-lua.webp" },
       { href: "/productos/tejas", label: "Tejas" },
-      { href: "/productos/tejas/colonial", label: "Colonial", sub: true, thumb: "/images/tejas/colonial-pieza.webp", thumbZoom: true },
-      { href: "/productos/tejas/caribe", label: "Caribe", sub: true, thumb: "/images/tejas/caribe-pieza.webp", thumbZoom: true },
+      { href: "/productos/tejas/colonial", label: "Colonial", sub: true, thumb: "/images/menu/teja-colonial.webp" },
+      { href: "/productos/tejas/caribe", label: "Caribe", sub: true, thumb: "/images/menu/teja-caribe.webp" },
       { href: "/productos/manual-de-colocacion", label: "Manual de colocación" },
     ],
   },

@@ -46,7 +46,7 @@ export function ArmadoPedido({ error }: { error?: string }) {
         }`}
         style={{ animationDelay: `${i * 40}ms` }}
       >
-        <Miniatura src={m.img} zoom={m.tipo === "teja"} className="h-11 w-11" />
+        <Miniatura src={`/images/menu/${m.tipo}-${m.slug}.webp`} className="h-11 w-11" />
         <div className="min-w-0 flex-1">
           <label htmlFor={`armado-${k}`} className="block text-sm font-semibold text-text">
             {m.nombre}

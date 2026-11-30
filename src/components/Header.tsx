@@ -86,12 +86,18 @@ export function Header() {
                       <Link
                         key={child.href}
                         href={child.href}
-                        className={`flex items-center gap-3 py-2 pr-4 text-sm hover:bg-surface hover:text-accent ${
-                          "thumb" in child ? "py-1.5 pl-6 text-text-muted" : "sub" in child ? "pl-8 text-text-muted" : "pl-4 text-text"
+                        className={`group flex items-center justify-between gap-4 pr-4 text-sm transition-colors hover:bg-surface hover:text-accent ${
+                          "thumb" in child ? "py-1 pl-8 text-text-muted" : "sub" in child ? "py-2 pl-8 text-text-muted" : "py-2 pl-4 text-text"
                         }`}
                       >
-                        {"thumb" in child && <Miniatura src={child.thumb} zoom={"thumbZoom" in child} />}
                         {child.label}
+                        {/* Miniatura a la derecha, centrada con el nombre. */}
+                        {"thumb" in child && (
+                          <Miniatura
+                            src={child.thumb}
+                            fondo="bg-surface/55 transition-colors group-hover:bg-bg/80"
+                          />
+                        )}
                       </Link>
                     ))}
                   </div>
@@ -153,12 +159,13 @@ export function Header() {
                       <li key={child.href}>
                         <Link
                           href={child.href}
-                          className={`flex items-center gap-3 py-2 pr-3 text-sm text-bg/70 hover:text-surface ${
-                            "thumb" in child ? "py-1.5 pl-5" : "sub" in child ? "pl-7" : "pl-3"
+                          className={`flex max-w-64 items-center justify-between gap-4 pr-3 text-sm text-bg/70 hover:text-surface ${
+                            "thumb" in child ? "py-1 pl-7" : "sub" in child ? "py-2 pl-7" : "py-2 pl-3"
                           }`}
                         >
-                          {"thumb" in child && <Miniatura src={child.thumb} zoom={"thumbZoom" in child} />}
                           {child.label}
+                          {/* Sobre el negro del menú móvil, baldosa crema (hueso de la marca). */}
+                          {"thumb" in child && <Miniatura src={child.thumb} fondo="bg-bg" />}
                         </Link>
                       </li>
                     ))}
