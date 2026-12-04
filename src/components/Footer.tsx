@@ -88,11 +88,6 @@ export function Footer() {
                 Facebook Fantini Tejas Coloniales
               </a>
             </li>
-            <li>
-              <a href={CONTACT.instagramLadrillos} target="_blank" rel="noopener noreferrer" className="hover:text-bg">
-                Fantini Ladrillos Cerámicos
-              </a>
-            </li>
           </ul>
           <h2 className="mt-6 font-mono text-sm font-semibold uppercase tracking-wide text-bg">Horarios</h2>
           <p className="mt-3 text-sm text-bg/70">{sinPendiente(CONTACT.horarios)}</p>
