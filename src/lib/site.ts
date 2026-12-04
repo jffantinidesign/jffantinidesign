@@ -4,10 +4,11 @@
  * Nada sensible acá (esto se envía al cliente) — los secretos van por env var.
  */
 
-// [PENDIENTE: confirmar dominio final de la migración]. Se usa para metadata,
-// canonical, sitemap y JSON-LD. Mantener los slugs de las rutas estables (son
-// el destino de los redirects 301 desde el dominio viejo).
-export const SITE_URL = "https://tejasfantini.com.ar";
+// Dominio final: fantinidiseño.com.ar (con ñ). Va en punycode porque se
+// concatena en sitemap, canonical y JSON-LD, y ahí no se normaliza solo.
+// tejasfantini.com.ar redirige acá (308) desde Vercel. Mantener los slugs de
+// las rutas estables: son el destino de esos redirects.
+export const SITE_URL = "https://xn--fantinidiseo-khb.com.ar";
 export const SITE_NAME = "Fantini";
 export const LEGAL_NAME = "Juan Fernando Fantini y Cía SRL";
 
