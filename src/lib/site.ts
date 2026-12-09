@@ -12,6 +12,16 @@ export const SITE_URL = "https://xn--fantinidiseo-khb.com.ar";
 export const SITE_NAME = "Fantini";
 export const LEGAL_NAME = "Juan Fernando Fantini y Cía SRL";
 
+/**
+ * Desarrollador del sitio: se usa en el pie de página, la metadata del <head>
+ * (author/creator) y el JSON-LD (creator del WebSite). URL siempre con www:
+ * es la canónica indexada.
+ */
+export const DEVELOPER = {
+  name: "Phi Performance Marketing",
+  url: "https://www.phiperformancemarketing.com/",
+} as const;
+
 // Trayectoria: dato ancla real de la marca (desde 1955, +70 años).
 export const TRAYECTORIA_ANIOS = 70;
 

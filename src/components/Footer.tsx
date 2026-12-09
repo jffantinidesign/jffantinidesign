@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { NAV, CONTACT, whatsappLink } from "@/lib/site";
+import { NAV, CONTACT, DEVELOPER, whatsappLink } from "@/lib/site";
 import { footer } from "@/lib/content";
 import { sinPendiente } from "@/lib/pendiente";
 
@@ -95,7 +95,16 @@ export function Footer() {
       </div>
 
       <div className="border-t border-bg/10">
-        <div className="container-app py-6 text-xs text-bg/60">{footer.legal}</div>
+        <div className="container-app flex flex-col gap-2 pt-6 pb-24 text-xs sm:flex-row sm:items-center sm:justify-between sm:pb-6 sm:pr-24 text-bg/60">
+          <p>{footer.legal}</p>
+          {/* Crédito del desarrollador: enlace follow (sin nofollow) a propósito. */}
+          <p>
+            Diseño y desarrollo:{" "}
+            <a href={DEVELOPER.url} target="_blank" rel="noopener" className="transition-colors hover:text-bg">
+              {DEVELOPER.name}
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -1,0 +1,15 @@
+/* TEAM */
+Diseño y desarrollo: Phi Performance Marketing
+Sitio: https://www.phiperformancemarketing.com/
+Ubicación: Argentina
+
+/* CLIENT */
+Cliente: Fantini (Juan Fernando Fantini y Cía SRL)
+Sitio: https://fantinidiseño.com.ar
+Ubicación: Colonia Caroya, Córdoba, Argentina
+
+/* SITE */
+Idioma: Español (es-AR)
+Estándares: HTML5, CSS3, Schema.org (JSON-LD)
+Tecnología: Next.js 16, React 19, TypeScript, Tailwind CSS 4
+Hosting: Vercel

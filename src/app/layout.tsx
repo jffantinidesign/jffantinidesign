@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { DEVELOPER, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -45,7 +45,9 @@ export const metadata: Metadata = {
   description:
     "Fábrica familiar de tejas y celosías cerámicas en Colonia Caroya, Córdoba, desde 1955. Tejas Colonial y Caribe y cinco modelos de celosía.",
   applicationName: SITE_NAME,
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  // Autor/creador = desarrollador del sitio (genera <link rel="author">); editor = el cliente.
+  authors: [{ name: DEVELOPER.name, url: DEVELOPER.url }],
+  creator: DEVELOPER.name,
   publisher: SITE_NAME,
   category: "construcción",
   // Respaldo para páginas sin metadata propia (ej. 404): cada página define la suya.

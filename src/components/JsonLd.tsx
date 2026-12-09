@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, LEGAL_NAME, CONTACT, RATING } from "@/lib/site";
+import { SITE_URL, SITE_NAME, LEGAL_NAME, CONTACT, RATING, DEVELOPER } from "@/lib/site";
 
 /** Identificadores estables para enlazar los nodos JSON-LD entre sí. */
 const ORG_ID = `${SITE_URL}/#empresa`;
@@ -76,6 +76,7 @@ export function localBusinessData(): Record<string, unknown> {
     url: SITE_URL,
     inLanguage: "es-AR",
     publisher: { "@id": ORG_ID },
+    creator: { "@type": "Organization", name: DEVELOPER.name, url: DEVELOPER.url },
   };
 
   return { "@context": "https://schema.org", "@graph": [empresa, sitio] };
