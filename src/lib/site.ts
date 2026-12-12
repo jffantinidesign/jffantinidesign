@@ -46,8 +46,8 @@ export const CONTACT = {
   // [PENDIENTE: horarios reales de atención]
   horarios: "Lunes a viernes de 8 a 17 h — [PENDIENTE: confirmar]",
   // Redes reales de la marca.
-  instagram: "https://instagram.com/tejasfantini",
-  instagramHandle: "@tejasfantini",
+  instagram: "https://www.instagram.com/fantinimd/",
+  instagramHandle: "@fantinimd",
   instagramLadrillos: "https://instagram.com/fantiniladrillosceramicos",
   facebook: "https://www.facebook.com/p/Fantini-Tejas-Coloniales-61555711080661/",
 } as const;
