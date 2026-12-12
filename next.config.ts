@@ -52,6 +52,11 @@ const nextConfig: NextConfig = {
       { source: "/productos/celosias/triangulo", destination: "/productos/celosias/prisma", permanent: true },
       { source: "/productos/celosias/cobogo", destination: "/productos/celosias/art-deco", permanent: true },
       { source: "/productos/celosias/2s", destination: "/productos/celosias/trama", permanent: true },
+      // Páginas del WordPress anterior (tejasfantini.com.ar). Vercel redirige
+      // el dominio viejo conservando la ruta, así que llegan acá.
+      { source: "/historia", destination: "/nosotros", permanent: true },
+      { source: "/solicitar-presupuesto", destination: "/contacto", permanent: true },
+      { source: "/teja-colonial-ceramica", destination: "/productos/tejas/colonial", permanent: true },
     ];
   },
   async headers() {
