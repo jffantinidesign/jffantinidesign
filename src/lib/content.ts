@@ -140,9 +140,9 @@ export const home = {
       {
         nombre: "Tejas",
         descripcion: "Tejas cerámicas de fabricación propia, en dos modelos —Colonial y Caribe— y en color natural o negro.",
-        imgLabel: "Techo de tejas cerámicas Fantini",
-        img: "/images/tejas/tejas-techo-general.jpg",
-        imgReposo: "/images/tejas/colonial-techo-chimenea.jpg",
+        imgLabel: "Casas con techo de tejas cerámicas Fantini",
+        img: "/images/tejas/caribe-patio-olivo.jpg",
+        imgReposo: "/images/tejas/caribe-casa-atardecer.jpg",
         href: "/productos/tejas",
       },
     ] satisfies TileItem[],
@@ -278,8 +278,8 @@ export const productosHub = {
     nombre: "Tejas",
     descripcion:
       "Tejas cerámicas de fabricación propia, en dos modelos —Colonial y Caribe— y en color natural o negro.",
-    imgLabel: "Techo de tejas cerámicas Fantini con las sierras de fondo",
-    img: "/images/tejas/tejas-techo-general.jpg",
+    imgLabel: "Casa con techo de tejas Caribe Fantini al atardecer",
+    img: "/images/tejas/caribe-casa-atardecer.jpg",
     href: "/productos/tejas",
     cta: "Ver tejas",
   },
@@ -326,7 +326,6 @@ const modelosTeja: ModeloTeja[] = [
       "Se coloca sobre estructura de madera o sobre losa. En el manual de colocación está el armado de cada sistema, capa por capa.",
     ],
     fotos: [
-      { src: "/images/tejas/colonial-techo-chimenea.jpg", alt: "Techo de tejas coloniales Fantini con chimenea de ladrillo" },
       { src: "/images/tejas/colonial-techo-cumbrera.jpg", alt: "Cumbrera de un techo de tejas coloniales contra el cielo despejado" },
     ],
     ficha: [
@@ -361,7 +360,13 @@ const modelosTeja: ModeloTeja[] = [
       "La Teja Caribe es un revestimiento para techos de casas, conjuntos residenciales y quinchos, entre otros. Brinda protección y una estética tradicional que realza el carácter de la construcción. Está disponible en el color natural de la tierra cocida y en negro.",
       "Se coloca de derecha a izquierda y de abajo hacia arriba, sobre costaneras cada 370 a 380 mm y con una pendiente mínima del 30 %. Se fija con alambre galvanizado, clavo o tornillo, y la cumbrera se resuelve con teja colonial.",
     ],
-    fotos: [{ src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" }],
+    // Los renders muestran el perfil de la Caribe (curva con ala).
+    fotos: [
+      { src: "/images/tejas/caribe-casa-atardecer.jpg", alt: "Casa con techo de tejas Caribe Fantini al atardecer" },
+      { src: "/images/tejas/caribe-patio-olivo.jpg", alt: "Patio con olivo y techo de tejas Caribe Fantini sobre vigas de madera" },
+      { src: "/images/tejas/caribe-ventanal-atardecer.jpg", alt: "Techo de tejas Caribe Fantini sobre un ventanal, con la luz del atardecer" },
+      { src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" },
+    ],
     ficha: [
       { campo: "Material", valor: "Cerámico de tierra cocida" },
       { campo: "Medidas nominales", valor: "27 × 45 cm" },
@@ -385,7 +390,7 @@ export const tejas = {
     description:
       "Tejas cerámicas de fabricación propia en Córdoba: modelos Colonial y Caribe, en color natural o negro. Medidas, piezas por m² y fichas técnicas.",
     ogImage: "/og/tejas.jpg",
-    ogAlt: "Techo de tejas cerámicas Fantini con las sierras de fondo",
+    ogAlt: "Casa con techo de tejas Caribe Fantini al atardecer",
   } satisfies PageMeta,
   hero: {
     kicker: "Productos",
@@ -395,8 +400,11 @@ export const tejas = {
     cta: ctaPresupuesto,
     // Solo fotos de buena resolución (2.ª corrección del cliente).
     imagenes: [
+      // Los tres renders nuevos primero (dic. 2026); después, las fotos reales.
+      { src: "/images/tejas/caribe-casa-atardecer.jpg", alt: "Casa con techo de tejas Caribe Fantini al atardecer" },
+      { src: "/images/tejas/caribe-patio-olivo.jpg", alt: "Patio con olivo y techo de tejas Caribe Fantini sobre vigas de madera" },
+      { src: "/images/tejas/caribe-ventanal-atardecer.jpg", alt: "Techo de tejas Caribe Fantini sobre un ventanal, con la luz del atardecer" },
       { src: "/images/tejas/tejas-techo-general.jpg", alt: "Techo de tejas cerámicas Fantini con las sierras de fondo" },
-      { src: "/images/tejas/colonial-techo-chimenea.jpg", alt: "Techo de tejas coloniales Fantini con chimenea de ladrillo" },
       { src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" },
       { src: "/images/tejas/colonial-techo-cumbrera.jpg", alt: "Cumbrera de un techo de tejas coloniales contra el cielo despejado" },
     ] satisfies ImageItem[],
@@ -452,10 +460,12 @@ export const tejas = {
   galeria: {
     titulo: "Galería",
     imagenes: [
-      { src: "/images/tejas/tejas-techo-general.jpg", alt: "Techo de tejas cerámicas Fantini con las sierras de fondo" },
+      { src: "/images/tejas/caribe-casa-atardecer.jpg", alt: "Casa con techo de tejas Caribe Fantini al atardecer" },
+      { src: "/images/tejas/caribe-patio-olivo.jpg", alt: "Patio con olivo y techo de tejas Caribe Fantini sobre vigas de madera" },
+      { src: "/images/tejas/caribe-ventanal-atardecer.jpg", alt: "Techo de tejas Caribe Fantini sobre un ventanal, con la luz del atardecer" },
       { src: "/images/tejas/caribe-techo.jpg", alt: "Techo terminado con tejas Caribe Fantini bajo un cielo azul" },
-      { src: "/images/tejas/colonial-techo-chimenea.jpg", alt: "Techo de tejas coloniales Fantini con chimenea de ladrillo" },
       { src: "/images/tejas/colonial-techo-cumbrera.jpg", alt: "Cumbrera de un techo de tejas coloniales contra el cielo despejado" },
+      { src: "/images/tejas/tejas-techo-general.jpg", alt: "Techo de tejas cerámicas Fantini con las sierras de fondo" },
     ] satisfies ImageItem[],
   },
   cta: { titulo: "¿Cuántas tejas necesitás?", subcopy: "Contanos tu proyecto y te pasamos un presupuesto.", cta: ctaPresupuesto },
@@ -535,18 +545,18 @@ export const celosias = {
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "El cuadrado, la forma más honesta de la arquitectura. Sin ornamento, sin gesto de más: módulo, ritmo y proporción. La base de la que parte toda grilla.",
         espacio: "QUADRADO nos invita a explorar nuevas formas de dividir y conectar los espacios, entendiendo que la privacidad también puede construirse a través de la luz. Su geometría simple y repetitiva genera un límite permeable que permite conservar la intimidad sin perder la continuidad visual ni la relación entre los ambientes. Nos interesa cómo su trama deja entrever lo que sucede del otro lado, permitiendo que la luz natural atraviese el material y dibuje sombras que acompañan la espacialidad.",
-        // Ficha técnica real del catálogo 2026.
+        // Ficha técnica del catálogo 2026, con correcciones del cliente (dic. 2026).
         ficha: [
           { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "240 × 120 mm" },
-          { campo: "Profundidad", valor: "80 mm" },
+          { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,79 kg" },
-          { campo: "Piezas por m²", valor: "35" },
-          { campo: "Piezas por pallet", valor: "135" },
+          { campo: "Piezas por m²", valor: "32" },
+          { campo: "Piezas por pallet", valor: "160" },
           { campo: "Rendimiento por pallet", valor: "5 m²" },
           { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
-        pedido: { piezasM2: 35, piezasPallet: 135, m2Pallet: 5 },
+        pedido: { piezasM2: 32, piezasPallet: 160, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/quadrado-1.jpg", alt: "Baño con celosía Quadrado frente a un patio verde" },
           { src: "/images/renders/quadrado-2.jpg", alt: "Recepción con un divisor de celosía Quadrado" },
@@ -569,18 +579,18 @@ export const celosias = {
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Un sol que irradia desde el centro, encerrado en geometría pura. Es el gesto más reconocible del Art Deco, el estilo que marcó la arquitectura y el diseño de los años 1920 y 1930.",
         espacio: "Pensamos la celosía ART DECO como una forma de conectar los espacios, manteniendo cierta independencia entre ellos. En este caso, acompaña la transición entre el hall de ingreso y el living, dejando pasar la luz y permitiendo descubrir lo que sucede del otro lado. Su geometría y la calidez del material le dan personalidad al ambiente, recuperando algo de la esencia de una época y llevándola a una forma más actual de habitar.",
-        // Ficha técnica real del catálogo 2026.
+        // Ficha técnica del catálogo 2026, con correcciones del cliente (dic. 2026).
         ficha: [
           { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "120 × 120 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,27 kg" },
-          { campo: "Piezas por m²", valor: "70" },
-          { campo: "Piezas por pallet", valor: "350" },
+          { campo: "Piezas por m²", valor: "64" },
+          { campo: "Piezas por pallet", valor: "320" },
           { campo: "Rendimiento por pallet", valor: "5 m²" },
           { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
-        pedido: { piezasM2: 70, piezasPallet: 350, m2Pallet: 5 },
+        pedido: { piezasM2: 64, piezasPallet: 320, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/art-deco-1.jpg", alt: "Living con un muro divisor de celosía Art Deco de piso a techo" },
           { src: "/images/renders/art-deco-2.jpg", alt: "Recepción de oficinas con celosía Art Deco detrás del mostrador" },
@@ -600,18 +610,18 @@ export const celosias = {
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Triángulos que se alternan, como las caras de un prisma. Una forma pura que, igual que el cristal, transforma la luz que la atraviesa.",
         espacio: "PRISMA nos invita a pensar la arquitectura desde la experiencia de habitar, desde las sensaciones que puede despertar un material en relación con su entorno. En medio del movimiento de la ciudad, su trama construye una nueva manera de mirar hacia afuera, dejando que la luz atraviese los espacios, dibuje sombras y transforme las atmósferas a lo largo del día. Su ritmo y su color aportan calidez al paisaje urbano, mientras su geometría resuelve la fachada integrando protección solar, baranda e identidad arquitectónica en un mismo gesto. Una envolvente que nos permite explorar cómo un mismo elemento puede transformar nuestra forma de percibir, sentir y vivir la ciudad.",
-        // Ficha técnica real del catálogo 2026.
+        // Ficha técnica del catálogo 2026, con correcciones del cliente (dic. 2026).
         ficha: [
           { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "120 × 180 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,765 kg" },
           { campo: "Piezas por m²", valor: "46" },
-          { campo: "Piezas por pallet", valor: "230" },
+          { campo: "Piezas por pallet", valor: "234" },
           { campo: "Rendimiento por pallet", valor: "5 m²" },
           { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
-        pedido: { piezasM2: 46, piezasPallet: 230, m2Pallet: 5 },
+        pedido: { piezasM2: 46, piezasPallet: 234, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/prisma-1.jpg", alt: "Edificio con balcones de celosía Prisma al atardecer" },
           { src: "/images/renders/prisma-2.jpg", alt: "Balcón de celosía Prisma con una persona asomada" },
@@ -632,18 +642,18 @@ export const celosias = {
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Inspirada en los patrones de la naturaleza: una trama orgánica de líneas libres que se encuentran como ramas, grietas o nervaduras, formando una pieza única.",
         espacio: "En este espacio, la celosía se convierte en parte del diseño de la barra, acompañando sus curvas y aportando una textura que le da identidad al lugar. Su geometría orgánica, inspirada en las formas de la naturaleza, genera un juego de luces y profundidades que cambia según desde dónde se la mire. Nos interesa cómo un material puede adaptarse a distintas superficies y dialogar con otros elementos, como la madera, el bronce y la iluminación, construyendo una atmósfera con personalidad propia.",
-        // Ficha técnica real del catálogo 2026.
+        // Ficha técnica del catálogo 2026, con correcciones del cliente (dic. 2026).
         ficha: [
           { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "120 × 120 mm" },
           { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,33 kg" },
-          { campo: "Piezas por m²", valor: "70" },
-          { campo: "Piezas por pallet", valor: "350" },
+          { campo: "Piezas por m²", valor: "64" },
+          { campo: "Piezas por pallet", valor: "320" },
           { campo: "Rendimiento por pallet", valor: "5 m²" },
           { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
-        pedido: { piezasM2: 70, piezasPallet: 350, m2Pallet: 5 },
+        pedido: { piezasM2: 64, piezasPallet: 320, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/trama-1.jpg", alt: "Barra de bar revestida en celosía Trama" },
           { src: "/images/renders/trama-2.jpg", alt: "Fachada de local comercial con celosía Trama" },
@@ -664,18 +674,18 @@ export const celosias = {
         // Textos del cliente (catálogo 2026): origen de la forma y su uso en el espacio.
         origen: "Las fases de la luna, de la creciente a la llena, en una sola pieza. Un ciclo completo hecho geometría, heredero de los cobogós que el modernismo brasileño convirtió en arquitectura.",
         espacio: "LUA nos invita a pensar el dormitorio desde las sensaciones que despierta la luz natural. Su geometría, inspirada en las fases de la luna, permite que el sol atraviese el espacio dibujando formas que se proyectan sobre las paredes, el piso y los objetos cotidianos. Nos interesa cómo esa luz va transformando la atmósfera a lo largo del día, haciendo visible el paso del tiempo y generando distintas maneras de percibir un mismo lugar. LUA se convierte así en parte de la experiencia de habitar, aportando intimidad, calidez y una relación más sensible con la luz y sus movimientos.",
-        // Ficha técnica real del catálogo 2026.
+        // Ficha técnica del catálogo 2026, con correcciones del cliente (dic. 2026).
         ficha: [
           { campo: "Material", valor: "Cerámico de tierra cocida" },
           { campo: "Ancho × alto", valor: "240 × 120 mm" },
-          { campo: "Profundidad", valor: "80 mm" },
+          { campo: "Profundidad", valor: "90 mm" },
           { campo: "Peso promedio", valor: "1,80 kg" },
-          { campo: "Piezas por m²", valor: "35" },
-          { campo: "Piezas por pallet", valor: "135" },
+          { campo: "Piezas por m²", valor: "32" },
+          { campo: "Piezas por pallet", valor: "160" },
           { campo: "Rendimiento por pallet", valor: "5 m²" },
           { campo: "Pedido mínimo", valor: "1 pallet (5 m²)" },
         ],
-        pedido: { piezasM2: 35, piezasPallet: 135, m2Pallet: 5 },
+        pedido: { piezasM2: 32, piezasPallet: 160, m2Pallet: 5 },
         renders: [
           { src: "/images/renders/lua-1.jpg", alt: "Comedor con balcón de celosía Lua al atardecer" },
           { src: "/images/renders/lua-2.jpg", alt: "Dormitorio con la luz atravesando un paño de celosía Lua" },

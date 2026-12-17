@@ -79,7 +79,7 @@ export const formatoNumero = (n: number) => fmt.format(n);
 
 export const etiquetaTipo: Record<TipoProducto, string> = { teja: "Teja", celosia: "Celosía" };
 
-/** Línea de un ítem: "Celosía Prisma: 12 m² → 3 pallets (15 m², 690 piezas)". */
+/** Línea de un ítem: "Celosía Prisma: 12 m² → 3 pallets (15 m², 702 piezas)". */
 export function lineaItem(item: ItemPedido): string {
   const c = calcularPedido(item.datos, item.m2);
   return `${etiquetaTipo[item.tipo]} ${item.nombre}: ${formatoNumero(item.m2)} m² → ${formatoNumero(c.pallets)} ${

@@ -153,7 +153,7 @@ export default function TejasPage() {
 
       {/* Galería */}
       <Section background="bg" aria-labelledby="galeria-titulo" className="!pb-8">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-text-muted">Obras</p>
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-text-muted">Aplicaciones</p>
         <h2 id="galeria-titulo" className="mt-2 text-h2 text-text">
           {galeria.titulo}
         </h2>
